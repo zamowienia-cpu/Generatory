@@ -55,3 +55,15 @@ Aby je przeliczyć, zainstaluj `numpy shapely==2.2.0 svgpathtools` i wykonaj
 `python make_puzzles.py`. Test `python test_puzzles.py` wymaga również
 Playwright i Chromium. Sprawdza linki, pobieranie i liczbę zamkniętych pól
 w SVG dla wszystkich trzech rodzajów krawędzi.
+
+### Pudełka FLEX
+
+Kategoria `?kategoria=flex` zawiera 13 projektów i próbkę. Generator
+`flex/?model=chlebak` korzysta z lokalnych skryptów bez zależności.
+Wymiary profili podawane są przed owinięciem pasem. Długość gięcia
+jest liczona na połowie grubości płyty. Kerf kompensuje obrysy i otwory.
+Pojedyncze linie zawiasów pozostają na osi cięcia.
+Modele wymagają prób materiałowych, zwłaszcza dla rolety i uchwytu.
+
+Test `python test_flex.py` wymaga Playwright, Chromium i Shapely 2.
+Sprawdza geometrię, widok mobilny i eksport plików.
