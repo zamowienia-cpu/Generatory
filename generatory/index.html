@@ -6,7 +6,7 @@
   <title>Fabryka Generatorów – cięcie laserem i druk 3D | Fajna Fabryka</title>
   <meta name="description" content="Darmowe generatory bez reklam. Twórz puzzle, pudełka, breloki, bombki, zegary i organizery na wymiar. Pobierz SVG do cięcia laserem lub STL pudełka do druku 3D.">
   <link rel="canonical" href="https://fajnafabryka.pl/generatory/">
-  <link rel="stylesheet" href="katalog.css?v=8">
+  <link rel="stylesheet" href="katalog.css?v=9">
 </head>
 <body>
 <header>
@@ -21,21 +21,49 @@
 </aside>
 <main>
   <h1>Fabryka <em>Generatorów</em></h1>
-  <p>Wybierz generator, ustaw wymiary i pobierz plik do swojego projektu.</p>
-  <div class="categories" role="group" aria-label="Kategorie projektów">
-    <button data-filter="all" aria-pressed="true">Wszystkie</button>
-    <button data-filter="puzzle" aria-pressed="false">Puzzle</button>
-    <button data-filter="boxes" aria-pressed="false">Pudełka ze sklejki</button>
-    <button data-filter="flex" aria-pressed="false">Pudełka FLEX</button>
-    <button data-filter="ksztalty" aria-pressed="false">Kształty</button>
-    <button data-filter="transport" aria-pressed="false">Uchwyty i rączki</button>
-    <button data-filter="wieka" aria-pressed="false">Pudełka z pokrywką</button>
-    <button data-filter="porzadek" aria-pressed="false">Organizacja</button>
-    <button data-filter="prezenty" aria-pressed="false">Prezenty i ozdoby</button>
-    <button data-filter="dom" aria-pressed="false">Dom i ogród</button>
-    <button data-filter="druk" aria-pressed="false">Druk 3D</button>
+  <div class="methods" role="navigation" aria-label="Technologia">
+    <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5l-3 4h-4L7 8ZM7 7h10m-5 5v5m-6-3 2 2m10-2-2 2M3 21h18m-15-2h1m10 0h1"/></svg>Cięcie laserem</a>
+    <a href="druk-3d/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>Druk 3D</a>
   </div>
-  <div class="shortcuts"><a href="#puzzle">Puzzle · 30 wzorów ↓</a><a href="#flex">Pudełka FLEX ↓</a><a href="#ksztalty">Pudełka o różnych kształtach ↓</a><a href="#pudelka">Top 10 pudełek ↓</a><a href="#top10">Top 10 projektów na laser ↓</a></div>
+  <section id="directory">
+    <div class="directory-head">
+      <h2 class="directory-title">Kategorie laserowe</h2>
+      <a data-filter="all" href="?kategoria=all">Wszystkie projekty SVG →</a>
+    </div>
+    <div class="directory-grid">
+      <a class="category sand" data-filter="boxes" href="?kategoria=boxes">
+        <span>Pudełka ze sklejki</span><img src="laser.svg" alt=""><i aria-hidden="true">→</i>
+      </a>
+      <a class="category mint" data-filter="flex" href="?kategoria=flex">
+        <span>Pudełka FLEX</span><img src="flex/chlebak.svg" alt=""><i aria-hidden="true">→</i>
+      </a>
+      <a class="category rose" data-filter="puzzle" href="?kategoria=puzzle">
+        <span>Puzzle</span><img src="puzzle/motyl.svg" alt=""><i aria-hidden="true">→</i>
+      </a>
+      <a class="category rose" data-filter="ksztalty" href="?kategoria=ksztalty">
+        <span>Pudełka warstwowe</span><img src="ksztalty/serce.svg" alt=""><i aria-hidden="true">→</i>
+      </a>
+      <a class="category sand" data-filter="transport" href="?kategoria=transport">
+        <span>Uchwyty i rączki</span><img src="pudelka/nosidlo.svg" alt=""><i aria-hidden="true">→</i>
+      </a>
+      <a class="category mint" data-filter="wieka" href="?kategoria=wieka">
+        <span>Pudełka z pokrywką</span><img src="pudelka/galka.svg" alt=""><i aria-hidden="true">→</i>
+      </a>
+      <a class="category mint" data-filter="porzadek" href="?kategoria=porzadek">
+        <span>Organizacja</span><img src="pudelka/organizer.svg" alt=""><i aria-hidden="true">→</i>
+      </a>
+      <a class="category rose" data-filter="prezenty" href="?kategoria=prezenty">
+        <span>Prezenty i ozdoby</span><img src="bombka/mini.svg" alt=""><i aria-hidden="true">→</i>
+      </a>
+      <a class="category sand" data-filter="dom" href="?kategoria=dom">
+        <span>Dom i ogród</span><img src="zegar/mini.svg" alt=""><i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </section>
+  <div id="results" hidden>
+    <a href="./">← Kategorie laserowe</a>
+    <h2 class="directory-title" id="selection"></h2>
+  </div>
   <section class="collection">
   <div class="grid">
     <a class="tile" data-category="boxes wieka" href="pudelka/?tryb=laser">
@@ -44,15 +72,6 @@
         <small>Cięcie laserem</small>
         <h2>Pudełko klasyczne bez uchwytów</h2>
         <p>Zaprojektuj pudełko na ząbki. Wybierz pokrywkę, ustaw kerf i pobierz rozkrój.</p>
-        <b>Otwórz generator <span aria-hidden="true">→</span></b>
-      </div>
-    </a>
-    <a class="tile" data-category="druk" href="pudelka/?tryb=druk-3d">
-      <div class="art"><img src="druk.svg" alt=""><span>STL</span></div>
-      <div class="content">
-        <small>Druk 3D</small>
-        <h2>Pudełko do druku 3D</h2>
-        <p>Dobierz wymiary pudełka i grubość ścianek. Pobierz model do przygotowania w slicerze.</p>
         <b>Otwórz generator <span aria-hidden="true">→</span></b>
       </div>
     </a>
@@ -519,41 +538,41 @@
   </div>
   </section>
   <section class="guide">
-    <h2>Jak przygotować pudełko na wymiar?</h2>
-    <p>Zmierz przedmiot, który chcesz schować, i zostaw trochę luzu, żeby łatwo go wyjąć.
-    W <a href="pudelka/">generatorze pudełek</a> wpisujesz wymiary zewnętrzne.
-    Pod modelem sprawdzisz, ile miejsca zostanie w środku po odjęciu grubości ścianek, dna i wybranej pokrywki.</p>
-    <h3>Który plik pobrać?</h3>
-    <p><strong>SVG do lasera</strong> zawiera płaskie elementy ze złączami na ząbki.
-    <strong>STL do druku 3D</strong> to bryła otwartego pudełka, którą wczytasz do slicera.
-    Jeśli chcesz tylko pokazać komuś rozkrój sklejki, pobierz podgląd PNG.</p>
+    <h2>Jak przygotować projekt do cięcia laserem?</h2>
+    <p>Wybierz kategorię i projekt, ustaw wymiary w milimetrach i pobierz plik SVG. Otwórz go w skali 1:1, sprawdź rozmiar arkusza i ustaw cięcie wzdłuż czerwonych linii.</p>
+    <h3>Jak dopasować pudełko do sklejki?</h3>
+    <p>Zmierz grubość płyty i szerokość rzazu. W <a href="pudelka/?tryb=laser">generatorze pudełek na ząbki</a> ustaw kerf tylko wtedy, gdy nie kompensujesz go w programie lasera. Przed wycięciem giętych ścianek wykonaj <a href="flex/?model=probka">próbkę FLEX</a>.</p>
   </section>
 <div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font:14px/1.7 Arial,Helvetica,sans-serif"></div>
 </main>
 <script defer src="/generatory/visits.js"></script>
 <script>
-const filters=document.querySelectorAll('[data-filter]')
-function filterProjects(key){
-  for(const button of filters)button.setAttribute('aria-pressed',button.dataset.filter===key)
+function showCategory(){
+  const oldLinks={puzzle:'puzzle',flex:'flex',ksztalty:'ksztalty',pudelka:'boxes',top10:'top10'}
+  const key=new URLSearchParams(location.search).get('kategoria') || oldLinks[location.hash.slice(1)]
+  if(key==='druk'){ location.replace('druk-3d/'); return }
+  const link=Array.from(document.querySelectorAll('[data-filter]')).find(a=>a.dataset.filter===key)
+  const active=!!link || key==='top10'
+  document.querySelector('#directory').hidden=active
+  document.querySelector('#results').hidden=!active
+  const label=link?.querySelector('span')?.textContent || (key==='top10'?'Top 10 projektów na laser':'Wszystkie projekty SVG')
+  document.querySelector('#selection').textContent=label
+  document.title=(active?label+' – cięcie laserem':'Fabryka Generatorów – cięcie laserem i druk 3D')+' | Fajna Fabryka'
   for(const tile of document.querySelectorAll('.tile')){
-    tile.hidden=key!=='all' && !tile.dataset.category.split(' ').includes(key)
-      && !(key==='boxes' && tile.closest('.boxes'))
+    tile.hidden=!active || !(key==='all' || tile.dataset.category.split(' ').includes(key)
+      || (key==='boxes' && tile.closest('.boxes')) || (key==='top10' && tile.closest('.collection').querySelector('#top10')))
   }
   for(const section of document.querySelectorAll('.collection')){
     section.hidden=!section.querySelector('.tile:not([hidden])')
+    const heading=section.querySelector('h2[id]')
+    if(heading)heading.hidden=key===heading.id
   }
-  document.querySelector('.shortcuts').hidden=key!=='all'
-  document.querySelector('.guide').hidden=key!=='all' && key!=='boxes' && key!=='druk'
+  document.querySelector('.guide').hidden=active && !['all','boxes'].includes(key)
   document.querySelector('#pudelka').textContent=['all','boxes'].includes(key)?'Top 10 pudełek ze sklejki':'Pudełka ze sklejki'
   document.querySelector('#top10').textContent=key==='all'?'Top 10 projektów na laser':'Projekty na laser'
 }
-for(const button of filters)button.onclick=()=>{
-  const key=button.dataset.filter
-  filterProjects(key)
-  history.replaceState(null,'',location.pathname+(key==='all'?'':'?kategoria='+key))
-}
-const key=new URLSearchParams(location.search).get('kategoria')
-if([...filters].some(b=>b.dataset.filter===key))filterProjects(key)
+showCategory()
+window.addEventListener('hashchange',showCategory)
 </script>
 </body>
 </html>

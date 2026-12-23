@@ -67,3 +67,11 @@ Modele wymagają prób materiałowych, zwłaszcza dla rolety i uchwytu.
 
 Test `python test_flex.py` wymaga Playwright, Chromium i Shapely 2.
 Sprawdza geometrię, widok mobilny i eksport plików.
+
+### Katalog
+
+Na stronie głównej są kafelki kategorii laserowych. Adres
+`?kategoria=all` pokazuje wszystkie projekty do cięcia. Dział
+`druk-3d/` prowadzi do formularza STL. Dotychczasowy parametr
+`?kategoria=druk` przekierowuje do tego działu. Nawigację, stare linki
+i układ mobilny sprawdza `python test_catalog.py`.

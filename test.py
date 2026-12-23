@@ -1,15 +1,24 @@
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+import threading
 from pathlib import Path
 from collections import Counter
 import xml.etree.ElementTree as ET
 from playwright.sync_api import sync_playwright
 
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args):
+        pass
+
+server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+server_url=f'http://127.0.0.1:{server.server_port}/generatory/'
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     page = browser.new_page(viewport=dict(width=1320,height=920))
     page.set_default_timeout(3000)
     catalog = (Path(__file__).parent/"generatory/index.html").read_text()
     page.set_content(catalog)
-    assert page.locator(".grid .tile").evaluate_all("links => links.map(a=>a.getAttribute('href'))") == ["pudelka/?tryb=laser", "pudelka/?tryb=druk-3d"]
+    assert page.locator(".grid .tile").evaluate_all("links => links.map(a=>a.getAttribute('href'))") == ["pudelka/?tryb=laser"]
     page.set_content((Path(__file__).parent/'generatory/pudelka/index.html').read_text())
     def download():
         with page.expect_download() as result:
@@ -56,7 +65,7 @@ with sync_playwright() as pw:
                 assert abs(float(hole.get('r'))*2+k-20)<1e-6
     page.fill('#kerf','-0.1')
     assert page.is_disabled('#save')
-    page.click('text=Druk 3D')
+    page.goto(server_url+'pudelka/?tryb=druk-3d')
     vertices = [tuple(map(float,l.split()[1:])) for l in download().splitlines() if l.startswith('vertex')]
     assert len(vertices)==84
     edges = Counter()
@@ -100,7 +109,8 @@ with sync_playwright() as pw:
     assert preview.input_value('#stroke')=='0.01'
     preview.fill('#kerf','-1')
     assert preview.is_disabled('#png')
-    preview.click('text=Druk 3D')
+    preview.goto(server_url+'pudelka/?tryb=druk-3d')
     assert preview.is_hidden('#png') and preview.is_hidden('#stroke')
     browser.close()
     print('OK')
+server.shutdown()

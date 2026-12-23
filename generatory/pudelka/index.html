@@ -58,13 +58,13 @@ footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:
 .guide h3{margin:18px 0 4px;font-size:17px}
 .guide p{max-width:85ch}
 </style>
-<header><nav><a href="../" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px"><img src="../logo.svg" width="32" height="46" alt="">Fajna Fabryka</a><a href="../" style="color:#806000;font-size:14px;letter-spacing:0;margin-left:auto">← Generatory</a></nav></header>
+<header><nav><a href="../" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px"><img src="../logo.svg" width="32" height="46" alt="">Fajna Fabryka</a><a id="back" href="../?kategoria=boxes" style="color:#806000;font-size:14px;letter-spacing:0;margin-left:auto">← Pudełka ze sklejki</a></nav></header>
 <main><h1>Generator pudełek</h1>
 <p id="intro">Zaprojektuj otwarte pudełko do cięcia laserem lub druku 3D.</p>
 <article>
 <section><form novalidate>
 <div class="row"><h2>Parametry</h2><button id="reset" type="reset">↺ &nbsp; Resetuj</button></div>
-<div class="tabs" id="mode"><button type="button">Cięcie laserem</button><button type="button">Druk 3D</button></div>
+
 <div id="variants"><label for="variant">Rodzaj pudełka</label><select id="variant"></select></div>
 <small>Wymiary zewnętrzne korpusu</small>
 <label>Szerokość <span><input type="number" required min="1" max="2000" step=".1" value="160">mm</span></label>
@@ -103,7 +103,7 @@ footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:
 <footer id="info" aria-live="polite"></footer>
 </section>
 </article>
-<section class="guide">
+<section class="guide" id="laserTips">
 <h2>Jak korzystać z generatora pudełek?</h2>
 <p>Potrzebujesz pudełka w kształcie serca, koła lub gwiazdy? <a href="../ksztalty/" style="color:#806000">Otwórz generator pudełek warstwowych →</a></p>
 <p>Wybierz rodzaj pudełka przed ustawieniem wymiarów. Każdy model ma własne wymiary startowe i dopasowaną pokrywkę. W wariancie klasycznym możesz samodzielnie wybrać wieko. Dodatkowe okucia i sznurek nie są częścią rozkroju.</p>
@@ -115,16 +115,25 @@ footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:
 <p>Wytnij próbny kwadrat 30 × 30 mm bez kompensacji na tej samej sklejce i przy tych samych ustawieniach lasera. Jeśli wycięty element ma 29,85 mm szerokości, wpisz kerf 0,15 mm. Generator przesunie kontur o połowę tej wartości na każdą stronę. Jeśli kompensację stosujesz w programie lasera, w generatorze zostaw 0 mm. Przed cięciem całego arkusza sprawdź spasowanie ząbków na próbce.</p>
 <h3>Dlaczego linie SVG wyglądają na przerywane?</h3>
 <p>Przy grubości 0,01 mm przeglądarka może pominąć część linii na ekranie. Obejrzyj rozkrój w podglądzie PNG. Do cięcia użyj pliku SVG i sprawdź skalę 1:1 po imporcie. Grubość czerwonej linii nie zmienia kerfu.</p>
-<h3>Jak wydrukować pudełko 3D?</h3>
-<p>Wybierz „Druk 3D”, ustaw wymiary i grubość materiału. Dno i ścianki będą miały tę samą grubość. Pobierz STL, otwórz go w slicerze w milimetrach i sprawdź, czy podstawa mieści się na stole drukarki.</p>
+</section>
+<section class="guide" id="printTips" hidden>
+<h2>Jak wydrukować pudełko 3D?</h2>
+<p>Ustaw wymiary i grubość materiału. Dno i ścianki będą miały tę samą grubość. Pobierz STL, otwórz go w slicerze w milimetrach i sprawdź, czy podstawa mieści się na stole drukarki.</p>
 </section>
 <div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font:14px/1.7 Arial,Helvetica,sans-serif"></div>
 </main>
 <script defer src="/generatory/visits.js"></script>
 <script>
 const $=s=>document.querySelector(s), fmt=n=>+n.toFixed(3)
-const initialPrint = new URLSearchParams(location.search).get("tryb")==="druk-3d"
-let printMode=initialPrint, flat=false, file
+const printMode = new URLSearchParams(location.search).get("tryb")==="druk-3d"
+let flat=false, file
+if(printMode){
+  $('#laserTips').hidden=true
+  $('#printTips').hidden=false
+  $('#back').href='../druk-3d/'
+  $('#back').textContent='← Druk 3D'
+  document.title='Pudełko do druku 3D – generator STL | Fajna Fabryka'
+}
 // Odd divisions keep opposite edges symmetric even when traversed in reverse.
 const variants={
   klasyczne:['Klasyczne bez uchwytów','open',160,100,75,''],
@@ -410,9 +419,7 @@ function model(w,d,h,t,lid,features){
 }
 function update(){
   const [w,d,h,t]=Array.from(document.querySelectorAll('input'),el=>el.valueAsNumber)
-  for(const [id,index] of [['mode',+printMode],['view',+flat]]){
-    Array.from($('#'+id).children).forEach((el,i)=>el.setAttribute('aria-pressed',i===index))
-  }
+  Array.from($('#view').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===+flat))
   $('#view').lastElementChild.hidden=printMode
   $('#view').lastElementChild.style.display=printMode?'none':''
   $('#save span').textContent=printMode?'Pobierz STL':'Pobierz SVG'
@@ -421,7 +428,7 @@ function update(){
   $('#variants').hidden=printMode
   $('#custom').hidden=$('#extra').disabled=classic
   $('#lid').disabled=!classic
-  $('h1').textContent=classic?'Generator pudełek':variants[id][0]
+  $('h1').textContent=printMode?'Pudełko do druku 3D':classic?'Generator pudełek':variants[id][0]
   const lid=printMode?'open':$('#lid').value
   const kerf=$('#kerf').valueAsNumber
   const loose=lid==='lift'||lid==='hole'
@@ -460,13 +467,12 @@ function update(){
     id==='nosidlo'?[w-2*t,(d-3*t)/2,height]:null
   $('#info').textContent=(printMode?'':count+' elementów · ')+(flat?'Arkusz SVG · '+W+' × '+H+' mm':chamber?'Komora · '+chamber.map(fmt).join(' × ')+' mm':'Wnętrze · '+[w-2*t,d-2*t,height-(loose?t:0)].map(fmt).join(' × ')+' mm')
 }
-$('#mode').onclick=e=>{if(e.target.matches('button')){printMode=e.target===e.currentTarget.lastElementChild;flat=false;update()}}
 $('#view').onclick=e=>{if(e.target.matches('button')){flat=e.target===e.currentTarget.lastElementChild;update()}}
 $('form').oninput=e=>{
   if(e.target.id==='variant')configure(e.target.value)
   update()
 }
-$('form').onreset=()=>{printMode=initialPrint;flat=false;setTimeout(()=>{configure(initialVariant);update()})}
+$('form').onreset=()=>{flat=false;setTimeout(()=>{configure(initialVariant);update()})}
 $('form').onsubmit=e=>{
   e.preventDefault();update();if(!file)return
   downloadBlob(new Blob([file.data],{type:printMode?'model/stl':'image/svg+xml'}),file.name)
