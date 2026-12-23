@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     cat=browser.new_page(viewport=dict(width=1280,height=900))
     cat.goto(base)
     assert cat.evaluate('Array.from(document.images).every(i=>i.naturalWidth)')
-    for key,n in [('boxes',11),('transport',3),('wieka',6),('porzadek',4),('dom',4),('prezenty',6),('druk',1),('all',22)]:
+    for key,n in [('boxes',17),('ksztalty',6),('transport',3),('wieka',12),('porzadek',4),('dom',4),('prezenty',12),('druk',1),('all',28)]:
         cat.click(f'[data-filter={key}]')
         assert cat.locator('.tile:visible').count()==n,key
     links=cat.locator('.boxes a.tile').evaluate_all('links=>links.map(a=>a.getAttribute("href"))')

@@ -80,3 +80,4 @@ b span {font-size:21px}
  .projects:has(.tile[hidden]) .tile:last-child:nth-child(3n+1){grid-column:auto;flex-direction:column}
  .projects:has(.tile[hidden]) .tile:last-child:nth-child(3n+1) .art{width:100%}
 }
+.shapes .art img{width:75%;height:145px;transform:none;filter:drop-shadow(0 6px 6px #66402e25)}

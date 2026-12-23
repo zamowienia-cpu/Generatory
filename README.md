@@ -39,3 +39,7 @@ Testy stron, SVG i PNG uruchom poleceniem `python test_laser.py` z katalogu repo
 Pod adresem /generatory/#pudelka jest dziesięć dodatkowych modeli. Parametr model w adresie generatora wybiera wariant z listy variants. Parametry i podglądy pozostają pod wspólnym adresem kanonicznym /generatory/pudelka/. Kategorie są dostępne przez parametr kategoria w katalogu. Testy filtrów, rozkrojów i pobierania uruchamia polecenie `python test_boxes.py`.
 
 Wysokość nosidła oznacza wysokość korpusu bez wystającej rączki. Środkowa płyta i przegrody są wklejane. Sznurek i gałkę należy dokupić osobno. Przed użyciem sprawdź spasowanie i wytrzymałość gotowej konstrukcji.
+
+## Pudełka warstwowe
+
+Adres /generatory/ksztalty/ obsługuje sześć profili. Parametr model wybiera kształt początkowy. Każdy projekt zawiera dno, od 2 do 30 ramek i opcjonalnie wieko z wkładką. Wysokość jest wielokrotnością grubości sklejki. Wymiary pomijają grubość warstw kleju. Do cięcia używaj SVG, do podglądu PNG. Testy profili i eksportu uruchom poleceniem `python test_shapes.py`.
