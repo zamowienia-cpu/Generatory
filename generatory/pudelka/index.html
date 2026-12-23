@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pl" data-project="ff-generatory">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator pudełek | Fajna Fabryka</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#2B2A29;background:#F4EEE4;font:15px Arial,sans-serif}
+header{border-top:6px solid #B38A00;background:white;border-bottom:1px solid #E4D8C8}
+nav,main{max-width:1220px;margin:auto;padding:0 4%}
+nav,.row,button,.tabs,.bar{display:flex;align-items:center;gap:10px}
+nav{height:76px;font-weight:800;font-size:21px;letter-spacing:-.8px}
+nav span{font-size:14px;letter-spacing:0;border-left:1px solid #ddd;padding:5px 20px;margin-left:12px;color:#586b73}
+main{padding-block:42px}
+h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.7px;margin:0 0 10px}
+p,small{color:#5E5850;line-height:1.55;margin:0}
+article{display:grid;grid-template-columns:335px 1fr;gap:24px;margin-top:30px}
+section{background:white;border-radius:18px;border:1px solid #E4D8C8;box-shadow:0 3px 7px #18364605;overflow:hidden}
+form{padding:24px}h2{font-size:19px;margin:0;letter-spacing:-.5px}
+.row,.bar{justify-content:space-between}
+button{cursor:pointer;justify-content:center;border:none;color:#52666e;background:transparent;font:600 14px Arial;padding:10px;border-radius:8px}
+button:hover{background:#FBF7F1}
+.tabs{background:#F4EEE4;border-radius:10px;padding:4px;gap:2px}
+.tabs button{flex:1;white-space:nowrap;padding:10px 15px}
+button[aria-pressed=true]{background:white;color:#806000;box-shadow:0 1px 5px #14354322}
+form .tabs{margin:20px 0 24px}
+label{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;margin:14px 0}
+label span{border:1px solid #E4D8C8;border-radius:9px;padding:11px;color:#687b85;font-weight:400}
+input{width:68px;border:none;font:bold 16px Arial;color:#2B2A29}
+#save{background:#806000;color:white;width:100%;padding:16px;margin:22px 0 12px;font-size:16px}
+#save:hover{background:#674D00}#save:disabled{opacity:.5}
+#reset{color:#806000}#err{color:#b32b21}
+.viewer{display:flex;flex-direction:column;background:radial-gradient(#dbe2e6 .85px,transparent 1px) center/18px 18px white}
+.bar{padding:18px 20px}
+#scene{flex:1;display:grid;place-items:center;min-height:290px}
+#scene svg{width:100%;max-height:465px}
+footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:14px;color:#4f626d}
+@media(max-width:850px){article{grid-template-columns:1fr}.viewer{grid-row:1}main{padding-block:24px}.bar{padding:12px}nav span{padding:4px 10px}#scene{min-height:190px}.tabs button{padding:10px}nav{font-size:18px;height:60px}}
+</style>
+<header><nav><a href="../" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px"><img src="../logo.svg" width="32" height="46" alt="">Fajna Fabryka</a><a href="../" style="color:#806000;font-size:14px;letter-spacing:0;margin-left:auto">← Generatory</a></nav></header>
+<main><h1>Generator pudełek</h1>
+<p>Zaprojektuj otwarte pudełko do cięcia laserem lub druku 3D.</p>
+<article>
+<section><form novalidate>
+<div class="row"><h2>Parametry</h2><button id="reset" type="reset">↺ &nbsp; Resetuj</button></div>
+<div class="tabs" id="mode"><button type="button">Cięcie laserem</button><button type="button">Druk 3D</button></div>
+<small>Wymiary zewnętrzne</small>
+<label>Szerokość <span><input type="number" required min="1" max="2000" step=".1" value="160">mm</span></label>
+<label>Głębokość <span><input type="number" required min="1" max="2000" step=".1" value="100">mm</span></label>
+<label>Wysokość <span><input type="number" required min="1" max="2000" step=".1" value="75">mm</span></label>
+<label>Grubość materiału <span><input type="number" required min=".1" max="100" step=".1" value="3">mm</span></label>
+<p role="alert" id="err"></p>
+<button id="save"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2V16M6 10l6 6 6-6M3 16v5h18v-5"/></svg><span></span></button>
+<small id="hint"></small>
+</form></section>
+<section class="viewer">
+<div class="bar"><div class="tabs" id="view"><button>Model 3D</button><button>Rozkrój</button></div><small>mm</small></div>
+<div id="scene"></div>
+<footer id="info" aria-live="polite"></footer>
+</section>
+</article></main>
+<script>
+const $=s=>document.querySelector(s), fmt=n=>+n.toFixed(3)
+const initialPrint = new URLSearchParams(location.search).get("tryb")==="druk-3d"
+let printMode=initialPrint, flat=false, file
+function layout(w,d,h,t){
+  const gap=5, side=h-t
+  const parts=[[0,0,w,d],[0,d+gap,w,side],[0,d+side+2*gap,w,side],
+    [w+gap,0,d-2*t,side],[w+gap,side+gap,d-2*t,side]]
+  const W=fmt(w+gap+d-2*t+2),H=fmt(d+2*side+2*gap+2)
+  const shapes=parts.map(([x,y,a,b])=>`<rect x="${fmt(x+1)}" y="${fmt(y+1)}" width="${fmt(a)}" height="${fmt(b)}"/>`).join('')
+  return {W,H,shapes,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}"><g fill="none" stroke="#ff0000" stroke-width="0.01">${shapes}</g></svg>`}
+}
+function mesh(w,d,h,t){
+  const ring=(z,r)=>[[r,r,z],[w-r,r,z],[w-r,d-r,z],[r,d-r,z]]
+  const a=ring(0,0),b=ring(h,0),c=ring(h,t),e=ring(t,t)
+  const faces=[a.slice().reverse(),e]
+  for(const [u,v] of [[a,b],[b,c],[c,e]])for(let i=0;i<4;i++){
+    const j=(i+1)%4
+    faces.push([u[i],u[j],v[j],v[i]])
+  }
+  let out='solid box\n'
+  for(const [p,q,r,s] of faces)for(const tri of [[p,q,r],[p,r,s]]){
+    const [,u,v]=tri.map(pt=>pt.map((n,i)=>n-p[i]))
+    const normal=u.map((_,i)=>Math.sign(u[(i+1)%3]*v[(i+2)%3]-u[(i+2)%3]*v[(i+1)%3]))
+    out+='facet normal '+normal.join(' ')+'\nouter loop\n'+tri.map(pt=>'vertex '+pt.map(fmt).join(' ')).join('\n')+'\nendloop\nendfacet\n'
+  }
+  return out+'endsolid box\n'
+}
+function model(w,d,h,t){
+  const k=Math.min(490/(w+.76*d),285/(h+.32*w+.47*d))
+  const point=(x,y,z)=>[350+k*(x-w/2-.76*(y-d/2)),202+k*(.32*(x-w/2)+.47*(y-d/2)+h/2-z)]
+  const ring=(z,r=0)=>[point(r,r,z),point(w-r,r,z),point(w-r,d-r,z),point(r,d-r,z)]
+  const a=ring(0),b=ring(h),c=ring(h,t),e=ring(t,t)
+  const colors=printMode?['#498f96','#2c727d','#74b1b5','#9cd9d6','#cef2ea']:['#c08c57','#976139','#c58b50','#e8b578','#ffe1ac']
+  const poly=(ps,i)=>`<polygon points="${ps.join(' ')}" fill="${colors[i]}" stroke="${printMode?'#26545b':'#80522f'}" stroke-linejoin="round" stroke-width="1"/>`
+  const edge=(u,v,i,j)=>poly([u[i],u[(i+1)%4],v[(i+1)%4],v[i]],j)
+  function dim(p,q,x,y,n){
+    const X=(p[0]+q[0])/2+x,Y=(p[1]+q[1])/2+y
+    return `<path d="M${p}l${x} ${y} L${q[0]+x} ${q[1]+y} L${q}" fill="none" stroke="#60818a"/><rect x="${X-33}" y="${Y-13}" width="66" height="26" rx="6" fill="white"/><text x="${X}" y="${Y+6}" text-anchor="middle" fill="#274653" font-size="18">${n}</text>`
+  }
+  return `<svg viewBox="0 0 700 430" role="img" aria-label="Pudełko z wymiarami"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+  <polygon points="${a.join(' ')}" transform="translate(0 10)" fill="#273336" opacity=".19" filter="url(#blur)"/>
+  ${poly(e,0)+edge(e,c,3,0)+edge(e,c,0,1)+edge(a,b,1,2)+edge(a,b,2,3)}
+  ${b.map((_,i)=>edge(b,c,i,4)).join('')}
+  ${dim(a[3],a[2],0,38,w)+dim(a[2],a[1],0,38,d)+dim(b[3],a[3],-48,0,h)}</svg>`
+}
+function update(){
+  const [w,d,h,t]=Array.from(document.querySelectorAll('input'),el=>el.valueAsNumber)
+  for(const [id,index] of [['mode',+printMode],['view',+flat]]){
+    Array.from($('#'+id).children).forEach((el,i)=>el.setAttribute('aria-pressed',i===index))
+  }
+  $('#view').lastElementChild.hidden=printMode
+  $('#view').lastElementChild.style.display=printMode?'none':''
+  $('#save span').textContent=printMode?'Pobierz STL':'Pobierz SVG'
+  $('#hint').textContent=printMode?'Model w milimetrach. Sprawdź grubość ścian i rozmiar stołu w slicerze.':'5 elementów do sklejenia. Ustaw kompensację szerokości cięcia w programie lasera.'
+  const error=!$('form').checkValidity()?'Podaj wymiary od 1 do 2000 mm i grubość od 0,1 do 100 mm z dokładnością do 0,1 mm.':w<=2*t||d<=2*t||h<=t?'Zwiększ wymiary lub zmniejsz grubość materiału.':''
+  $('#err').textContent=error
+  $('#save').disabled=!!error
+  if(error){$('#scene').textContent='Brak podglądu';$('#info').textContent='';file=null;return}
+  const {W,H,svg,shapes}=layout(w,d,h,t)
+  file={data:printMode?mesh(w,d,h,t):svg,name:'pudelko-'+[w,d,h].join('x')+(printMode?'.stl':'.svg')}
+  $('#scene').innerHTML=flat?`<svg viewBox="0 0 700 430"><svg x="35" y="15" width="630" height="400" viewBox="0 0 ${W} ${H}" fill="#f3ce9c" stroke="#855632" stroke-width="${Math.max(W,H)/400}">${shapes}</svg></svg>`:model(w,d,h,t)
+  $('#info').textContent=flat?'Obszar pliku SVG · '+W+' × '+H+' mm':'Wnętrze · '+[w-2*t,d-2*t,h-t].map(fmt).join(' × ')+' mm'
+}
+$('#mode').onclick=e=>{if(e.target.matches('button')){printMode=e.target===e.currentTarget.lastElementChild;flat=false;update()}}
+$('#view').onclick=e=>{if(e.target.matches('button')){flat=e.target===e.currentTarget.lastElementChild;update()}}
+$('form').oninput=update
+$('form').onreset=()=>{printMode=initialPrint;flat=false;setTimeout(update)}
+$('form').onsubmit=e=>{
+  e.preventDefault();update();if(!file)return
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([file.data],{type:printMode?'model/stl':'image/svg+xml'}))
+  a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+update()
+</script>
+</html>

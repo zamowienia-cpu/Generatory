@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250">
+ <defs>
+ <pattern id="lines" width="40" height="8" patternUnits="userSpaceOnUse"><path d="M0 2 Q10 -1 20 2T40 2 M0 6 Q12 9 23 6 T40 6" stroke="#674126" stroke-opacity=".23" fill="none"/></pattern>
+ <g id="walls"><path transform="matrix(1 .347 0 1 98 100)" d="M0 0H144V76H0Z"/><path transform="matrix(1 -.5 0 1 242 150)" d="M0 0H100V76H0Z"/></g>
+ </defs>
+ <path fill="#674126" opacity=".13" d="M80 179L194 120L367 170L244 239Z"/>
+ <g stroke="#674126" stroke-width="2" stroke-linejoin="round">
+ <path fill="#d09250" d="M98 100L198 50L342 100L242 150Z"/>
+ <path fill="#a06231" d="M198 50V127L342 176V100Z"/>
+ <path fill="#f0bd76" d="M98 100L242 150V226L98 176Z"/>
+ <path fill="#d39652" d="M242 150L342 100V176L242 226Z"/>
+ <use href="#walls" fill="url(#lines)"/>
+ <path fill="#fee2a8" fill-rule="evenodd" d="M98 100L198 50L342 100L242 150Z M113 99L199 56L327 101L241 144Z"/>
+ <g transform="translate(335 0)"><path fill="#49535a" d="M-19 0H19V36L10 48H-10L-19 36Z"/>
+ <path fill="#abb5ba" d="M-23 23H23V32H-23Z"/>
+ <path fill="#efb542" d="M-10 48H10L5 59H-5Z"/>
+ <path stroke="#e45123" stroke-width="3" d="M0 60V98"/>
+ <path stroke="#e45123" fill="#ffda40" d="M0 85L3 94L14 91L6 99L14 105L3 103L0 113L-3 103L-14 106L-6 99L-15 93L-3 95Z"/></g>
+ </g>
+ <g stroke="#674126" fill="none" stroke-width="1.3" opacity=".8">
+ <path d="M89 103H66M89 176H66M73 103V176M69 109L77 97M69 182L77 170"/>
+ <path d="M355 108H378M355 176H378M371 108V176M367 114L375 102M367 182L375 170"/>
+ </g></svg>

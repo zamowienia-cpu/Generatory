@@ -7,7 +7,10 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     page = browser.new_page(viewport=dict(width=1320,height=920))
     page.set_default_timeout(3000)
-    page.set_content((Path(__file__).parent/'generatory/index.html').read_text())
+    catalog = (Path(__file__).parent/"generatory/index.html").read_text()
+    page.set_content(catalog)
+    assert page.locator(".tile").evaluate_all("links => links.map(a=>a.getAttribute('href'))") == ["pudelka/?tryb=laser", "pudelka/?tryb=druk-3d"]
+    page.set_content((Path(__file__).parent/'generatory/pudelka/index.html').read_text())
     def download():
         with page.expect_download() as result:
             page.click('#save')
