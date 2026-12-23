@@ -43,3 +43,15 @@ Wysokość nosidła oznacza wysokość korpusu bez wystającej rączki. Środkow
 ## Pudełka warstwowe
 
 Adres /generatory/ksztalty/ obsługuje sześć profili. Parametr model wybiera kształt początkowy. Każdy projekt zawiera dno, od 2 do 30 ramek i opcjonalnie wieko z wkładką. Wysokość jest wielokrotnością grubości sklejki. Wymiary pomijają grubość warstw kleju. Do cięcia używaj SVG, do podglądu PNG. Testy profili i eksportu uruchom poleceniem `python test_shapes.py`.
+
+### Puzzle
+
+Kategoria `?kategoria=puzzle` udostępnia 10 kształtów po trzy liczby elementów.
+Przykładowy link to `puzzle/?model=motyl&ile=36`. Wymiary są w mm.
+SVG zawiera wspólne linie cięcia i obrys, a kolorowy PNG służy do podglądu.
+
+Dane geometryczne są w repozytorium i działają w przeglądarce bez Pythona.
+Aby je przeliczyć, zainstaluj `numpy shapely==2.2.0 svgpathtools` i wykonaj
+`python make_puzzles.py`. Test `python test_puzzles.py` wymaga również
+Playwright i Chromium. Sprawdza linki, pobieranie i liczbę zamkniętych pól
+w SVG dla wszystkich trzech rodzajów krawędzi.

@@ -64,8 +64,8 @@ b span {font-size:21px}
 .projects .content p{font-size:15px;line-height:1.5}
 .jump{display:inline-block;margin-top:14px;padding:7px 14px;background:white;border:1px solid var(--ff-border);border-radius:8px}
 @media(min-width:965px){
- .projects .tile:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row}
- .projects .tile:last-child:nth-child(3n+1) .art{width:32%;height:auto;min-height:185px}
+ .projects:not(.puzzles) .tile:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row}
+ .projects:not(.puzzles) .tile:last-child:nth-child(3n+1) .art{width:32%;height:auto;min-height:185px}
 }
 [hidden]{display:none!important}
 .categories,.shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
@@ -81,3 +81,13 @@ b span {font-size:21px}
  .projects:has(.tile[hidden]) .tile:last-child:nth-child(3n+1) .art{width:100%}
 }
 .shapes .art img{width:75%;height:145px;transform:none;filter:drop-shadow(0 6px 6px #66402e25)}
+.projects.puzzles{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
+.projects.puzzles .tile .art{width:100%;height:150px;min-height:0}
+.projects.puzzles .art img{height:125px;width:85%;transform:rotate(-4deg);filter:drop-shadow(0 3px 0 #835334) drop-shadow(0 5px 5px #64452529)}
+.puzzles .content{padding:14px}
+.puzzles h3{margin:0 0 12px}
+.puzzles h3 a{font-size:19px;color:var(--ff-text)}
+.levels{display:flex;gap:4px}
+.levels a{flex:1;background:var(--ff-section);border:1px solid var(--ff-border);border-radius:8px;font-size:13px;text-align:center;padding:8px 0}
+.levels a:hover{background:var(--ff-action);color:white;text-decoration:none}
+@media(max-width:440px){.projects.puzzles{grid-template-columns:1fr}.puzzles .content{padding:14px 20px}}

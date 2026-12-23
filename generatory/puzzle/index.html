@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator puzzli do lasera – 30 wzorów SVG | Fajna Fabryka</title>
+<meta name="description" content="Zaprojektuj puzzle ze sklejki. Wybierz 1 z 10 kształtów, od 4 do 100 elementów zależnie od modelu, ustaw wymiary i pobierz SVG do cięcia laserem.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/puzzle/">
+<link rel="stylesheet" href="../katalog.css?v=7">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="wzory.js"></script>
+<script defer src="puzzle.js"></script>
+<script defer src="../visits.js"></script>
+<style>
+.paper{align-self:start;position:sticky;top:14px;gap:14px}
+.views,.seed{display:flex;gap:8px;align-items:center}
+.views{background:var(--ff-bg);border-radius:10px;padding:4px}
+.views button{border:0;background:transparent}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+#legend,output{padding:5px 10px;background:white;text-align:center;border-radius:8px;font-size:14px}
+#scene svg{max-width:100%;height:auto;max-height:395px}
+.seed label{white-space:nowrap;gap:12px}
+#mix{margin-top:15px}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}#legend{font-size:12px}.seed label{gap:4px}.seed input[type=number]{width:75px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../#puzzle">← Puzzle</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+
+<main>
+<small>Cięcie laserem · 30 układanek</small>
+<h1>Generator <em>puzzli</em></h1>
+<p>Wybierz kształt i liczbę elementów. Zmień kierunek wypustek, aby uzyskać własny układ.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Kształt<select name="shape"></select></label>
+<label class="long">Liczba elementów<select name="level"></select></label>
+<label>Szerokość (mm)<input type="number" name="width" value="240" min="100" max="1000" step="0.1" required></label>
+<label class="long">Krawędzie<select name="styleType">
+<option value="zamek">Z wypustkami</option><option value="fala">Faliste</option><option value="proste">Proste</option>
+</select></label>
+<div class="seed"><label>Wzór nr<input name="seed" type="number" min="1" max="999" step="1" value="1" required></label>
+<button id="mix" type="button">Zmień wzór</button></div>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button id="color" aria-pressed="true">Układanka</button><button id="outline" aria-pressed="false">Linie cięcia</button></div>
+<div id="scene" role="img" aria-label="Podgląd puzzli"><noscript>Włącz JavaScript, aby zaprojektować puzzle.</noscript></div>
+<output id="status" aria-live="polite"></output><p id="legend"></p>
+</div>
+</div>
+<section class="guide">
+<h2>Jak zrobić puzzle ze sklejki na laserze?</h2>
+<p>Do prostokątnego zdjęcia pasują klasyczne puzzle z 6, 24 lub 100 części. W sercu, kole, motylu, kocie i pozostałych sylwetkach podział biegnie pod różnymi kątami. Krótkie krawędzie pozostają proste, żeby ograniczyć powstawanie drobnych wypustek. Wzór zmienia kierunki łączeń, zachowując obrys i liczbę części.</p>
+<h3>Jak przygotować własną grafikę?</h3>
+<p>Otwórz SVG w CorelDRAW lub programie lasera w skali 1:1, w milimetrach. Umieść własną ilustrację pod obrysem puzzli. Najpierw wykonaj nadruk lub grawer, potem wytnij linie wewnętrzne, a na końcu obrys. Kolory w podglądzie PNG służą do rozróżnienia części.</p>
+<h3>Jak uwzględnić szerokość rzazu?</h3>
+<p>Każda para sąsiednich elementów ma jedną wspólną linię cięcia. Rzaz tworzy luz między nimi. Pozostaw kompensację wewnętrznych linii wyłączoną i sprawdź dopasowanie na próbce sklejki. Przy szerokim rzazie powiększ układankę lub wybierz mniej części. Małe elementy i ostre końcówki wymagają ostrożności.</p>
+</section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main></body></html>
