@@ -2,7 +2,22 @@
 <html lang="pl" data-project="ff-generatory">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generator pudełek | Fajna Fabryka</title>
+<title>Generator pudełek na wymiar – SVG do lasera i STL do druku 3D</title>
+<meta name="description" content="Zaprojektuj pudełko ze sklejki na ząbki, dobierz pokrywkę i kerf, pobierz SVG w skali 1:1 lub stwórz otwarte pudełko do druku 3D w formacie STL.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/pudelka/">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Generator pudełek na wymiar",
+  "url":"https://fajnafabryka.pl/generatory/pudelka/",
+  "applicationCategory":"DesignApplication",
+  "operatingSystem":"Any",
+  "inLanguage":"pl",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}
+}
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#2B2A29;background:#F4EEE4;font:15px Arial,sans-serif}
 header{border-top:6px solid #B38A00;background:white;border-bottom:1px solid #E4D8C8}
@@ -38,6 +53,9 @@ input{width:68px;border:none;font:bold 16px Arial;color:#2B2A29}
 #scene svg{width:100%;max-height:465px}
 footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:14px;color:#4f626d}
 @media(max-width:850px){article{grid-template-columns:1fr}.viewer{grid-row:1}main{padding-block:24px}.bar{padding:12px}nav span{padding:4px 10px}#scene{min-height:190px}.tabs button{padding:10px}nav{font-size:18px;height:60px}}
+.guide{margin-top:24px;padding:24px;background:#FBF7F1;font-size:16px;line-height:1.7}
+.guide h3{margin:18px 0 4px;font-size:17px}
+.guide p{max-width:85ch}
 </style>
 <header><nav><a href="../" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px"><img src="../logo.svg" width="32" height="46" alt="">Fajna Fabryka</a><a href="../" style="color:#806000;font-size:14px;letter-spacing:0;margin-left:auto">← Generatory</a></nav></header>
 <main><h1>Generator pudełek</h1>
@@ -81,7 +99,19 @@ footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:
 <div id="scene"></div>
 <footer id="info" aria-live="polite"></footer>
 </section>
-</article></main>
+</article>
+<section class="guide">
+<h2>Jak korzystać z generatora pudełek?</h2>
+<h3>Jak obliczyć wymiary wewnętrzne?</h3>
+<p>Od szerokości i głębokości odejmij grubość dwóch ścianek. Na przykład otwarte pudełko 160 × 100 × 75 mm ze sklejki 3 mm ma w środku 154 × 94 × 72 mm. Ze zdejmowaną pokrywką i wkładką przy tej samej wysokości zewnętrznej zostaje 66 mm wysokości użytkowej.</p>
+<h3>Jak dobrać kerf do cięcia sklejki laserem?</h3>
+<p>Wytnij próbny kwadrat 30 × 30 mm bez kompensacji na tej samej sklejce i przy tych samych ustawieniach lasera. Jeśli wycięty element ma 29,85 mm szerokości, wpisz kerf 0,15 mm. Generator przesunie kontur o połowę tej wartości na każdą stronę. Jeśli kompensację stosujesz w programie lasera, w generatorze zostaw 0 mm. Przed cięciem całego arkusza sprawdź spasowanie ząbków na próbce.</p>
+<h3>Dlaczego linie SVG wyglądają na przerywane?</h3>
+<p>Przy grubości 0,01 mm przeglądarka może pominąć część linii na ekranie. Obejrzyj rozkrój w podglądzie PNG. Do cięcia użyj pliku SVG i sprawdź skalę 1:1 po imporcie. Grubość czerwonej linii nie zmienia kerfu.</p>
+<h3>Jak wydrukować pudełko 3D?</h3>
+<p>Wybierz „Druk 3D”, ustaw wymiary i grubość materiału. Dno i ścianki będą miały tę samą grubość. Pobierz STL, otwórz go w slicerze w milimetrach i sprawdź, czy podstawa mieści się na stole drukarki.</p>
+</section>
+</main>
 <script>
 const $=s=>document.querySelector(s), fmt=n=>+n.toFixed(3)
 const initialPrint = new URLSearchParams(location.search).get("tryb")==="druk-3d"
