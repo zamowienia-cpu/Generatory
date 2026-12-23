@@ -111,7 +111,9 @@ footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:
 <h3>Jak wydrukować pudełko 3D?</h3>
 <p>Wybierz „Druk 3D”, ustaw wymiary i grubość materiału. Dno i ścianki będą miały tę samą grubość. Pobierz STL, otwórz go w slicerze w milimetrach i sprawdź, czy podstawa mieści się na stole drukarki.</p>
 </section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font:14px/1.7 Arial,Helvetica,sans-serif"></div>
 </main>
+<script defer src="/generatory/visits.js"></script>
 <script>
 const $=s=>document.querySelector(s), fmt=n=>+n.toFixed(3)
 const initialPrint = new URLSearchParams(location.search).get("tryb")==="druk-3d"

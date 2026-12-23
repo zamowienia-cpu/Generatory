@@ -23,3 +23,7 @@ W Settings → Secrets and variables → Actions w repozytorium Generatory ustaw
 - OVH_SFTP_PORT — opcjonalnie, domyślnie 22
 
 W Secrets ustaw OVH_FTP_PASSWORD. Pierwsze wdrożenie uruchom w Actions → Wdróż generatory na OVH → Run workflow na main. Następne zmiany w generatory/ lub konfiguracji wdrożenia na main trafią na serwer automatycznie. Skrypt sprawdza powiązanie katalogu z publicznym adresem za pomocą tymczasowego pliku tekstowego, wgrywa pliki śledzone w generatory/ i porównuje publiczny index.html z wersją z repozytorium. Nie usuwa starych plików.
+
+## Odwiedziny
+
+Katalog i generator używają wspólnego licznika. PHP z PDO SQLite zapisuje sumę w katalogu fabryka-generatory-data obok katalogu głównego witryny. Ciasteczko fabryka_generatory_visit zapobiega ponownemu naliczeniu przez 30 minut. GET /generatory/visits.php odczytuje sumę bez naliczania. Na serwerze statycznym licznik pozostaje ukryty.
