@@ -75,3 +75,11 @@ Na stronie głównej są kafelki kategorii laserowych. Adres
 `druk-3d/` prowadzi do formularza STL. Dotychczasowy parametr
 `?kategoria=druk` przekierowuje do tego działu. Nawigację, stare linki
 i układ mobilny sprawdza `python test_catalog.py`.
+
+### Kuwety
+
+W katalogu `?kategoria=kuwety` dostępne są tacki na dokumenty A4 i A5,
+kuwety warsztatowe i organizer. Wymiary wejściowe są wewnętrzne.
+Wspólny plik `arkusz.js` obsługuje kompensację obrysów i rozmieszczanie
+części dla kuwet i FLEX. Testy `python test_trays.py` oraz
+`python test_flex.py` wymagają Shapely 2, Playwright i Chromium.

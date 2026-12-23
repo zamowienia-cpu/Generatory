@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     for width in [320,375,700,980,1280]:
         page.set_viewport_size(dict(width=width,height=820))
         page.goto(base)
-        assert page.locator('.category:visible').count()==9
+        assert page.locator('.category:visible').count()==10
         assert page.locator('.tile:visible').count()==0
         assert page.evaluate('document.documentElement.scrollWidth')<=width
         assert page.evaluate('Array.from(document.images).every(i=>i.naturalWidth)')

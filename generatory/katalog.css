@@ -74,7 +74,7 @@ b span {font-size:21px}
  .projects:has(.tile[hidden]) .tile:last-child:nth-child(3n+1){grid-column:auto;flex-direction:column}
  .projects:has(.tile[hidden]) .tile:last-child:nth-child(3n+1) .art{width:100%}
 }
-.flex .art img,.shapes .art img{width:75%;height:145px;transform:none;filter:drop-shadow(0 6px 6px #66402e25)}
+.trays .art img,.flex .art img,.shapes .art img{width:75%;height:145px;transform:none;filter:drop-shadow(0 6px 6px #66402e25)}
 .projects.puzzles{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
 .projects.puzzles .tile .art{width:100%;height:150px;min-height:0}
 .projects.puzzles .art img{height:125px;width:85%;transform:rotate(-4deg);filter:drop-shadow(0 3px 0 #835334) drop-shadow(0 5px 5px #64452529)}
@@ -135,4 +135,9 @@ b span {font-size:21px}
  .category:last-child:nth-child(odd){grid-column:1/-1;min-height:110px}
  .category:last-child:nth-child(odd) img{height:80%;width:32%;inset:10% 3% auto auto}
  .category:last-child:nth-child(odd):before{top:-15px;right:3%}
+}
+@media(min-width:971px){
+ .directory-grid:has(> :nth-child(10):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .directory-grid:has(> :nth-child(10):last-child) .category{grid-column:span 2}
+ .directory-grid:has(> :nth-child(10):last-child) .category:nth-last-child(-n+4){grid-column:span 3}
 }
