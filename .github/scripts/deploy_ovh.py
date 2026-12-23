@@ -48,7 +48,15 @@ def tracked_files():
 
 def destination(sftp, directory):
     # Confirm the public URL maps to this directory before replacing anything.
-    names = sftp.listdir(directory)
+    try:
+        names = sftp.listdir(directory)
+    except FileNotFoundError:
+        if directory != "www/generatory":
+            raise
+        # A restricted OVH account can already be rooted in www/generatory.
+        print("Brak ścieżki www/generatory. Sprawdzam katalog startowy konta.")
+        directory = "."
+        names = sftp.listdir(directory)
     if "index.html" in names:
         with sftp.open(str(PurePosixPath(directory, "index.html")), "rb") as current:
             if b'data-project="ff-generatory"' not in current.read(4096):
