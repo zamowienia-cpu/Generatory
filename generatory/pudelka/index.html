@@ -46,6 +46,7 @@ input{width:68px;border:none;font:bold 16px Arial;color:#2B2A29}
 #png[hidden]{display:none}
 #save:disabled,#png:disabled{opacity:.5}
 #reset{color:#806000}select{width:100%;margin:-5px 0 6px;padding:11px 6px;font:15px Arial;border:1px solid #E4D8C8;border-radius:8px;background:white;color:#2B2A29}
+[hidden]{display:none!important}
 #err{color:#b32b21}
 .viewer{display:flex;flex-direction:column;background:radial-gradient(#dbe2e6 .85px,transparent 1px) center/18px 18px white}
 .bar{padding:18px 20px}
@@ -64,12 +65,14 @@ footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:
 <section><form novalidate>
 <div class="row"><h2>Parametry</h2><button id="reset" type="reset">↺ &nbsp; Resetuj</button></div>
 <div class="tabs" id="mode"><button type="button">Cięcie laserem</button><button type="button">Druk 3D</button></div>
-<small>Wymiary zewnętrzne</small>
+<div id="variants"><label for="variant">Rodzaj pudełka</label><select id="variant"></select></div>
+<small>Wymiary zewnętrzne korpusu</small>
 <label>Szerokość <span><input type="number" required min="1" max="2000" step=".1" value="160">mm</span></label>
 <label>Głębokość <span><input type="number" required min="1" max="2000" step=".1" value="100">mm</span></label>
 <label>Wysokość <span><input type="number" required min="1" max="2000" step=".1" value="75">mm</span></label>
 <label>Grubość materiału <span><input type="number" required min=".1" max="100" step=".1" value="3">mm</span></label>
 <div id="laser">
+<label id="custom"><strong id="extraTitle"></strong><span><input id="extra" type="number" required><i id="unit" style="font-style:normal"></i></span></label>
 <label>Kerf (rzaz) <span><input id="kerf" type="number" required min="0" max="1" step=".01" value="0">mm</span></label>
 <small>Wpisz pełną szerokość cięcia. Jeśli kompensację ustawia laser, zostaw 0.</small>
 <label for="lid">Pokrywka</label>
@@ -102,6 +105,9 @@ footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:
 </article>
 <section class="guide">
 <h2>Jak korzystać z generatora pudełek?</h2>
+<p>Wybierz rodzaj pudełka przed ustawieniem wymiarów. Każdy model ma własne wymiary startowe i dopasowaną pokrywkę. W wariancie klasycznym możesz samodzielnie wybrać wieko. Dodatkowe okucia i sznurek nie są częścią rozkroju.</p>
+<h3>Jak zamontować uchwyty?</h3>
+<p>W skrzynce uchwyty wycinasz bezpośrednio w bokach. Koszyk ma po dwa otwory na sznurek z każdej strony. Nosidło ma osobną płytę z wycięciem na dłoń. Wklej ją pionowo między krótsze ściany. Używaj pudełek do lekkich przedmiotów i sprawdź połączenia przed przenoszeniem.</p>
 <h3>Jak obliczyć wymiary wewnętrzne?</h3>
 <p>Od szerokości i głębokości odejmij grubość dwóch ścianek. Na przykład otwarte pudełko 160 × 100 × 75 mm ze sklejki 3 mm ma w środku 154 × 94 × 72 mm. Ze zdejmowaną pokrywką i wkładką przy tej samej wysokości zewnętrznej zostaje 66 mm wysokości użytkowej.</p>
 <h3>Jak dobrać kerf do cięcia sklejki laserem?</h3>
@@ -119,11 +125,100 @@ const $=s=>document.querySelector(s), fmt=n=>+n.toFixed(3)
 const initialPrint = new URLSearchParams(location.search).get("tryb")==="druk-3d"
 let printMode=initialPrint, flat=false, file
 // Odd divisions keep opposite edges symmetric even when traversed in reverse.
+const variants={
+  klasyczne:['Klasyczne bez uchwytów','open',160,100,75,''],
+  uchwyty:['Skrzynka z uchwytami','open',280,180,145,'Dwa wycięcia w krótszych bokach. Przed przenoszeniem sprawdź wytrzymałość połączeń.', 'Długość uchwytu',90,45,250],
+  sznurek:['Koszyk na sznurku','open',240,160,120,'Przewlecz dwa odcinki sznurka przez pary otworów w bokach. Zawiąż węzły od środka. Sznurek kup osobno.','Średnica otworów',9,4,22],
+  nosidlo:['Nosidło z rączką','open',260,150,105,'Wklej pionową płytę z rączką pośrodku dna i przyklej do obu boków. Wysokość dotyczy korpusu. Rączka wystaje o 62 mm. Tylko do lekkich przedmiotów.','Długość chwytu',100,55,250],
+  galka:['Szkatułka z gałką','lift',155,110,65,'Sklej warstwy wieka, wyrównując otwory. Przykręć osobno kupioną gałkę. Śruba musi przejść przez dwie warstwy sklejki.','Otwór pod śrubę',4.5,2,12],
+  okienko:['Pudełko z okienkiem','lift',200,135,80,'Wycentruj i sklej obie warstwy wieka. Okienko jest otwarte. Możesz podkleić je od środka osobnym arkuszem przezroczystym.','Szerokość ramki',21,10,120],
+  chusteczki:['Pudełko na chusteczki','lift',245,135,95,'Sklej obie części zdejmowanej pokrywki, wyrównując wycięcia. Otwór na chusteczki ma 38 mm szerokości.','Długość otworu',140,55,300],
+  skarbonka:['Skarbonka','lift',120,100,120,'Wyrównaj szczeliny obu płyt i sklej pokrywkę. Otwór ma szerokość 4 mm. Zdejmij wieko, aby wyjąć monety.','Długość szczeliny',35,25,90],
+  kredki:['Pojemnik na kredki','fixed',240,105,95,'Dwa rzędy po sześć otworów w stałym wieku. Przed sklejeniem sprawdź średnicę najgrubszej kredki.','Średnica otworów',14,6,30],
+  azur:['Skrzynka ażurowa','open',240,145,120,'Obie dłuższe ścianki mają po siedem podłużnych otworów wentylacyjnych. Połącz ścianki z dnem na ząbki.','Szerokość szczelin',12,4,40],
+  organizer:['Organizer z przegródkami','open',225,135,90,'Wklej przegrody poprzecznie w równych odstępach. Są o 5 mm niższe od ścian i mają łącznie 0,3 mm luzu na długości.','Liczba komór',4,2,10]
+}
+const requested=new URLSearchParams(location.search).get('model')
+const initialVariant=Object.hasOwn(variants,requested)?requested:'klasyczne'
+for(const [id,[title]] of Object.entries(variants)){
+  $('#variant').add(new Option(title,id,id===initialVariant,id===initialVariant))
+}
+function configure(id,initial=false){
+  const [,lid,w,d,h,,name,value,min,max]=variants[id]
+  const set=(el,v)=>{
+    if(initial)el.defaultValue=v
+    el.value=v
+  }
+  if(initial)$('#lid option[value="'+lid+'"]').defaultSelected=true
+  $('#lid').value=lid
+  ;[w,d,h].forEach((v,i)=>set(document.querySelectorAll('input')[i],v))
+  const input=$('#extra')
+  input.min=min||0
+  input.max=max||1
+  input.step=id==='organizer'?1:0.1
+  set(input,value||0)
+  $('#extraTitle').textContent=name||''
+  $('#unit').textContent=id==='organizer'?'':'mm'
+}
+configure(initialVariant,true)
+function features(id,w,d,h,t,lid,v){
+  const result={id,lid:[],side:[],front:[],panels:[],handle:[]}
+  const padding=Math.max(5,2*t)
+  const wall=h-t-(lid==='open'?0:t)
+  const slot=(x,y,a,b,r=Math.min(a,b)/2)=>({x,y,a,b,r})
+  const top=(...args)=>result.lid.push(slot(...args))
+  switch(id){
+    case 'uchwyty':result.side.push(slot(0,14+padding,v,28));break
+    case 'sznurek':
+      for(const sign of [-1,1])result.side.push(slot(sign*d*.24,padding+v/2,v,v))
+      if(d*.48<v+padding)result.error='Zwiększ głębokość koszyka.'
+      break
+    case 'nosidlo':
+      result.panels.push([w-2*t-.3,wall+62])
+      result.handle.push(slot(0,29,v,28))
+      if(t>7 || d<3*t+24)result.error='Wybierz sklejkę do 7 mm i zwiększ głębokość nosidła.'
+      break
+    case 'galka':top(0,0,v,v);break
+    case 'okienko':top(0,0,w-2*v,d-2*v,3);break
+    case 'chusteczki':top(0,0,v,38);break
+    case 'skarbonka':top(0,0,v,4);break
+    case 'kredki':
+      for(let i=0;i<6;i++)for(const sign of [-1,1])top((i-2.5)*(w-2*t-.5)/6,sign*(d-2*t-.5)/4,v,v)
+      break
+    case 'azur':
+      for(let i=-3;i<=3;i++)result.front.push(slot(i*w/8,wall/2,v,wall*.64))
+      break
+    case 'organizer':
+      if((w-(v+1)*t)/v<8 || wall<12)result.error='Zwiększ wymiary lub zmniejsz liczbę komór.'
+      for(let i=1;i<Math.min(v,10);i++)result.panels.push([d-2*t-.3,wall-5])
+      break
+  }
+  // Coordinates use horizontal centres and distance from the top of each wall.
+  for(const [list,width,height,centered] of [
+    [result.lid,w-2*t-.5,d-2*t-.5,true],[result.front,w-2*t,wall,false],
+    [result.side,d-2*t,wall,false],[result.handle,w-2*t-.3,wall+62,false]
+  ]){
+    for(const {x,y,a,b} of list){
+      if(Math.min(a,b)<2 || Math.abs(x)+a/2+padding>width/2 ||
+         Math.abs(y-(centered?0:height/2))+b/2+padding>height/2+1e-8){
+        result.error='Za mało miejsca na wycięcia. Powiększ pudełko lub zmień parametr projektu.'
+      }
+    }
+  }
+  return result
+}
+function apertures(list,x,y,offset){
+  return list.map(s=>{
+    const a=fmt(s.a-2*offset),b=fmt(s.b-2*offset)
+    const r=fmt(Math.min(s.r,s.a/2,s.b/2)-offset)
+    return `<rect x="${fmt(x+s.x-a/2)}" y="${fmt(y+s.y-b/2)}" width="${a}" height="${b}" rx="${r}"/>`
+  }).join('')
+}
 function fingers(length,t){
   const count=Math.max(3,2*Math.round((length/Math.max(3*t,5)-1)/2)+1)
   return Array.from({length:(count-1)/2},(_,i)=>[(2*i+1)*length/count,(2*i+2)*length/count])
 }
-function layout(w,d,h,t,kerf,lid,stroke){
+function layout(w,d,h,t,kerf,lid,stroke,features){
   const fixed=lid==='fixed', loose=lid==='lift'||lid==='hole'
   const top=lid==='open'?0:t, height=h-top-t
   const gap=5, margin=2, r=kerf/2
@@ -154,7 +249,12 @@ function layout(w,d,h,t,kerf,lid,stroke){
     }).join(' L')
     let shape='<path id="'+name+'" d="M'+path+' Z"/>'
     if(hole)shape+='<circle cx="'+fmt(x+width/2)+'" cy="'+fmt(y+depth/2)+'" r="'+fmt(10-r)+'"/>'
-    parts.push(shape)
+    let holes=''
+    if(name.startsWith('front'))holes=apertures(features.front,x+width/2,y,r)
+    if(name.startsWith('bok'))holes=apertures(features.side,x+width/2,y,r)
+    if(name==='wieko'||name==='wkladka')holes=apertures(features.lid,x+width/2,y+depth/2,r)
+    if(name==='panel-0')holes=apertures(features.handle,x+width/2,y,r)
+    parts.push(holes+shape)
   }
   const base=[notch,notch,notch,notch]
   const sideX=margin+w+gap, wall=h-(loose?t:0)
@@ -175,11 +275,16 @@ function layout(w,d,h,t,kerf,lid,stroke){
       right+=gap+d-2*inset
     }
   }
+  features.panels.forEach(([a,b],i)=>{
+    panel('panel-'+i,sideX,margin+right+gap,a,b)
+    right+=gap+b
+    width=Math.max(width,w+gap+a)
+  })
   const W=fmt(width+2*margin),H=fmt(Math.max(d+2*(wall+gap),right)+2*margin)
   const shapes=parts.join('\n')
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">
 <desc>Wygenerowano dzięki www.fajnafabryka.pl</desc>
-<metadata>https://www.fajnafabryka.pl/generatory/ | ${w} × ${d} × ${h} mm | sklejka ${t} mm | kerf ${kerf} mm | ${lid}</metadata>
+<metadata>https://www.fajnafabryka.pl/generatory/ | ${w} × ${d} × ${h} mm | sklejka ${t} mm | kerf ${kerf} mm | ${lid} | ${features.id}</metadata>
 <g fill="none" stroke="#ff0000" stroke-width="${stroke}">
 ${shapes}
 </g></svg>`
@@ -201,14 +306,35 @@ function mesh(w,d,h,t){
   }
   return out+'endsolid box\n'
 }
-function model(w,d,h,t,lid){
-  const k=Math.min(490/(w+.76*d),285/(h+.32*w+.47*d))
-  const point=(x,y,z)=>[350+k*(x-w/2-.76*(y-d/2)),202+k*(.32*(x-w/2)+.47*(y-d/2)+h/2-z)]
+function model(w,d,h,t,lid,features){
+  const rise=features.id==='nosidlo'?62:0
+  const k=Math.min(490/(w+.76*d),285/(h+rise+.32*w+.47*d))
+  const point=(x,y,z)=>[350+k*(x-w/2-.76*(y-d/2)),202+k*(.32*(x-w/2)+.47*(y-d/2)+(h+rise)/2-z)]
   const ring=(z,r=0)=>[point(r,r,z),point(w-r,r,z),point(w-r,d-r,z),point(r,d-r,z)]
   const a=ring(0),b=ring(h),c=ring(h,t),e=ring(t,t)
   const colors=printMode?['#498f96','#2c727d','#74b1b5','#9cd9d6','#cef2ea']:['#c08c57','#976139','#c58b50','#e8b578','#ffe1ac']
   const poly=(ps,i)=>`<polygon points="${ps.join(' ')}" fill="${colors[i]}" stroke="${printMode?'#26545b':'#80522f'}" stroke-linejoin="round" stroke-width="1"/>`
   const edge=(u,v,i,j)=>poly([u[i],u[(i+1)%4],v[(i+1)%4],v[i]],j)
+  function openings(list,map){
+    const p=map(0,0),u=map(1,0),v=map(0,1)
+    return `<g transform="matrix(${u[0]-p[0]} ${u[1]-p[1]} ${v[0]-p[0]} ${v[1]-p[1]} ${p.join(' ')})" fill="#57351e">${apertures(list,0,0,0)}</g>`
+  }
+  function dividers(){
+    if(!features.panels.length)return ''
+    if(features.id==='nosidlo'){
+      const y=(d+t)/2,z=h+62
+      return poly([point(t,y,t),point(w-t,y,t),point(w-t,y,z),point(t,y,z)],3)
+        +poly([point(t,y,z),point(w-t,y,z),point(w-t,y-t,z),point(t,y-t,z)],4)
+        +openings(features.handle,(a,b)=>point(w/2+a,y,z-b))
+    }
+    let out=''
+    for(let i=1;i<=features.panels.length;i++){
+      const x=t/2+i*(w-t)/(features.panels.length+1),z=h-5
+      out+=poly([point(x,t,z),point(x,d-t,z),point(x,d-t,t),point(x,t,t)],2)
+        +poly([point(x,t,z),point(x,d-t,z),point(x-t,d-t,z),point(x-t,t,z)],4)
+    }
+    return out
+  }
   function joints(){
     if(printMode)return ''
     let out=''
@@ -246,15 +372,39 @@ function model(w,d,h,t,lid){
     }
     return out
   }
+  // Optional hardware is illustrative only and never enters the cutting layout.
+  function fitting(){
+    if(features.id==='galka'){
+      const [x,y]=point(w/2,d/2,h)
+      const r=k*Math.min(11,w/7,d/7)
+      return `<g stroke="#63391d" stroke-width="1.3">
+        <ellipse cx="${x}" cy="${y}" rx="${r*.65}" ry="${r*.34}" fill="#9c6533"/>
+        <circle cx="${x}" cy="${y-r}" r="${r}" fill="#bb8042"/>
+        <ellipse cx="${x-r*.26}" cy="${y-r*1.35}" rx="${r*.45}" ry="${r*.23}" fill="#ffdb95" stroke="none"/>
+      </g>`
+    }
+    if(features.id==='sznurek'){
+      const [[x,y],[u,v]]=features.side.map(s=>point(w,d/2+s.x,h-s.y))
+      const drop=Math.min(h*.54,d*.44)*k
+      const line=`M${x} ${y} C${x+drop*.5} ${y+drop},${u+drop*.5} ${v+drop},${u} ${v}`
+      const width=k*features.side[0].a*.8
+      return `<g fill="none" stroke-linecap="round"><path d="${line}" stroke="#593823" stroke-width="${width+2}"/><path d="${line}" stroke="#ffe0a2" stroke-width="${width}"/><path d="${line}" stroke="#b28b55" stroke-dasharray="2 4" stroke-width="${width}"/></g>`
+    }
+    return ''
+  }
   function dim(p,q,x,y,n){
     const X=(p[0]+q[0])/2+x,Y=(p[1]+q[1])/2+y
     return `<path d="M${p}l${x} ${y} L${q[0]+x} ${q[1]+y} L${q}" fill="none" stroke="#60818a"/><rect x="${X-33}" y="${Y-13}" width="66" height="26" rx="6" fill="white"/><text x="${X}" y="${Y+6}" text-anchor="middle" fill="#274653" font-size="18">${n}</text>`
   }
   return `<svg viewBox="0 0 700 430" role="img" aria-label="Pudełko z wymiarami"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter></defs>
   <polygon points="${a.join(' ')}" transform="translate(0 10)" fill="#273336" opacity=".19" filter="url(#blur)"/>
-  ${poly(e,0)+edge(e,c,3,0)+edge(e,c,0,1)+edge(a,b,1,2)+edge(a,b,2,3)}
+  ${poly(e,0)+edge(e,c,3,0)+edge(e,c,0,1)+dividers()+edge(a,b,1,2)+edge(a,b,2,3)}
   ${b.map((_,i)=>edge(b,c,i,4)).join('')}
   ${joints()}
+  ${openings(features.front,(x,y)=>point(w/2+x,d,h-y))}
+  ${openings(features.side,(x,y)=>point(w,d/2+x,h-y))}
+  ${openings(features.lid,(x,y)=>point(w/2+x,d/2+y,h))}
+  ${fitting()}
   ${dim(a[3],a[2],0,38,w)+dim(a[2],a[1],0,38,d)+dim(b[3],a[3],-48,0,h)}</svg>`
 }
 function update(){
@@ -265,6 +415,12 @@ function update(){
   $('#view').lastElementChild.hidden=printMode
   $('#view').lastElementChild.style.display=printMode?'none':''
   $('#save span').textContent=printMode?'Pobierz STL':'Pobierz SVG'
+  const id=printMode?'klasyczne':$('#variant').value
+  const classic=id==='klasyczne'
+  $('#variants').hidden=printMode
+  $('#custom').hidden=$('#extra').disabled=classic
+  $('#lid').disabled=!classic
+  $('h1').textContent=classic?'Generator pudełek':variants[id][0]
   const lid=printMode?'open':$('#lid').value
   const kerf=$('#kerf').valueAsNumber
   const loose=lid==='lift'||lid==='hole'
@@ -277,11 +433,13 @@ function update(){
     lift:'Wycentruj i przyklej mniejszą płytkę od spodu wieka. Luz wynosi 0,25 mm na stronę.',
     hole:'Sklej obie płytki wieka, wyrównując otwory Ø20 mm. Luz wkładki wynosi 0,25 mm na stronę.'
   }
-  $('#hint').textContent=printMode?'Model w milimetrach. Sprawdź grubość ścian i rozmiar stołu w slicerze.':tips[lid]
+  const detail=features(id,w,d,h,t,lid,$('#extra').valueAsNumber)
+  $('#hint').textContent=!classic?variants[id][5]:printMode?'Model w milimetrach. Sprawdź grubość ścian i rozmiar stołu w slicerze.':tips[lid]
   const height=h-t-(lid==='open'?0:t)
   const minSpan=Math.max(3*t,3)
   let error=''
-  if(!printMode && !$('#kerf').validity.valid)error='Podaj kerf od 0 do 1 mm z dokładnością do 0,01 mm.'
+  if(!classic && !$('#extra').validity.valid)error='Dozwolony zakres parametru od '+$('#extra').min+' do '+$('#extra').max+(id==='organizer'?' (liczba całkowita).':' mm.')
+  else if(!printMode && !$('#kerf').validity.valid)error='Podaj kerf od 0 do 1 mm z dokładnością do 0,01 mm.'
   else if(!$('form').checkValidity())error='Wymiary 1–2000 mm, grubość 0,1–100 mm. Dokładność do 0,1 mm.'
   else if(printMode && (w<=2*t||d<=2*t||h<=t))error='Zwiększ wymiary lub zmniejsz grubość materiału.'
   else if(!printMode){
@@ -289,19 +447,25 @@ function update(){
     else if(Math.min(w-2*t,d-2*t,height)+1e-8<minSpan)error='Na ząbki potrzeba co najmniej '+fmt(minSpan+2*t)+' mm szerokości i głębokości oraz '+fmt(minSpan+t+(lid==='open'?0:t))+' mm wysokości.'
     else if(lid==='hole' && Math.min(w,d)<20+2*(t+0.25+Math.max(t,2)))error='Zwiększ szerokość i głębokość, aby zmieścić otwór Ø20 mm i jego obrzeże.'
   }
+  if(!error && detail.error)error=detail.error
   $('#err').textContent=error
   $('#png').hidden=printMode
   $('#png').disabled=$('#save').disabled=!!error
   if(error){$('#scene').textContent='Brak podglądu';$('#info').textContent='';file=null;return}
-  const {W,H,svg,shapes,count}=printMode?{}:layout(w,d,h,t,kerf,lid,$('#stroke').value)
-  file={data:printMode?mesh(w,d,h,t):svg,name:'pudelko-'+[w,d,h].join('x')+(printMode?'.stl':'-'+lid+'-kerf-'+kerf+'.svg')}
-  $('#scene').innerHTML=flat?`<svg viewBox="0 0 700 430" role="img" aria-label="Rozkrój SVG"><svg x="20" y="12" width="660" height="406" viewBox="0 0 ${W} ${H}" fill="none" stroke="#ff0000" stroke-width="${Math.max(W,H)/500}">${shapes}</svg></svg>`:model(w,d,h,t,lid)
-  $('#info').textContent=(printMode?'':count+' elementów · ')+(flat?'Arkusz SVG · '+W+' × '+H+' mm':'Wnętrze · '+[w-2*t,d-2*t,height-(loose?t:0)].map(fmt).join(' × ')+' mm')
+  const {W,H,svg,shapes,count}=printMode?{}:layout(w,d,h,t,kerf,lid,$('#stroke').value,detail)
+  file={data:printMode?mesh(w,d,h,t):svg,name:(classic?'pudelko':id)+'-'+[w,d,h].join('x')+(printMode?'.stl':'-'+lid+'-kerf-'+kerf+'.svg')}
+  $('#scene').innerHTML=flat?`<svg viewBox="0 0 700 430" role="img" aria-label="Rozkrój SVG"><svg x="20" y="12" width="660" height="406" viewBox="0 0 ${W} ${H}" fill="none" stroke="#ff0000" stroke-width="${Math.max(W,H)/500}">${shapes}</svg></svg>`:model(w,d,h,t,lid,detail)
+  const chamber=id==='organizer'?[(w-t)/$('#extra').valueAsNumber-t,d-2*t,height]:
+    id==='nosidlo'?[w-2*t,(d-3*t)/2,height]:null
+  $('#info').textContent=(printMode?'':count+' elementów · ')+(flat?'Arkusz SVG · '+W+' × '+H+' mm':chamber?'Komora · '+chamber.map(fmt).join(' × ')+' mm':'Wnętrze · '+[w-2*t,d-2*t,height-(loose?t:0)].map(fmt).join(' × ')+' mm')
 }
 $('#mode').onclick=e=>{if(e.target.matches('button')){printMode=e.target===e.currentTarget.lastElementChild;flat=false;update()}}
 $('#view').onclick=e=>{if(e.target.matches('button')){flat=e.target===e.currentTarget.lastElementChild;update()}}
-$('form').oninput=update
-$('form').onreset=()=>{printMode=initialPrint;flat=false;setTimeout(update)}
+$('form').oninput=e=>{
+  if(e.target.id==='variant')configure(e.target.value)
+  update()
+}
+$('form').onreset=()=>{printMode=initialPrint;flat=false;setTimeout(()=>{configure(initialVariant);update()})}
 $('form').onsubmit=e=>{
   e.preventDefault();update();if(!file)return
   downloadBlob(new Blob([file.data],{type:printMode?'model/stl':'image/svg+xml'}),file.name)
@@ -332,6 +496,12 @@ $('#png').onclick=()=>{
   ctx.strokeStyle='#ff0000'
   for(const path of svg.querySelectorAll('path')){
     ctx.stroke(new Path2D(path.getAttribute('d')))
+  }
+  for(const rect of svg.querySelectorAll('rect')){
+    const [x,y,w,h,r]=['x','y','width','height','rx'].map(key=>Number(rect.getAttribute(key)))
+    ctx.beginPath()
+    ctx.roundRect(x,y,w,h,r)
+    ctx.stroke()
   }
   for(const circle of svg.querySelectorAll('circle')){
     const [x,y,r]=['cx','cy','r'].map(key=>Number(circle.getAttribute(key)))

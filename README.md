@@ -33,3 +33,9 @@ Katalog i generator używają wspólnego licznika. PHP z PDO SQLite zapisuje sum
 Sekcja Top 10 to wybór redakcyjny. Każdy projekt ma własną stronę i miniaturę. Wspólna geometria w laser.js generuje kontury cięcia i opcjonalny grawer. Wymiary podawane są w mm, do obszaru SVG dodajemy margines 2 mm. W tych projektach kompensację rzazu ustaw w programie lasera. Krzywe znaków pochodzą z DejaVu Sans Bold (generatory/font-license.txt). Tekst jest przetwarzany lokalnie.
 
 Testy stron, SVG i PNG uruchom poleceniem `python test_laser.py` z katalogu repozytorium.
+
+## Kolekcja pudełek
+
+Pod adresem /generatory/#pudelka jest dziesięć dodatkowych modeli. Parametr model w adresie generatora wybiera wariant z listy variants. Parametry i podglądy pozostają pod wspólnym adresem kanonicznym /generatory/pudelka/. Kategorie są dostępne przez parametr kategoria w katalogu. Testy filtrów, rozkrojów i pobierania uruchamia polecenie `python test_boxes.py`.
+
+Wysokość nosidła oznacza wysokość korpusu bez wystającej rączki. Środkowa płyta i przegrody są wklejane. Sznurek i gałkę należy dokupić osobno. Przed użyciem sprawdź spasowanie i wytrzymałość gotowej konstrukcji.

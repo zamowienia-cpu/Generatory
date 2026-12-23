@@ -67,3 +67,16 @@ b span {font-size:21px}
  .projects .tile:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row}
  .projects .tile:last-child:nth-child(3n+1) .art{width:32%;height:auto;min-height:185px}
 }
+[hidden]{display:none!important}
+.categories,.shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.categories button{font:600 14px Arial;cursor:pointer;color:var(--ff-action);border:1px solid var(--ff-border);background:white;border-radius:20px;padding:11px 15px}
+.categories button:hover{border-color:var(--ff-action)}
+.categories [aria-pressed=true]{color:white;background:var(--ff-action)}
+.shortcuts{gap:20px}
+.collection>h2{margin-top:36px;scroll-margin-top:12px}
+.boxes .art img{width:93%;height:174px;transform:none;filter:none}
+.grid:has(.tile[hidden]) {grid-template-columns: minmax(0,520px)}
+@media(min-width:965px){
+ .projects:has(.tile[hidden]) .tile:last-child:nth-child(3n+1){grid-column:auto;flex-direction:column}
+ .projects:has(.tile[hidden]) .tile:last-child:nth-child(3n+1) .art{width:100%}
+}

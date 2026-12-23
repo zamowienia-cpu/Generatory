@@ -6,7 +6,7 @@
   <title>Fabryka Generatorów – cięcie laserem i druk 3D | Fajna Fabryka</title>
   <meta name="description" content="Darmowe generatory bez reklam. Twórz pudełka, breloki, bombki, zegary i organizery na wymiar. Pobierz SVG do cięcia laserem lub STL pudełka do druku 3D.">
   <link rel="canonical" href="https://fajnafabryka.pl/generatory/">
-  <link rel="stylesheet" href="katalog.css?v=4">
+  <link rel="stylesheet" href="katalog.css?v=5">
 </head>
 <body>
 <header>
@@ -22,18 +22,29 @@
 <main>
   <h1>Fabryka <em>Generatorów</em></h1>
   <p>Wybierz generator, ustaw wymiary i pobierz plik do swojego projektu.</p>
-  <a class="jump" href="#top10">Top 10 projektów na laser ↓</a>
+  <div class="categories" role="group" aria-label="Kategorie projektów">
+    <button data-filter="all" aria-pressed="true">Wszystkie</button>
+    <button data-filter="boxes" aria-pressed="false">Pudełka ze sklejki</button>
+    <button data-filter="transport" aria-pressed="false">Uchwyty i rączki</button>
+    <button data-filter="wieka" aria-pressed="false">Pudełka z pokrywką</button>
+    <button data-filter="porzadek" aria-pressed="false">Organizacja</button>
+    <button data-filter="prezenty" aria-pressed="false">Prezenty i ozdoby</button>
+    <button data-filter="dom" aria-pressed="false">Dom i ogród</button>
+    <button data-filter="druk" aria-pressed="false">Druk 3D</button>
+  </div>
+  <div class="shortcuts"><a href="#pudelka">Top 10 pudełek ↓</a><a href="#top10">Top 10 projektów na laser ↓</a></div>
+  <section class="collection">
   <div class="grid">
-    <a class="tile" href="pudelka/?tryb=laser">
+    <a class="tile" data-category="boxes wieka" href="pudelka/?tryb=laser">
       <div class="art"><img src="laser.svg" alt=""><span>SVG</span></div>
       <div class="content">
         <small>Cięcie laserem</small>
-        <h2>Pudełko ze sklejki</h2>
+        <h2>Pudełko klasyczne bez uchwytów</h2>
         <p>Zaprojektuj pudełko na ząbki. Wybierz pokrywkę, ustaw kerf i pobierz rozkrój.</p>
         <b>Otwórz generator <span aria-hidden="true">→</span></b>
       </div>
     </a>
-    <a class="tile" href="pudelka/?tryb=druk-3d">
+    <a class="tile" data-category="druk" href="pudelka/?tryb=druk-3d">
       <div class="art"><img src="druk.svg" alt=""><span>STL</span></div>
       <div class="content">
         <small>Druk 3D</small>
@@ -43,10 +54,108 @@
       </div>
     </a>
   </div>
+  </section>
+  <section class="collection">
+  <h2 id="pudelka">Top 10 pudełek ze sklejki</h2>
+  <p>Wybierz konstrukcję i dopasuj wymiary, grubość sklejki oraz kerf. Każde pudełko ma łączenia na ząbki.</p>
+  <div class="projects boxes">
+    <a class="tile" data-category="transport" href="pudelka/?model=uchwyty">
+      <div class="art"><img src="pudelka/uchwyty.svg" alt=""><span>01</span></div>
+      <div class="content">
+        <small>Uchwyty i rączki</small>
+        <h3>Skrzynka z uchwytami</h3>
+        <p>Dwa uchwyty wycięte w krótszych bokach. Ustaw długość otworów na dłonie.</p>
+        <b>Otwórz generator <span aria-hidden="true">→</span></b>
+      </div>
+    </a>
+    <a class="tile" data-category="transport" href="pudelka/?model=nosidlo">
+      <div class="art"><img src="pudelka/nosidlo.svg" alt=""><span>02</span></div>
+      <div class="content">
+        <small>Uchwyty i rączki</small>
+        <h3>Nosidło z rączką</h3>
+        <p>Drewniana rączka dzieli wnętrze na dwie części. Do lekkich akcesoriów.</p>
+        <b>Otwórz generator <span aria-hidden="true">→</span></b>
+      </div>
+    </a>
+    <a class="tile" data-category="transport" href="pudelka/?model=sznurek">
+      <div class="art"><img src="pudelka/sznurek.svg" alt=""><span>03</span></div>
+      <div class="content">
+        <small>Uchwyty i rączki</small>
+        <h3>Koszyk na sznurku</h3>
+        <p>Dobierz otwory pod sznurek na dwa uchwyty po bokach.</p>
+        <b>Otwórz generator <span aria-hidden="true">→</span></b>
+      </div>
+    </a>
+    <a class="tile" data-category="wieka" href="pudelka/?model=galka">
+      <div class="art"><img src="pudelka/galka.svg" alt=""><span>04</span></div>
+      <div class="content">
+        <small>Pudełka z pokrywką</small>
+        <h3>Szkatułka z gałką</h3>
+        <p>Zdejmowane wieko z otworem na śrubę do montażu gałki.</p>
+        <b>Otwórz generator <span aria-hidden="true">→</span></b>
+      </div>
+    </a>
+    <a class="tile" data-category="wieka prezenty" href="pudelka/?model=okienko">
+      <div class="art"><img src="pudelka/okienko.svg" alt=""><span>05</span></div>
+      <div class="content">
+        <small>Pudełka z pokrywką</small>
+        <h3>Pudełko z okienkiem</h3>
+        <p>Pudełko prezentowe z otwartym okienkiem w wieczku.</p>
+        <b>Otwórz generator <span aria-hidden="true">→</span></b>
+      </div>
+    </a>
+    <a class="tile" data-category="wieka" href="pudelka/?model=chusteczki">
+      <div class="art"><img src="pudelka/chusteczki.svg" alt=""><span>06</span></div>
+      <div class="content">
+        <small>Pudełka z pokrywką</small>
+        <h3>Pudełko na chusteczki</h3>
+        <p>Zdejmowana pokrywka z zaokrąglonym otworem na chusteczki.</p>
+        <b>Otwórz generator <span aria-hidden="true">→</span></b>
+      </div>
+    </a>
+    <a class="tile" data-category="wieka" href="pudelka/?model=skarbonka">
+      <div class="art"><img src="pudelka/skarbonka.svg" alt=""><span>07</span></div>
+      <div class="content">
+        <small>Pudełka z pokrywką</small>
+        <h3>Skarbonka</h3>
+        <p>Wybierz długość szczeliny na monety w zdejmowanym wieku.</p>
+        <b>Otwórz generator <span aria-hidden="true">→</span></b>
+      </div>
+    </a>
+    <a class="tile" data-category="porzadek wieka" href="pudelka/?model=kredki">
+      <div class="art"><img src="pudelka/kredki.svg" alt=""><span>08</span></div>
+      <div class="content">
+        <small>Organizacja</small>
+        <h3>Pojemnik na kredki</h3>
+        <p>Dwanaście otworów w dwóch rzędach. Dopasuj je do grubości kredek.</p>
+        <b>Otwórz generator <span aria-hidden="true">→</span></b>
+      </div>
+    </a>
+    <a class="tile" data-category="porzadek" href="pudelka/?model=azur">
+      <div class="art"><img src="pudelka/azur.svg" alt=""><span>09</span></div>
+      <div class="content">
+        <small>Organizacja</small>
+        <h3>Skrzynka ażurowa</h3>
+        <p>Otwarte pudełko z pionowymi szczelinami w obu dłuższych bokach.</p>
+        <b>Otwórz generator <span aria-hidden="true">→</span></b>
+      </div>
+    </a>
+    <a class="tile" data-category="porzadek" href="pudelka/?model=organizer">
+      <div class="art"><img src="pudelka/organizer.svg" alt=""><span>10</span></div>
+      <div class="content">
+        <small>Organizacja</small>
+        <h3>Organizer z przegródkami</h3>
+        <p>Od dwóch do dziesięciu komór z wklejanymi przegrodami.</p>
+        <b>Otwórz generator <span aria-hidden="true">→</span></b>
+      </div>
+    </a>
+  </div>
+  </section>
+  <section class="collection">
   <h2 id="top10">Top 10 projektów na laser</h2>
   <p>Nasz wybór projektów do domu, pracowni i na prezent. Ustaw wymiary i pobierz darmowy plik SVG.</p>
   <div class="projects">
-    <a class="tile" href="brelok/">
+    <a class="tile" data-category="prezenty" href="brelok/">
       <div class="art"><img src="brelok/mini.svg" alt=""><span>01</span></div>
       <div class="content">
         <small>Laser · SVG</small>
@@ -55,7 +164,7 @@
         <b>Otwórz generator <span aria-hidden="true">→</span></b>
       </div>
     </a>
-    <a class="tile" href="podkladka/">
+    <a class="tile" data-category="dom" href="podkladka/">
       <div class="art"><img src="podkladka/mini.svg" alt=""><span>02</span></div>
       <div class="content">
         <small>Laser · SVG</small>
@@ -64,7 +173,7 @@
         <b>Otwórz generator <span aria-hidden="true">→</span></b>
       </div>
     </a>
-    <a class="tile" href="bombka/">
+    <a class="tile" data-category="prezenty" href="bombka/">
       <div class="art"><img src="bombka/mini.svg" alt=""><span>03</span></div>
       <div class="content">
         <small>Laser · SVG</small>
@@ -73,7 +182,7 @@
         <b>Otwórz generator <span aria-hidden="true">→</span></b>
       </div>
     </a>
-    <a class="tile" href="zakladka/">
+    <a class="tile" data-category="prezenty" href="zakladka/">
       <div class="art"><img src="zakladka/mini.svg" alt=""><span>04</span></div>
       <div class="content">
         <small>Laser · SVG</small>
@@ -82,7 +191,7 @@
         <b>Otwórz generator <span aria-hidden="true">→</span></b>
       </div>
     </a>
-    <a class="tile" href="tabliczka/">
+    <a class="tile" data-category="dom" href="tabliczka/">
       <div class="art"><img src="tabliczka/mini.svg" alt=""><span>05</span></div>
       <div class="content">
         <small>Laser · SVG</small>
@@ -91,7 +200,7 @@
         <b>Otwórz generator <span aria-hidden="true">→</span></b>
       </div>
     </a>
-    <a class="tile" href="zawieszka/">
+    <a class="tile" data-category="prezenty" href="zawieszka/">
       <div class="art"><img src="zawieszka/mini.svg" alt=""><span>06</span></div>
       <div class="content">
         <small>Laser · SVG</small>
@@ -100,7 +209,7 @@
         <b>Otwórz generator <span aria-hidden="true">→</span></b>
       </div>
     </a>
-    <a class="tile" href="ramka/">
+    <a class="tile" data-category="prezenty" href="ramka/">
       <div class="art"><img src="ramka/mini.svg" alt=""><span>07</span></div>
       <div class="content">
         <small>Laser · SVG</small>
@@ -109,7 +218,7 @@
         <b>Otwórz generator <span aria-hidden="true">→</span></b>
       </div>
     </a>
-    <a class="tile" href="zegar/">
+    <a class="tile" data-category="dom" href="zegar/">
       <div class="art"><img src="zegar/mini.svg" alt=""><span>08</span></div>
       <div class="content">
         <small>Laser · SVG</small>
@@ -118,7 +227,7 @@
         <b>Otwórz generator <span aria-hidden="true">→</span></b>
       </div>
     </a>
-    <a class="tile" href="znacznik/">
+    <a class="tile" data-category="dom" href="znacznik/">
       <div class="art"><img src="znacznik/mini.svg" alt=""><span>09</span></div>
       <div class="content">
         <small>Laser · SVG</small>
@@ -127,7 +236,7 @@
         <b>Otwórz generator <span aria-hidden="true">→</span></b>
       </div>
     </a>
-    <a class="tile" href="przegrody/">
+    <a class="tile" data-category="porzadek" href="przegrody/">
       <div class="art"><img src="przegrody/mini.svg" alt=""><span>10</span></div>
       <div class="content">
         <small>Laser · SVG</small>
@@ -137,6 +246,7 @@
       </div>
     </a>
   </div>
+  </section>
   <section class="guide">
     <h2>Jak przygotować pudełko na wymiar?</h2>
     <p>Zmierz przedmiot, który chcesz schować, i zostaw trochę luzu, żeby łatwo go wyjąć.
@@ -150,5 +260,29 @@
 <div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font:14px/1.7 Arial,Helvetica,sans-serif"></div>
 </main>
 <script defer src="/generatory/visits.js"></script>
+<script>
+const filters=document.querySelectorAll('[data-filter]')
+function filterProjects(key){
+  for(const button of filters)button.setAttribute('aria-pressed',button.dataset.filter===key)
+  for(const tile of document.querySelectorAll('.tile')){
+    tile.hidden=key!=='all' && !tile.dataset.category.split(' ').includes(key)
+      && !(key==='boxes' && tile.closest('.boxes'))
+  }
+  for(const section of document.querySelectorAll('.collection')){
+    section.hidden=!section.querySelector('.tile:not([hidden])')
+  }
+  document.querySelector('.shortcuts').hidden=key!=='all'
+  document.querySelector('.guide').hidden=key!=='all' && key!=='boxes' && key!=='druk'
+  document.querySelector('#pudelka').textContent=['all','boxes'].includes(key)?'Top 10 pudełek ze sklejki':'Pudełka ze sklejki'
+  document.querySelector('#top10').textContent=key==='all'?'Top 10 projektów na laser':'Projekty na laser'
+}
+for(const button of filters)button.onclick=()=>{
+  const key=button.dataset.filter
+  filterProjects(key)
+  history.replaceState(null,'',location.pathname+(key==='all'?'':'?kategoria='+key))
+}
+const key=new URLSearchParams(location.search).get('kategoria')
+if([...filters].some(b=>b.dataset.filter===key))filterProjects(key)
+</script>
 </body>
 </html>
