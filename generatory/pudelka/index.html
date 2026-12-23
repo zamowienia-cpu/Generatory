@@ -28,7 +28,8 @@ label span{border:1px solid #E4D8C8;border-radius:9px;padding:11px;color:#687b85
 input{width:68px;border:none;font:bold 16px Arial;color:#2B2A29}
 #save{background:#806000;color:white;width:100%;padding:16px;margin:22px 0 12px;font-size:16px}
 #save:hover{background:#674D00}#save:disabled{opacity:.5}
-#reset{color:#806000}#err{color:#b32b21}
+#reset{color:#806000}select{width:100%;margin:-5px 0 6px;padding:11px 6px;font:15px Arial;border:1px solid #E4D8C8;border-radius:8px;background:white;color:#2B2A29}
+#err{color:#b32b21}
 .viewer{display:flex;flex-direction:column;background:radial-gradient(#dbe2e6 .85px,transparent 1px) center/18px 18px white}
 .bar{padding:18px 20px}
 #scene{flex:1;display:grid;place-items:center;min-height:290px}
@@ -38,7 +39,7 @@ footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:
 </style>
 <header><nav><a href="../" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px"><img src="../logo.svg" width="32" height="46" alt="">Fajna Fabryka</a><a href="../" style="color:#806000;font-size:14px;letter-spacing:0;margin-left:auto">← Generatory</a></nav></header>
 <main><h1>Generator pudełek</h1>
-<p>Zaprojektuj otwarte pudełko do cięcia laserem lub druku 3D.</p>
+<p id="intro">Zaprojektuj otwarte pudełko do cięcia laserem lub druku 3D.</p>
 <article>
 <section><form novalidate>
 <div class="row"><h2>Parametry</h2><button id="reset" type="reset">↺ &nbsp; Resetuj</button></div>
@@ -48,6 +49,18 @@ footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:
 <label>Głębokość <span><input type="number" required min="1" max="2000" step=".1" value="100">mm</span></label>
 <label>Wysokość <span><input type="number" required min="1" max="2000" step=".1" value="75">mm</span></label>
 <label>Grubość materiału <span><input type="number" required min=".1" max="100" step=".1" value="3">mm</span></label>
+<div id="laser">
+<label>Kerf (rzaz) <span><input id="kerf" type="number" required min="0" max="1" step=".01" value="0">mm</span></label>
+<small>Wpisz pełną szerokość cięcia. Jeśli kompensację ustawia laser, zostaw 0.</small>
+<label for="lid">Pokrywka</label>
+<select id="lid">
+<option value="open">Bez pokrywki</option>
+<option value="lift">Zdejmowana z wkładką</option>
+<option value="hole">Zdejmowana z otworem Ø20</option>
+<option value="fixed">Stała na ząbki</option>
+</select>
+<small>Wysokość obejmuje pokrywkę.</small>
+</div>
 <p role="alert" id="err"></p>
 <button id="save"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2V16M6 10l6 6 6-6M3 16v5h18v-5"/></svg><span></span></button>
 <small id="hint"></small>
@@ -62,13 +75,72 @@ footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:
 const $=s=>document.querySelector(s), fmt=n=>+n.toFixed(3)
 const initialPrint = new URLSearchParams(location.search).get("tryb")==="druk-3d"
 let printMode=initialPrint, flat=false, file
-function layout(w,d,h,t){
-  const gap=5, side=h-t
-  const parts=[[0,0,w,d],[0,d+gap,w,side],[0,d+side+2*gap,w,side],
-    [w+gap,0,d-2*t,side],[w+gap,side+gap,d-2*t,side]]
-  const W=fmt(w+gap+d-2*t+2),H=fmt(d+2*side+2*gap+2)
-  const shapes=parts.map(([x,y,a,b])=>`<rect x="${fmt(x+1)}" y="${fmt(y+1)}" width="${fmt(a)}" height="${fmt(b)}"/>`).join('')
-  return {W,H,shapes,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}"><g fill="none" stroke="#ff0000" stroke-width="0.01">${shapes}</g></svg>`}
+// Odd divisions keep opposite edges symmetric even when traversed in reverse.
+function fingers(length,t){
+  const count=Math.max(3,2*Math.round((length/Math.max(3*t,5)-1)/2)+1)
+  return Array.from({length:(count-1)/2},(_,i)=>[(2*i+1)*length/count,(2*i+2)*length/count])
+}
+function layout(w,d,h,t,kerf,lid){
+  const fixed=lid==='fixed', loose=lid==='lift'||lid==='hole'
+  const top=lid==='open'?0:t, height=h-top-t
+  const gap=5, margin=2, r=kerf/2
+  // Each panel starts as a core rectangle. Positive steps are tabs,
+  // negative steps are sockets. The base owns the four bottom corners.
+  const notch=[-t,t], tab=[t,t], extend=[t,0], socket=[-t,0]
+  const parts=[]
+  function panel(name,x,y,width,depth,edges=[],hole=false){
+    const points=[]
+    const corners=[[0,0],[width,0],[width,depth],[0,depth]]
+    corners.forEach(([a,b],i)=>{
+      const [u,v]=corners[(i+1)%4]
+      const dx=Math.sign(u-a),dy=Math.sign(v-b)
+      const add=(l,z)=>points.push([x+a+dx*l+dy*z,y+b+dy*l-dx*z])
+      add(0,0)
+      if(!edges[i])return
+      const [step,pad]=edges[i]
+      for(const [start,end] of fingers(Math.abs(u-a)+Math.abs(v-b)-2*pad,t)){
+        add(start+pad,0);add(start+pad,step)
+        add(end+pad,step);add(end+pad,0)
+      }
+    })
+    // Clockwise in SVG. Intersect the two outward offset edge lines
+    // at each right angle, including inside the finger recesses.
+    const path=points.map(([a,b],i)=>{
+      const prev=points.at(i-1),next=points[(i+1)%points.length]
+      return [fmt(a+r*Math.sign(next[1]-prev[1])),fmt(b-r*Math.sign(next[0]-prev[0]))].join(' ')
+    }).join(' L')
+    let shape='<path id="'+name+'" d="M'+path+' Z"/>'
+    if(hole)shape+='<circle cx="'+fmt(x+width/2)+'" cy="'+fmt(y+depth/2)+'" r="'+fmt(10-r)+'"/>'
+    parts.push(shape)
+  }
+  const base=[notch,notch,notch,notch]
+  const sideX=margin+w+gap, wall=h-(loose?t:0)
+  panel('dno',margin,margin,w,d,base)
+  for(let i=0;i<2;i++){
+    const y=margin+i*(wall+gap)+(fixed?t:0)
+    panel('front-'+i,margin,y+d+gap,w,height,[fixed&&tab,socket,tab,socket])
+    panel('bok-'+i,sideX+t,y,d-2*t,height,[fixed&&extend,extend,extend,extend])
+  }
+  let right=2*wall+gap, width=w+gap+d
+  if(top){
+    width=w+gap+Math.max(w,d)
+    panel('wieko',sideX,margin+right+gap,w,d,fixed?base:[],lid==='hole')
+    right+=gap+d
+    if(loose){
+      const inset=t+0.25
+      panel('wkladka',sideX,margin+right+gap,w-2*inset,d-2*inset,[],lid==='hole')
+      right+=gap+d-2*inset
+    }
+  }
+  const W=fmt(width+2*margin),H=fmt(Math.max(d+2*(wall+gap),right)+2*margin)
+  const shapes=parts.join('\n')
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">
+<desc>Wygenerowano dzięki www.fajnafabryka.pl</desc>
+<metadata>https://www.fajnafabryka.pl/generatory/ | ${w} × ${d} × ${h} mm | sklejka ${t} mm | kerf ${kerf} mm | ${lid}</metadata>
+<g fill="none" stroke="#ff0000" stroke-width="0.01">
+${shapes}
+</g></svg>`
+  return {W,H,shapes,svg,count:parts.length}
 }
 function mesh(w,d,h,t){
   const ring=(z,r)=>[[r,r,z],[w-r,r,z],[w-r,d-r,z],[r,d-r,z]]
@@ -86,7 +158,7 @@ function mesh(w,d,h,t){
   }
   return out+'endsolid box\n'
 }
-function model(w,d,h,t){
+function model(w,d,h,t,lid){
   const k=Math.min(490/(w+.76*d),285/(h+.32*w+.47*d))
   const point=(x,y,z)=>[350+k*(x-w/2-.76*(y-d/2)),202+k*(.32*(x-w/2)+.47*(y-d/2)+h/2-z)]
   const ring=(z,r=0)=>[point(r,r,z),point(w-r,r,z),point(w-r,d-r,z),point(r,d-r,z)]
@@ -94,6 +166,43 @@ function model(w,d,h,t){
   const colors=printMode?['#498f96','#2c727d','#74b1b5','#9cd9d6','#cef2ea']:['#c08c57','#976139','#c58b50','#e8b578','#ffe1ac']
   const poly=(ps,i)=>`<polygon points="${ps.join(' ')}" fill="${colors[i]}" stroke="${printMode?'#26545b':'#80522f'}" stroke-linejoin="round" stroke-width="1"/>`
   const edge=(u,v,i,j)=>poly([u[i],u[(i+1)%4],v[(i+1)%4],v[i]],j)
+  function joints(){
+    if(printMode)return ''
+    let out=''
+    const top=lid==='open'?h:h-t
+    const front=(x,z)=>point(x,d,z),side=(y,z)=>point(w,y,z)
+    function rect(map,x,y,u,v,color){
+      out+=poly([map(x,y),map(u,y),map(u,v),map(x,v)],color)
+    }
+    for(const [map,len,color] of [[front,w,3],[side,d,2]]){
+      for(const z of lid==='fixed'?[0,top]:[0]){
+        rect(map,0,z,len,z+t,1)
+        for(const [a,b] of fingers(len-2*t,t))rect(map,t+a,z,t+b,z+t,color)
+      }
+    }
+    for(const x of [0,w-t]){
+      for(const [a,b] of fingers(top-t,t))rect(front,x,t+a,x+t,t+b,1)
+    }
+    for(const y of [0,d-t]){
+      let last=t
+      for(const [a,b] of fingers(top-t,t)){
+        rect(side,y,last,y+t,t+a,1)
+        last=t+b
+      }
+      rect(side,y,last,y+t,top,1)
+    }
+    if(lid!=='open'){
+      if(lid!=='fixed')out+=edge(ring(top),b,1,1)+edge(ring(top),b,2,2)
+      out+=poly(b,4)
+      if(lid==='hole')out+=poly(Array.from({length:48},(_,i)=>point(w/2+10*Math.cos(i*Math.PI/24),d/2+10*Math.sin(i*Math.PI/24),h)),1)
+      if(lid==='fixed'){
+        const cap=(x,y)=>point(x,y,h)
+        for(const [a,b] of fingers(w-2*t,t))for(const y of [0,d-t])rect(cap,t+a,y,t+b,y+t,1)
+        for(const [a,b] of fingers(d-2*t,t))for(const x of [0,w-t])rect(cap,x,t+a,x+t,t+b,1)
+      }
+    }
+    return out
+  }
   function dim(p,q,x,y,n){
     const X=(p[0]+q[0])/2+x,Y=(p[1]+q[1])/2+y
     return `<path d="M${p}l${x} ${y} L${q[0]+x} ${q[1]+y} L${q}" fill="none" stroke="#60818a"/><rect x="${X-33}" y="${Y-13}" width="66" height="26" rx="6" fill="white"/><text x="${X}" y="${Y+6}" text-anchor="middle" fill="#274653" font-size="18">${n}</text>`
@@ -102,6 +211,7 @@ function model(w,d,h,t){
   <polygon points="${a.join(' ')}" transform="translate(0 10)" fill="#273336" opacity=".19" filter="url(#blur)"/>
   ${poly(e,0)+edge(e,c,3,0)+edge(e,c,0,1)+edge(a,b,1,2)+edge(a,b,2,3)}
   ${b.map((_,i)=>edge(b,c,i,4)).join('')}
+  ${joints()}
   ${dim(a[3],a[2],0,38,w)+dim(a[2],a[1],0,38,d)+dim(b[3],a[3],-48,0,h)}</svg>`
 }
 function update(){
@@ -112,15 +222,37 @@ function update(){
   $('#view').lastElementChild.hidden=printMode
   $('#view').lastElementChild.style.display=printMode?'none':''
   $('#save span').textContent=printMode?'Pobierz STL':'Pobierz SVG'
-  $('#hint').textContent=printMode?'Model w milimetrach. Sprawdź grubość ścian i rozmiar stołu w slicerze.':'5 elementów do sklejenia. Ustaw kompensację szerokości cięcia w programie lasera.'
-  const error=!$('form').checkValidity()?'Podaj wymiary od 1 do 2000 mm i grubość od 0,1 do 100 mm z dokładnością do 0,1 mm.':w<=2*t||d<=2*t||h<=t?'Zwiększ wymiary lub zmniejsz grubość materiału.':''
+  const lid=printMode?'open':$('#lid').value
+  const kerf=$('#kerf').valueAsNumber
+  const loose=lid==='lift'||lid==='hole'
+  $('#laser').hidden=printMode
+  $('#kerf').disabled=printMode
+  $('#intro').textContent=printMode?'Zaprojektuj otwarte pudełko do druku 3D.':'Zaprojektuj pudełko ze sklejki z łączeniami na ząbki.'
+  const tips={
+    open:'Bez pokrywki. Połącz dno i cztery ścianki na ząbki.',
+    fixed:'Wieko na ząbki zamyka pudełko na stałe po sklejeniu.',
+    lift:'Wycentruj i przyklej mniejszą płytkę od spodu wieka. Luz wynosi 0,25 mm na stronę.',
+    hole:'Sklej obie płytki wieka, wyrównując otwory Ø20 mm. Luz wkładki wynosi 0,25 mm na stronę.'
+  }
+  $('#hint').textContent=printMode?'Model w milimetrach. Sprawdź grubość ścian i rozmiar stołu w slicerze.':tips[lid]
+  const height=h-t-(lid==='open'?0:t)
+  const minSpan=Math.max(3*t,3)
+  let error=''
+  if(!printMode && !$('#kerf').validity.valid)error='Podaj kerf od 0 do 1 mm z dokładnością do 0,01 mm.'
+  else if(!$('form').checkValidity())error='Wymiary 1–2000 mm, grubość 0,1–100 mm. Dokładność do 0,1 mm.'
+  else if(printMode && (w<=2*t||d<=2*t||h<=t))error='Zwiększ wymiary lub zmniejsz grubość materiału.'
+  else if(!printMode){
+    if(kerf>=t)error='Kerf musi być mniejszy niż grubość sklejki.'
+    else if(Math.min(w-2*t,d-2*t,height)+1e-8<minSpan)error='Na ząbki potrzeba co najmniej '+fmt(minSpan+2*t)+' mm szerokości i głębokości oraz '+fmt(minSpan+t+(lid==='open'?0:t))+' mm wysokości.'
+    else if(lid==='hole' && Math.min(w,d)<20+2*(t+0.25+Math.max(t,2)))error='Zwiększ szerokość i głębokość, aby zmieścić otwór Ø20 mm i jego obrzeże.'
+  }
   $('#err').textContent=error
   $('#save').disabled=!!error
   if(error){$('#scene').textContent='Brak podglądu';$('#info').textContent='';file=null;return}
-  const {W,H,svg,shapes}=layout(w,d,h,t)
-  file={data:printMode?mesh(w,d,h,t):svg,name:'pudelko-'+[w,d,h].join('x')+(printMode?'.stl':'.svg')}
-  $('#scene').innerHTML=flat?`<svg viewBox="0 0 700 430"><svg x="35" y="15" width="630" height="400" viewBox="0 0 ${W} ${H}" fill="#f3ce9c" stroke="#855632" stroke-width="${Math.max(W,H)/400}">${shapes}</svg></svg>`:model(w,d,h,t)
-  $('#info').textContent=flat?'Obszar pliku SVG · '+W+' × '+H+' mm':'Wnętrze · '+[w-2*t,d-2*t,h-t].map(fmt).join(' × ')+' mm'
+  const {W,H,svg,shapes,count}=printMode?{}:layout(w,d,h,t,kerf,lid)
+  file={data:printMode?mesh(w,d,h,t):svg,name:'pudelko-'+[w,d,h].join('x')+(printMode?'.stl':'-'+lid+'-kerf-'+kerf+'.svg')}
+  $('#scene').innerHTML=flat?`<svg viewBox="0 0 700 430" role="img" aria-label="Rozkrój SVG"><svg x="20" y="12" width="660" height="406" viewBox="0 0 ${W} ${H}" fill="none" stroke="#ff0000" stroke-width="${Math.max(W,H)/500}">${shapes}</svg></svg>`:model(w,d,h,t,lid)
+  $('#info').textContent=(printMode?'':count+' elementów · ')+(flat?'Arkusz SVG · '+W+' × '+H+' mm':'Wnętrze · '+[w-2*t,d-2*t,height-(loose?t:0)].map(fmt).join(' × ')+' mm')
 }
 $('#mode').onclick=e=>{if(e.target.matches('button')){printMode=e.target===e.currentTarget.lastElementChild;flat=false;update()}}
 $('#view').onclick=e=>{if(e.target.matches('button')){flat=e.target===e.currentTarget.lastElementChild;update()}}

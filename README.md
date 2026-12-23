@@ -2,7 +2,11 @@
 
 Uruchom lokalnie `python -m http.server 3000` i przejdź do /generatory/. Do publikacji wystarczy katalog generatory w katalogu głównym strony. Projekt nie wymaga kompilacji.
 
-Wymiary zewnętrzne w mm. W wariancie laserowym przyklej przód i tył na dnie, a krótsze ścianki umieść pomiędzy nimi. SVG zawiera 5 prostokątów w skali 1∶1, z odstępem 5 mm. Przed cięciem sprawdź skalę, pole robocze i kompensację rzazu. Wariant STL to otwarta bryła z dnem i ścianami o jednakowej grubości. Importuj w mm.
+Wymiary zewnętrzne w mm obejmują pokrywkę. W wariancie laserowym wpisz zmierzoną grubość sklejki. Generator dobiera nieparzystą liczbę odcinków krawędzi i tworzy pasujące ząbki na dnie i ścianach. Opcjonalne wieko stałe ma ząbki. W pokrywce zdejmowanej przyklej mniejszą wkładkę centralnie pod wiekiem (0,25 mm luzu na stronę). W wariancie z otworem wyrównaj otwory Ø20 mm.
+
+Eksport SVG 1∶1 ma czerwone kontury i niewidoczny podpis w metadanych. Kerf to pełna szerokość rzazu. Ścieżki zewnętrzne przesuwają się na zewnątrz o połowę rzazu, a promień otworu maleje o tę samą wartość. Nie stosuj kompensacji dwukrotnie. Przy kompensacji w sterowniku ustaw 0 w generatorze. Przed produkcją sprawdź skalę, pole robocze i dopasowanie na próbce sklejki.
+
+Wariant STL to otwarta bryła z dnem i ścianami o jednakowej grubości. Importuj w mm.
 
 Testy uruchom poleceniem `python test.py` z pakietem playwright i Chromium w /usr/bin/chromium.
 

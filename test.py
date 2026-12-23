@@ -16,8 +16,46 @@ with sync_playwright() as pw:
             page.click('#save')
         return result.value.path().read_text()
     page.click('text=Rozkrój')
-    svg = ET.fromstring(download())
-    assert [(r.get('width'),r.get('height')) for r in svg[0]] == [('160','100'),('160','72'),('160','72'),('94','72'),('94','72')]
+    def outline(path):
+        coords = list(map(float,path.get('d')[1:-2].replace('L','').split()))
+        return list(zip(coords[::2],coords[1::2]))
+
+    def lengths(points,axis,pos):
+        # Intersections with a scanline through the joint.
+        cuts = sorted(a[axis] for a,b in zip(points,points[1:]+points[:1])
+                      if min(a[1-axis],b[1-axis]) < pos < max(a[1-axis],b[1-axis]))
+        return cuts
+
+    def complementary(sockets,tabs,kerf):
+        assert len(tabs)>=2 and len(sockets)==len(tabs)+2
+        for i,(a,b) in enumerate(zip(sockets[1:-1],tabs)):
+            assert abs(a-b-kerf*(-1)**i)<0.002
+
+    for lid,count in [('open',5),('fixed',6),('lift',7),('hole',7)]:
+        page.select_option('#lid',lid)
+        for k in [0,0.15]:
+            page.fill('#kerf',str(k))
+            source=download()
+            assert 'www.fajnafabryka.pl' in source
+            svg=ET.fromstring(source)
+            group=svg.find('{*}g')
+            assert group.get('stroke')=='#ff0000' and group.get('fill')=='none'
+            paths=group.findall('{*}path')
+            assert len(paths)==count and all(p.get('d').endswith('Z') for p in paths)
+            base,front,side,*rest=map(outline,paths)
+            assert abs(max(x for x,y in base)-min(x for x,y in base)-160-k)<1e-6
+            bottom=182 if lid in ('open','fixed') else 179
+            complementary(lengths(base,0,3.5),lengths(front,0,bottom-1.5),k)
+            complementary(lengths(base,1,3.5),[x-165 for x in lengths(side,0,bottom-106.5)],k)
+            complementary(lengths(front,1,3.5),[y+105 for y in lengths(side,1,168.5)],k)
+            if lid=='fixed':
+                complementary([x-165 for x in lengths(rest[-1],0,163.5)],lengths(front,0,108.5),k)
+            holes=group.findall('{*}circle')
+            assert len(holes)==(2 if lid=='hole' else 0)
+            for hole in holes:
+                assert abs(float(hole.get('r'))*2+k-20)<1e-6
+    page.fill('#kerf','-0.1')
+    assert page.is_disabled('#save')
     page.click('text=Druk 3D')
     vertices = [tuple(map(float,l.split()[1:])) for l in download().splitlines() if l.startswith('vertex')]
     assert len(vertices)==84
