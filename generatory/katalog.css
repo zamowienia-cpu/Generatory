@@ -1,60 +1,52 @@
-<!doctype html>
-<html lang="pl" data-project="ff-generatory">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fabryka Generatorów – cięcie laserem i druk 3D | Fajna Fabryka</title>
-  <meta name="description" content="Darmowe generatory bez reklam. Zaprojektuj pudełko na wymiar i pobierz plik SVG do cięcia laserem lub STL do druku 3D.">
-  <link rel="canonical" href="https://fajnafabryka.pl/generatory/">
-  <link rel="stylesheet" href="katalog.css?v=2">
-</head>
-<body>
-<header>
-  <nav aria-label="Fajna Fabryka">
-    <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="48">Fajna Fabryka</a>
-    <a href="/gry/">Fabryka Gier <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-  </nav>
-</header>
-<aside aria-label="Sponsor Fabryki Generatorów">
-  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
-  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-</aside>
-<main>
-  <h1>Fabryka <em>Generatorów</em></h1>
-  <p>Wybierz generator, ustaw wymiary i pobierz plik do swojego projektu.</p>
-  <div class="grid">
-    <a class="tile" href="pudelka/?tryb=laser">
-      <div class="art"><img src="laser.svg" alt=""><span>SVG</span></div>
-      <div class="content">
-        <small>Cięcie laserem</small>
-        <h2>Pudełko ze sklejki</h2>
-        <p>Zaprojektuj pudełko na ząbki. Wybierz pokrywkę, ustaw kerf i pobierz rozkrój.</p>
-        <b>Otwórz generator <span aria-hidden="true">→</span></b>
-      </div>
-    </a>
-    <a class="tile" href="pudelka/?tryb=druk-3d">
-      <div class="art"><img src="druk.svg" alt=""><span>STL</span></div>
-      <div class="content">
-        <small>Druk 3D</small>
-        <h2>Pudełko do druku 3D</h2>
-        <p>Dobierz wymiary pudełka i grubość ścianek. Pobierz model do przygotowania w slicerze.</p>
-        <b>Otwórz generator <span aria-hidden="true">→</span></b>
-      </div>
-    </a>
-  </div>
-  <section class="guide">
-    <h2>Jak przygotować pudełko na wymiar?</h2>
-    <p>Zmierz przedmiot, który chcesz schować, i zostaw trochę luzu, żeby łatwo go wyjąć.
-    W <a href="pudelka/">generatorze pudełek</a> wpisujesz wymiary zewnętrzne.
-    Pod modelem sprawdzisz, ile miejsca zostanie w środku po odjęciu grubości ścianek, dna i wybranej pokrywki.</p>
-    <h3>Który plik pobrać?</h3>
-    <p><strong>SVG do lasera</strong> zawiera płaskie elementy ze złączami na ząbki.
-    <strong>STL do druku 3D</strong> to bryła otwartego pudełka, którą wczytasz do slicera.
-    Jeśli chcesz tylko pokazać komuś rozkrój sklejki, pobierz podgląd PNG.</p>
-  </section>
-</main>
-</body>
-</html>
+:root {
+  --ff-bg:#F4EEE4;
+  --ff-section:#FBF7F1;
+  --ff-gold:#B38A00;
+  --ff-action:#806000;
+  --ff-text:#2B2A29;
+  --ff-description:#5E5850;
+  --ff-border:#E4D8C8;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--ff-bg);font:16px/1.7 Arial,Helvetica,sans-serif;color:var(--ff-text)}
+header {background:white;border-top:6px solid var(--ff-gold);border-bottom:1px solid var(--ff-border)}
+nav,aside,main {width:min(1060px,94%);margin:auto}
+nav,aside,.brand,b {display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav {min-height:78px}
+a {color:var(--ff-action);font-size:14px;font-weight:bold;text-decoration:none}
+a:hover {text-decoration:underline}
+a:focus-visible {outline:3px solid var(--ff-action);outline-offset:4px}
+.brand {color:var(--ff-text);font-size:21px;letter-spacing:-.7px}
+aside {background:var(--ff-section);border:1px solid var(--ff-border);border-radius:12px;padding:14px 20px;margin-top:24px;font-size:14px}
+aside a {flex:none;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+p {margin:0;color:var(--ff-description)}
+main {padding:40px 0 56px}
+h1 {font-size:clamp(28px,4.2vw,48px);letter-spacing:-.045em;line-height:1.13;margin:0 0 10px}
+em {color:var(--ff-action);font-style:normal}
+.grid {display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:28px}
+.tile {display:flex;flex-direction:column;background:#fff;border:1px solid var(--ff-border);border-radius:16px;overflow:hidden;font:inherit;color:inherit;box-shadow:0 6px 16px #674d0010}
+.tile:hover {text-decoration:none;border-color:var(--ff-gold)}
+.art {position:relative;background:radial-gradient(#a4783433 .8px,transparent 1px) center/16px 16px,#fcf6e8}
+.tile+ .tile .art {background-color:#edf4f3}
+.art img {display:block;width:100%;height:clamp(185px,21vw,246px)}
+.art span {position:absolute;top:16px;left:16px;background:white;border-radius:999px;font:bold 12px Arial;padding:8px 15px;border:1px solid var(--ff-border)}
+.content {display:flex;flex-direction:column;flex:1;padding:24px 28px 28px}
+small {font:bold 12px Arial;letter-spacing:.6px;text-transform:uppercase;color:var(--ff-action)}
+h2 {font-size:24px;line-height:1.25;letter-spacing:-.6px;margin:8px 0}
+.content p {margin-bottom:20px}
+b {align-self:flex-start;border-radius:8px;background:var(--ff-action);padding:0 18px;font-size:13px;color:white;margin-top:auto;min-height:44px}
+b span {font-size:21px}
+.tile:hover b {background:#624a00}
+@media(max-width:740px){
+  .grid {grid-template-columns:1fr;gap:18px;margin-top:20px}
+  aside {display:block;padding:12px 16px;margin-top:16px}
+  aside a {display:inline-block;margin-top:4px}
+  main {padding:26px 0}
+  .content {padding:20px}
+  nav {min-height:68px}
+  nav a {font-size:12px}
+  .brand {font-size:17px;gap:6px}
+}
 
 .guide {margin-top:32px;padding:24px clamp(16px,3vw,32px);border:1px solid var(--ff-border);background:var(--ff-section);border-radius:12px}
 .guide h2,.guide h3 {margin:0 0 8px;font-size:20px}
