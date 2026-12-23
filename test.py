@@ -74,5 +74,33 @@ with sync_playwright() as pw:
     for width in [1320,375,320]:
         page.set_viewport_size(dict(width=width,height=920))
         assert page.evaluate('document.documentElement.scrollWidth')<=width
+
+    preview = browser.new_page(viewport=dict(width=320,height=820))
+    preview.set_content((Path(__file__).parent/'generatory/pudelka/index.html').read_text())
+    preview.select_option('#lid','hole')
+    assert preview.input_value('#stroke')=='0.01'
+    assert preview.evaluate('document.documentElement.scrollWidth')<=320
+    for thickness in ['0.01','0.05','0.10','0.20']:
+        preview.select_option('#stroke',thickness)
+        with preview.expect_download() as result:
+            preview.click('#save')
+        svg = ET.parse(result.value.path())
+        group = svg.find('{*}g')
+        assert group.get('stroke-width')==thickness
+        group.attrib.pop('stroke-width')
+        if thickness=='0.01':
+            original=ET.tostring(group)
+        assert ET.tostring(group)==original
+    with preview.expect_download() as result:
+        preview.click('#png')
+    png=result.value.path().read_bytes()
+    assert png.startswith(b'\x89PNG\r\n\x1a\n') and result.value.suggested_filename.endswith('.png')
+    assert int.from_bytes(png[20:24],'big')==2080
+    preview.click('#reset')
+    assert preview.input_value('#stroke')=='0.01'
+    preview.fill('#kerf','-1')
+    assert preview.is_disabled('#png')
+    preview.click('text=Druk 3D')
+    assert preview.is_hidden('#png') and preview.is_hidden('#stroke')
     browser.close()
     print('OK')

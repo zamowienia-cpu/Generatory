@@ -27,7 +27,9 @@ label{display:flex;align-items:center;justify-content:space-between;font-size:14
 label span{border:1px solid #E4D8C8;border-radius:9px;padding:11px;color:#687b85;font-weight:400}
 input{width:68px;border:none;font:bold 16px Arial;color:#2B2A29}
 #save{background:#806000;color:white;width:100%;padding:16px;margin:22px 0 12px;font-size:16px}
-#save:hover{background:#674D00}#save:disabled{opacity:.5}
+#save:hover{background:#674D00}#png{width:100%;margin-bottom:12px;padding:13px;border:1px solid #806000;color:#806000}
+#png[hidden]{display:none}
+#save:disabled,#png:disabled{opacity:.5}
 #reset{color:#806000}select{width:100%;margin:-5px 0 6px;padding:11px 6px;font:15px Arial;border:1px solid #E4D8C8;border-radius:8px;background:white;color:#2B2A29}
 #err{color:#b32b21}
 .viewer{display:flex;flex-direction:column;background:radial-gradient(#dbe2e6 .85px,transparent 1px) center/18px 18px white}
@@ -60,9 +62,18 @@ footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:
 <option value="fixed">Stała na ząbki</option>
 </select>
 <small>Wysokość obejmuje pokrywkę.</small>
+<label for="stroke">Grubość linii SVG</label>
+<select id="stroke">
+<option value="0.01">0,01 mm (domyślna)</option>
+<option value="0.05">0,05 mm</option>
+<option value="0.10">0,10 mm</option>
+<option value="0.20">0,20 mm</option>
+</select>
+<small>Cienkie linie mogą zanikać w przeglądarce. Podgląd PNG ma pogrubione kontury.</small>
 </div>
 <p role="alert" id="err"></p>
 <button id="save"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2V16M6 10l6 6 6-6M3 16v5h18v-5"/></svg><span></span></button>
+<button type="button" id="png" hidden>Pobierz podgląd PNG</button>
 <small id="hint"></small>
 </form></section>
 <section class="viewer">
@@ -80,7 +91,7 @@ function fingers(length,t){
   const count=Math.max(3,2*Math.round((length/Math.max(3*t,5)-1)/2)+1)
   return Array.from({length:(count-1)/2},(_,i)=>[(2*i+1)*length/count,(2*i+2)*length/count])
 }
-function layout(w,d,h,t,kerf,lid){
+function layout(w,d,h,t,kerf,lid,stroke){
   const fixed=lid==='fixed', loose=lid==='lift'||lid==='hole'
   const top=lid==='open'?0:t, height=h-top-t
   const gap=5, margin=2, r=kerf/2
@@ -137,7 +148,7 @@ function layout(w,d,h,t,kerf,lid){
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">
 <desc>Wygenerowano dzięki www.fajnafabryka.pl</desc>
 <metadata>https://www.fajnafabryka.pl/generatory/ | ${w} × ${d} × ${h} mm | sklejka ${t} mm | kerf ${kerf} mm | ${lid}</metadata>
-<g fill="none" stroke="#ff0000" stroke-width="0.01">
+<g fill="none" stroke="#ff0000" stroke-width="${stroke}">
 ${shapes}
 </g></svg>`
   return {W,H,shapes,svg,count:parts.length}
@@ -247,9 +258,10 @@ function update(){
     else if(lid==='hole' && Math.min(w,d)<20+2*(t+0.25+Math.max(t,2)))error='Zwiększ szerokość i głębokość, aby zmieścić otwór Ø20 mm i jego obrzeże.'
   }
   $('#err').textContent=error
-  $('#save').disabled=!!error
+  $('#png').hidden=printMode
+  $('#png').disabled=$('#save').disabled=!!error
   if(error){$('#scene').textContent='Brak podglądu';$('#info').textContent='';file=null;return}
-  const {W,H,svg,shapes,count}=printMode?{}:layout(w,d,h,t,kerf,lid)
+  const {W,H,svg,shapes,count}=printMode?{}:layout(w,d,h,t,kerf,lid,$('#stroke').value)
   file={data:printMode?mesh(w,d,h,t):svg,name:'pudelko-'+[w,d,h].join('x')+(printMode?'.stl':'-'+lid+'-kerf-'+kerf+'.svg')}
   $('#scene').innerHTML=flat?`<svg viewBox="0 0 700 430" role="img" aria-label="Rozkrój SVG"><svg x="20" y="12" width="660" height="406" viewBox="0 0 ${W} ${H}" fill="none" stroke="#ff0000" stroke-width="${Math.max(W,H)/500}">${shapes}</svg></svg>`:model(w,d,h,t,lid)
   $('#info').textContent=(printMode?'':count+' elementów · ')+(flat?'Arkusz SVG · '+W+' × '+H+' mm':'Wnętrze · '+[w-2*t,d-2*t,height-(loose?t:0)].map(fmt).join(' × ')+' mm')
@@ -260,9 +272,45 @@ $('form').oninput=update
 $('form').onreset=()=>{printMode=initialPrint;flat=false;setTimeout(update)}
 $('form').onsubmit=e=>{
   e.preventDefault();update();if(!file)return
+  downloadBlob(new Blob([file.data],{type:printMode?'model/stl':'image/svg+xml'}),file.name)
+}
+function downloadBlob(blob,name){
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([file.data],{type:printMode?'model/stl':'image/svg+xml'}))
-  a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  a.href=URL.createObjectURL(blob)
+  a.download=name
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('#png').onclick=()=>{
+  update()
+  if(!file||printMode)return
+  const name=file.name.replace('.svg','-podglad.png')
+  const svg=new DOMParser().parseFromString(file.data,'image/svg+xml')
+  const {width,height}=svg.documentElement.viewBox.baseVal
+  const scale=2048/Math.max(width,height)
+  const canvas=document.createElement('canvas')
+  canvas.width=Math.ceil(width*scale)+32
+  canvas.height=Math.ceil(height*scale)+32
+  const ctx=canvas.getContext('2d')
+  ctx.fillStyle='white'
+  ctx.fillRect(0,0,canvas.width,canvas.height)
+  ctx.translate(16,16)
+  ctx.scale(scale,scale)
+  ctx.lineWidth=2.5/scale
+  ctx.strokeStyle='#ff0000'
+  for(const path of svg.querySelectorAll('path')){
+    ctx.stroke(new Path2D(path.getAttribute('d')))
+  }
+  for(const circle of svg.querySelectorAll('circle')){
+    const [x,y,r]=['cx','cy','r'].map(key=>Number(circle.getAttribute(key)))
+    ctx.beginPath()
+    ctx.arc(x,y,r,0,2*Math.PI)
+    ctx.stroke()
+  }
+  canvas.toBlob(blob=>{
+    if(blob)downloadBlob(blob,name)
+    else $('#err').textContent='Nie udało się utworzyć podglądu PNG.'
+  },'image/png')
 }
 update()
 </script>

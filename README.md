@@ -4,7 +4,7 @@ Uruchom lokalnie `python -m http.server 3000` i przejdź do /generatory/. Do pub
 
 Wymiary zewnętrzne w mm obejmują pokrywkę. W wariancie laserowym wpisz zmierzoną grubość sklejki. Generator dobiera nieparzystą liczbę odcinków krawędzi i tworzy pasujące ząbki na dnie i ścianach. Opcjonalne wieko stałe ma ząbki. W pokrywce zdejmowanej przyklej mniejszą wkładkę centralnie pod wiekiem (0,25 mm luzu na stronę). W wariancie z otworem wyrównaj otwory Ø20 mm.
 
-Eksport SVG 1∶1 ma czerwone kontury i niewidoczny podpis w metadanych. Kerf to pełna szerokość rzazu. Ścieżki zewnętrzne przesuwają się na zewnątrz o połowę rzazu, a promień otworu maleje o tę samą wartość. Nie stosuj kompensacji dwukrotnie. Przy kompensacji w sterowniku ustaw 0 w generatorze. Przed produkcją sprawdź skalę, pole robocze i dopasowanie na próbce sklejki.
+Eksport SVG 1∶1 ma czerwone kontury (domyślnie 0,01 mm, do wyboru także 0,05, 0,10 i 0,20 mm) i niewidoczny podpis w metadanych. Podgląd PNG przedstawia rozkrój z pogrubionymi liniami na białym tle i służy wyłącznie do oglądania. Kerf to pełna szerokość rzazu. Ścieżki zewnętrzne przesuwają się na zewnątrz o połowę rzazu, a promień otworu maleje o tę samą wartość. Nie stosuj kompensacji dwukrotnie. Przy kompensacji w sterowniku ustaw 0 w generatorze. Przed produkcją sprawdź skalę, pole robocze i dopasowanie na próbce sklejki.
 
 Wariant STL to otwarta bryła z dnem i ścianami o jednakowej grubości. Importuj w mm.
 
