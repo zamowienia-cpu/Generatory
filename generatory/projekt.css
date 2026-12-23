@@ -1,0 +1,27 @@
+.workspace{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;margin-top:26px}
+form,.paper{background:white;border:1px solid var(--ff-border);border-radius:16px;padding:24px}
+.form-head,label,output{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.form-head h2{font-size:20px;margin:0}
+label{margin-top:15px;color:var(--ff-text);font-weight:bold;font-size:14px;line-height:1.35}
+label.long{display:grid;grid-template-columns:100%}
+input,select,button{font:16px Arial;color:var(--ff-text);background:white;border:1px solid var(--ff-border);border-radius:8px;padding:11px;width:100%;min-width:0}
+input[type=number]{width:90px;flex-shrink:0}
+button{color:var(--ff-action);font-size:14px;font-weight:bold;cursor:pointer}
+button[type=reset]{width:auto;border:none}
+button:disabled{opacity:.5;cursor:default}
+.export{margin-top:10px;padding:14px;border-color:var(--ff-action)}
+.primary{margin-top:22px;background:var(--ff-action);color:white}
+button:hover{background:#fbf7f1}
+.primary:hover{background:#654a00}
+.paper{display:flex;flex-direction:column;justify-content:center;min-width:0;background:radial-gradient(#e4d8c8 .75px,transparent 1px) center/16px 16px white}
+#scene{display:grid;place-items:center;flex:1;min-width:0;grid-template-columns:minmax(0,1fr)}
+#scene svg{width:100%;height:390px}
+output{align-self:center;background:white;border-radius:10px;font-size:14px;padding:6px 12px;text-align:center}
+.error{color:#9b352b}
+:invalid{border-color:#9b352b}
+@media(max-width:740px){
+ .workspace{grid-template-columns:minmax(0,1fr);gap:12px}
+ .paper{grid-row:1;padding:12px}
+ #scene svg{height:200px}
+ form{padding:18px}
+}

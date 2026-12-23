@@ -27,3 +27,9 @@ W Secrets ustaw OVH_FTP_PASSWORD. Pierwsze wdrożenie uruchom w Actions → Wdr�
 ## Odwiedziny
 
 Katalog i generator używają wspólnego licznika. PHP z PDO SQLite zapisuje sumę w katalogu fabryka-generatory-data obok katalogu głównego witryny. Ciasteczko fabryka_generatory_visit zapobiega ponownemu naliczeniu przez 30 minut. GET /generatory/visits.php odczytuje sumę bez naliczania. Na serwerze statycznym licznik pozostaje ukryty.
+
+## Projekty na laser
+
+Sekcja Top 10 to wybór redakcyjny. Każdy projekt ma własną stronę i miniaturę. Wspólna geometria w laser.js generuje kontury cięcia i opcjonalny grawer. Wymiary podawane są w mm, do obszaru SVG dodajemy margines 2 mm. W tych projektach kompensację rzazu ustaw w programie lasera. Krzywe znaków pochodzą z DejaVu Sans Bold (generatory/font-license.txt). Tekst jest przetwarzany lokalnie.
+
+Testy stron, SVG i PNG uruchom poleceniem `python test_laser.py` z katalogu repozytorium.

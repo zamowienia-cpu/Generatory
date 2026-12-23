@@ -52,3 +52,18 @@ b span {font-size:21px}
 .guide h2,.guide h3 {margin:0 0 8px;font-size:20px}
 .guide h3 {font-size:17px;margin-top:18px}
 .guide a {font-size:inherit;text-decoration:underline}
+#top10 {margin:36px 0 0;scroll-margin-top:16px}
+.projects{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin-top:22px}
+.projects .art{height:185px;display:grid;place-items:center}
+.projects .tile:nth-child(3n+1) .art{background-color:#fcf6e8}
+.projects .tile:nth-child(3n) .art{background-color:#f8ede6}
+.projects .art img{width:73%;height:132px;transform:rotate(-8deg);filter:drop-shadow(0 3px 0 #875326) drop-shadow(0 6px 6px #66402e30)}
+.projects .art span{left:10px;top:10px;padding:6px 10px}
+.projects .content{padding:20px}
+.projects h3{margin:8px 0;font-size:20px;line-height:1.25}
+.projects .content p{font-size:15px;line-height:1.5}
+.jump{display:inline-block;margin-top:14px;padding:7px 14px;background:white;border:1px solid var(--ff-border);border-radius:8px}
+@media(min-width:965px){
+ .projects .tile:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row}
+ .projects .tile:last-child:nth-child(3n+1) .art{width:32%;height:auto;min-height:185px}
+}

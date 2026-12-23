@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podkładka pod kubek – generator SVG do lasera | Fajna Fabryka</title>
+<meta name="description" content="Wybierz średnicę podkładki i dodaj monogram w ozdobnym okręgu. Pobierz bezpłatny projekt SVG do cięcia laserem i podgląd PNG.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/podkladka/">
+<link rel="stylesheet" href="../katalog.css?v=4">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../litery.js"></script>
+<script defer src="../laser.js"></script>
+<script defer src="../visits.js"></script>
+</head>
+<body data-kind="podkladka">
+<header>
+  <nav aria-label="Fajna Fabryka">
+    <a class="brand" href="../"><img src="../logo.svg" alt="" width="34" height="48">Fajna Fabryka</a>
+    <a href="../#top10">← Generatory</a>
+</nav>
+</header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+
+<main>
+<small>Generator SVG · Cięcie laserem</small>
+<h1>Podkładka pod kubek</h1>
+<p>Wybierz średnicę podkładki i dodaj monogram w ozdobnym okręgu.</p>
+<div class="workspace">
+<form>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label>Średnica (mm)<input name="w" required type="number" min="60" max="250" step="0.1" value="96"></label>
+<label>Odstęp okręgu od brzegu (mm)<input name="rim" required type="number" min="2" max="12" step="0.1" value="5"></label>
+<label class="long">Napis do grawerowania<input name="text" maxlength="60" placeholder="Bez napisu" value="K &amp; M"></label>
+<label class="long">Grubość linii SVG<select name="stroke">
+<option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option>
+<option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option>
+</select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button class="export" id="png" type="button" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div id="scene" role="img" aria-label="Podgląd projektu"><noscript>Włącz JavaScript, aby utworzyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+</div>
+</div>
+<section class="guide">
+<h2>Podkładka pod kubek – wskazówki do cięcia</h2>
+<p>Zmierz podstawę kubka i dodaj około 20 mm do średnicy. Czarny okrąg możesz ustawić jako grawer liniowy.</p>
+<h3>Jak ustawić warstwy w programie lasera?</h3>
+<p>Zaimportuj SVG w skali 1:1 w milimetrach. Czarne elementy przeznacz na grawerowanie przed cięciem. Czerwone kontury ustaw jako cięcie. Kompensację rzazu (kerf) ustaw w programie lasera. Podgląd PNG ma pogrubione linie.</p>
+</section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main>
+</body></html>

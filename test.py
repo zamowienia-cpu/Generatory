@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     page.set_default_timeout(3000)
     catalog = (Path(__file__).parent/"generatory/index.html").read_text()
     page.set_content(catalog)
-    assert page.locator(".tile").evaluate_all("links => links.map(a=>a.getAttribute('href'))") == ["pudelka/?tryb=laser", "pudelka/?tryb=druk-3d"]
+    assert page.locator(".grid .tile").evaluate_all("links => links.map(a=>a.getAttribute('href'))") == ["pudelka/?tryb=laser", "pudelka/?tryb=druk-3d"]
     page.set_content((Path(__file__).parent/'generatory/pudelka/index.html').read_text())
     def download():
         with page.expect_download() as result:
