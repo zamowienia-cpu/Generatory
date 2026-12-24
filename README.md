@@ -98,3 +98,12 @@ Usunięcie projektu wymaga także usunięcia jego katalogu z repozytorium.
 generatorów w Chromium. Stare adresy z parametrami modelu obsługuje
 `generatory/projekty.js` po stronie przeglądarki. Wdrożenie nie wysyła
 zgłoszeń do Google Search Console.
+
+### Prostokątne puzzle na wymiar
+
+Pod adresem `puzzle/prostokatne/` działa niezależny formularz do projektowania
+siatki 1–50 kolumn i 1–50 rzędów (minimum 2 elementy). Wymiary zewnętrzne
+dotyczą obrysu cięcia, dokument SVG ma dodatkowo po 2 mm marginesu.
+`siatka.js` wyznacza wspólne wierzchołki i krawędzie w mm. Podgląd i eksport
+korzystają z tego samego kodu co gotowe warianty. Test `test_puzzles.py`
+sprawdza oba tryby, w tym podział na 2500 elementów.

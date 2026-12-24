@@ -55,6 +55,47 @@ with sync_playwright() as pw:
         assert Path(downloaded.value.path()).read_bytes().startswith(prefix)
     page.fill('[name=width]','99')
     assert page.is_disabled('#png') and page.is_disabled('.primary')
+    page.goto(base+'?kategoria=puzzle')
+    page.click('.free-puzzle')
+    assert page.evaluate('document.documentElement.scrollWidth')<=320
+    page.click('[data-size="297x210"]')
+    page.click('#rotate')
+    assert page.evaluate('[current.width,current.height,+f.cols.value,+f.rows.value]')==[210,297,4,6]
+    for width,height,cols,rows in [(150,100,2,1),(60,110,1,7),(301.2,160.3,11,6),(420,297,17,14)]:
+        for field,value in zip(('width','height','cols','rows'),(width,height,cols,rows)):
+            page.fill(f'[name={field}]',str(value))
+        for style in ('zamek','fala','proste'):
+            page.select_option('[name=styleType]',style)
+            src=page.evaluate('current.svg')
+            check(src,cols*rows)
+            doc=ET.fromstring(src)
+            assert float(doc.get('width')[:-2])==width+4
+            assert float(doc.get('height')[:-2])==height+4
+            assert len(doc.find('{*}g'))==2*cols*rows-cols-rows+1
+            if style!='proste':
+                page.click('#mix')
+                assert page.evaluate('current.svg')!=src
+    page.click('button[type=reset]')
+    page.wait_for_function('current.count===24')
+    page.fill('[name=cols]','50')
+    assert page.is_disabled('.primary')
+    page.fill('[name=height]','600')
+    page.fill('[name=rows]','50')
+    page.fill('[name=width]','600')
+    assert page.evaluate('[current.count,current.tabs]')==[2500,4900]
+    page.click('#outline')
+    assert page.locator('#scene path').count()==4901
+    page.select_option('[name=stroke]','0.10')
+    with page.expect_download() as downloaded:
+        page.click('.primary')
+    assert ET.parse(downloaded.value.path()).find('{*}g').get('stroke-width')=='0.10'
+    page.fill('[name=cols]','1')
+    page.fill('[name=rows]','1')
+    assert page.is_disabled('#png')
+    page.fill('[name=rows]','2')
+    with page.expect_download() as downloaded:
+        page.click('#png')
+    assert Path(downloaded.value.path()).read_bytes().startswith(b'\x89PNG')
     browser.close()
 server.shutdown()
-print('30 puzzles, 90 layouts OK')
+print('30 presets and custom grid OK')

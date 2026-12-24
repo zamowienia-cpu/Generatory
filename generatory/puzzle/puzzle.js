@@ -3,17 +3,21 @@ const $=s=>document.querySelector(s)
 const form=$('form'), f=form.elements
 const page=document.documentElement.dataset
 const params=page.model?new URLSearchParams({model:page.model,ile:page.count}):new URLSearchParams(location.search)
-const initial=Object.hasOwn(designs,params.get('model'))?params.get('model'):'klasyczne'
-const start=designs[initial].levels.findIndex(level=>level.faces.length===Number(params.get('ile')))
+const custom=!!f.cols
+const initial=custom?null:Object.hasOwn(designs,params.get('model'))?params.get('model'):'klasyczne'
+const start=custom?-1:designs[initial].levels.findIndex(level=>level.faces.length===Number(params.get('ile')))
 let technical=false, current
 const round=n=>+n.toFixed(5)
 const colors=['#F1B860','#8CC6BC','#E98E74','#FFE3A6','#94B4CB','#D2AADE','#A9C682']
 
 // Work in mm. One record per shared edge, also used backwards for the coloured preview.
 function puzzle(slug,index,width,style,seed,stroke){
-  const design=designs[slug]
-  const {nodes,faces,outer,cuts}=design.levels[index]
-  const scale=width/200, height=round(design.height*scale)
+  const design=custom?null:designs[slug]
+  const scale=custom?1:width/200
+  const height=custom?+f.height.value:round(design.height*scale)
+  const grid=custom?rectangle(width,height,+f.cols.value,+f.rows.value,style):design.levels[index]
+  const {nodes,faces,outer,cuts}=grid
+  if(custom)slug='prostokatne-'+grid.cols+'x'+grid.rows
   const points=nodes.map(([x,y])=>[round(2+x*scale),round(2+y*scale)])
   const joins=new Map()
   let tabs=0
@@ -23,7 +27,7 @@ function puzzle(slug,index,width,style,seed,stroke){
     const size=r*scale
     let rand=(Math.imul(i+1,2654435761)^Math.imul(seed+7,1597334677))>>>0
     rand=Math.imul(rand^(rand>>>16),2246822507)>>>0
-    const sign=(rand>>>15)&1?1:-1
+    const sign=(custom && i===0 ? seed%2 : (rand>>>15)&1)?1:-1
     function point(t,h){
       const dx=(u-x)*size/len,dy=(v-y)*size/len
       return [round((x+u)/2+dx*t-dy*h*sign),round((y+v)/2+dy*t+dx*h*sign)]
@@ -54,7 +58,8 @@ function puzzle(slug,index,width,style,seed,stroke){
       const b=face[(j+1)%face.length]
       return joins.get(a+':'+b)||' L'+points[b]
     }).join('')+' Z'
-    return '<path fill="'+colors[(i+seed)%colors.length]+'" d="'+d+'"/>'
+    const shade=custom?(i%grid.cols+3*Math.floor(i/grid.cols)+seed):i+seed
+    return '<path fill="'+colors[shade%colors.length]+'" d="'+d+'"/>'
   }).join('')
   const W=round(width+4),H=round(height+4)
   const info='<desc>Wygenerowano dzięki www.fajnafabryka.pl</desc>'
@@ -66,7 +71,7 @@ function puzzle(slug,index,width,style,seed,stroke){
   const picture=outline=>documentSvg(outline?
     `<g stroke="#ff0000" stroke-width="${width/480}" fill="none">${shapes}</g>`:
     `<g stroke="#654124" stroke-linejoin="round" stroke-width="${width/385}">${painted}</g>`)
-  return {svg,picture,width,height,W,H,count:faces.length,tabs,slug}
+  return {svg,picture,width,height,W,H,count:faces.length,tabs,slug,cellW:grid.cellW,cellH:grid.cellH}
 }
 
 function levels(index){
@@ -78,15 +83,21 @@ function levels(index){
 function render(){
   const status=$('#status')
   try{
-    if(!form.checkValidity())throw Error('Podaj szerokość od 100 do 1000 mm oraz numer wzoru od 1 do 999.')
-    const p=puzzle(f.shape.value,+f.level.value,+f.width.value,f.styleType.value,+f.seed.value,f.stroke.value)
+    const bad=form.querySelector('input:invalid')
+    if(bad)throw Error('Sprawdź pole „'+bad.parentElement.textContent.trim()+'”. Zakres '+bad.min+'–'+bad.max+', krok '+bad.step.replace('.',',')+'.')
+    const p=puzzle(f.shape?.value,+f.level?.value,+f.width.value,f.styleType.value,+f.seed.value,f.stroke.value)
     if(!p.tabs && f.styleType.value!=='proste')throw Error('Zwiększ szerokość układanki, żeby zmieścić wybrane łączenia.')
     current=p
     $('#scene').innerHTML=p.picture(technical)
     status.textContent=p.count+' el. · '+p.width+' × '+(+p.height.toFixed(2))+' mm'
+    if(custom){
+      const size=[p.cellW,p.cellH].map(n=>n.toLocaleString('pl-PL',{maximumFractionDigits:2})).join(' × ')
+      $('#cell').textContent='Pole bez wypustek · '+size+' mm'
+    }
     $('#legend').textContent=technical?'Czerwone linie cięcia · po 2 mm marginesu w SVG':'Kolory pomagają odróżnić elementy. SVG zawiera tylko cięcia.'
   }catch(error){
     current=null
+    if(custom)$('#cell').textContent=''
     status.textContent=error.message
     $('#scene').textContent='Popraw parametry'
     $('#legend').textContent=''
@@ -102,11 +113,31 @@ function view(mode){
   render()
 }
 function restore(){
+  if(custom)return view(false)
   f.shape.value=initial
   levels(start<0?1:start)
   view(false)
 }
-for(const [id,d] of Object.entries(designs))f.shape.add(new Option(d.label,id))
+if(custom){
+  for(const button of form.querySelectorAll('[data-size]')){
+    button.onclick=()=>{
+      const [w,h]=button.dataset.size.split('x')
+      f.width.value=w
+      f.height.value=h
+      render()
+    }
+  }
+  $('#rotate').onclick=()=>{
+    for(const [a,b] of [[f.width,f.height],[f.cols,f.rows]]){
+      const old=a.value
+      a.value=b.value
+      b.value=old
+    }
+    render()
+  }
+}else{
+  for(const [id,d] of Object.entries(designs))f.shape.add(new Option(d.label,id))
+}
 form.oninput=e=>{
   if(e.target===f.shape)levels(+f.level.value)
   if(e.target===f.styleType && !f.seed.validity.valid)f.seed.value=1
@@ -119,7 +150,7 @@ $('#outline').onclick=()=>view(true)
 function save(blob,p,suffix){
   const a=document.createElement('a')
   a.href=URL.createObjectURL(blob)
-  a.download='puzzle-'+p.slug+'-'+p.count+'el-'+p.width+'mm'+suffix
+  a.download='puzzle-'+p.slug+'-'+p.count+'el-'+p.width+(custom?'x'+p.height:'')+'mm'+suffix
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }

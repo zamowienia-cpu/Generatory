@@ -33,7 +33,7 @@ with sync_playwright() as pw:
         assert page.url==base
     page.goto(base+'?kategoria=druk')
     page.wait_for_url(base+'druk-3d/')
-    for anchor,count in [('puzzle',10),('flex',14),('ksztalty',6),('pudelka',29),('top10',10)]:
+    for anchor,count in [('puzzle',11),('flex',14),('ksztalty',6),('pudelka',29),('top10',10)]:
         page.goto(base+'#'+anchor)
         page.wait_for_function('n=>document.querySelectorAll(".tile:not([hidden])").length===n',arg=count)
         assert not page.locator('a[href*="tryb=druk"]').count()

@@ -141,3 +141,13 @@ b span {font-size:21px}
  .directory-grid:has(> :nth-child(10):last-child) .category{grid-column:span 2}
  .directory-grid:has(> :nth-child(10):last-child) .category:nth-last-child(-n+4){grid-column:span 3}
 }
+.free-puzzle{margin:18px 0 24px;flex-direction:row}
+.free-puzzle .art{width:35%;display:grid;place-items:center;background-color:#fdf3dd}
+.free-puzzle img{width:78%;height:160px;transform:rotate(-5deg);filter:drop-shadow(0 3px #935c32) drop-shadow(0 7px 5px #71432426)}
+.free-puzzle h3{margin:6px 0 8px;font-size:23px;letter-spacing:-.6px;line-height:1.2}
+@media(max-width:650px){
+ .free-puzzle{flex-direction:column}
+ .free-puzzle .art{width:100%;height:155px}
+ .free-puzzle img{height:122px}
+ .free-puzzle h3{font-size:20px}
+}

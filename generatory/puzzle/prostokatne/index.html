@@ -1,0 +1,100 @@
+<!doctype html>
+<html data-family="puzzle" lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/generatory/puzzle/">
+<title>Uniwersalny generator puzzli prostokątnych na wymiar – SVG</title>
+<meta name="description" content="Podaj szerokość, wysokość, kolumny i rzędy. Zaprojektuj od 2 do 2500 puzzli w prostokącie i pobierz SVG do cięcia laserem oraz podgląd PNG.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/puzzle/prostokatne/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Uniwersalny generator puzzli prostokątnych","url":"https://fajnafabryka.pl/generatory/puzzle/prostokatne/","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":"pl","isAccessibleForFree":true}
+</script>
+<link rel="stylesheet" href="../katalog.css?v=7">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="prostokatne/siatka.js"></script>
+<script defer src="puzzle.js?v=grid1"></script>
+<script defer src="../visits.js"></script>
+<style>
+.paper{align-self:start;position:sticky;top:14px;gap:14px}
+.views,.seed{display:flex;gap:8px;align-items:center}
+.views{background:var(--ff-bg);border-radius:10px;padding:4px}
+.views button{border:0;background:transparent}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+#legend,output{padding:5px 10px;background:white;text-align:center;border-radius:8px;font-size:14px}
+#scene svg{max-width:100%;height:auto;max-height:395px}
+.seed label{white-space:nowrap;gap:12px}
+#mix{margin-top:15px}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}#legend{font-size:12px}.seed label{gap:4px}.seed input[type=number]{width:75px}}
+#cell{font-size:14px;text-align:center;background:white;border-radius:8px;padding:0 6px}
+#cell:empty{display:none}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair label{display:grid;grid-template-columns:100%}
+.pair input[type=number]{width:100%}
+.formats{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.formats button{font-size:13px;width:auto;flex:auto;padding:9px 5px}
+#rotate{margin-top:10px;padding:8px}
+#scene svg{max-height:430px}
+@media(max-width:740px){#scene svg{max-height:210px}.paper{position:static}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../#puzzle">← Puzzle</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+
+<main>
+<small>Cięcie laserem · Własny format</small>
+<h1>Uniwersalny generator <em>puzzli prostokątnych</em></h1>
+<p>Wpisz wymiary gotowej układanki i wybierz, na ile kolumn i rzędów ją podzielić.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<div class="formats" role="group" aria-label="Gotowe wymiary">
+<button type="button" data-size="150x100">15 × 10 cm</button>
+<button type="button" data-size="300x200">30 × 20 cm</button>
+<button type="button" data-size="297x210">A4</button>
+<button type="button" data-size="420x297">A3</button>
+</div>
+<div class="pair">
+<label>Szerokość (mm)<input type="number" name="width" value="300" min="20" max="2000" step="0.1" required></label>
+<label>Wysokość (mm)<input type="number" name="height" value="200" min="20" max="2000" step="0.1" required></label>
+</div>
+<div class="pair">
+<label>Kolumny<input type="number" name="cols" value="6" min="1" max="50" step="1" required></label>
+<label>Rzędy<input type="number" name="rows" value="4" min="1" max="50" step="1" required></label>
+</div>
+<button type="button" id="rotate">↻ Zamień pion i poziom</button>
+<label class="long">Krawędzie<select name="styleType">
+<option value="zamek">Z wypustkami</option><option value="fala">Faliste</option><option value="proste">Proste</option>
+</select></label>
+<div class="seed"><label>Wzór nr<input name="seed" type="number" min="1" max="999" step="1" value="1" required></label>
+<button id="mix" type="button">Zmień wzór</button></div>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button id="color" aria-pressed="true">Układanka</button><button id="outline" aria-pressed="false">Linie cięcia</button></div>
+<div id="scene" role="img" aria-label="Podgląd puzzli"><noscript>Włącz JavaScript, aby zaprojektować puzzle.</noscript></div>
+<output id="status" aria-live="polite"></output><p id="cell"></p><p id="legend"></p>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Jak dobrać liczbę puzzli do zdjęcia?</h2>
+<p>Zmierz gotowy wydruk. Dla fotografii 30 × 20 cm wpisz 300 × 200 mm. Przy 6 kolumnach i 4 rzędach otrzymasz 24 części na polach 50 × 50 mm. Przy 12 kolumnach i 8 rzędach powstanie 96 części na polach 25 × 25 mm. Aby zachować zbliżoną szerokość i wysokość pól, dobierz proporcje siatki do proporcji zdjęcia.</p>
+<h3>Jak zrobić 500 lub 1000 puzzli?</h3>
+<p>Ustaw 25 kolumn i 20 rzędów albo 40 kolumn i 25 rzędów. Każda oś może mieć od 1 do 50 pól. Dla wypustek krótszy bok pola musi mieć co najmniej 12 mm, dla fal 6 mm, a dla prostych podziałów 3 mm. Przy 1000 elementów z wypustkami wybierz więc co najmniej 480 × 300 mm. Przed cięciem sprawdź najdrobniejsze połączenia na ścinku materiału.</p>
+<h3>Jak przygotować prostokątne puzzle do cięcia laserem?</h3>
+<p>Otwórz SVG w skali 1:1 w milimetrach. Prostokąt ma podane wymiary, a arkusz SVG zawiera dodatkowe 2 mm marginesu z każdej strony. Dopasuj własną grafikę do obrysu w edytorze. Najpierw wykonaj nadruk lub grawer, potem linie między częściami i na końcu obrys. Wspólne krawędzie występują w pliku tylko raz. Rzaz tworzy luz między elementami.</p>
+<h3>Co zmienia numer wzoru?</h3>
+<p>Numer od 1 do 999 określa kierunki wypustek lub fal. Zachowaj go razem z wymiarami, rodzajem krawędzi i podziałem siatki, aby odtworzyć projekt. Kolorowy podgląd PNG służy do sprawdzania układu.</p>
+<a href="../?kategoria=puzzle">Zobacz też puzzle w kształcie serca, koła i innych figur →</a>
+</section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main></body></html>
