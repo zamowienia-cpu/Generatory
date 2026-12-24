@@ -107,3 +107,5 @@ dotyczą obrysu cięcia, dokument SVG ma dodatkowo po 2 mm marginesu.
 `siatka.js` wyznacza wspólne wierzchołki i krawędzie w mm. Podgląd i eksport
 korzystają z tego samego kodu co gotowe warianty. Test `test_puzzles.py`
 sprawdza oba tryby, w tym podział na 2500 elementów.
+
+[Plan rozbudowy katalogu i stan prac](ROADMAP.md)

@@ -38,8 +38,8 @@
       puzzle:['width','seed','styleType','stroke'],
       ksztalty:['width','depth','ply','layers','wall','lid','clearance','kerf','stroke','cols'],
       flex:['ply','pitch','cut','bridge','kerf','stroke','tooth'],
-      kuwety:['ply','kerf','stroke'],pudelka:['kerf','stroke']
-    }[family]
+      regaly:['ply','kerf','stroke','clearance'],kuwety:['ply','kerf','stroke'],pudelka:['kerf','stroke']
+    }[family]||[]
     const values={}
     for(const name of keep){
       const field=form.elements.namedItem(name)

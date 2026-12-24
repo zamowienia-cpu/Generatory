@@ -1,0 +1,48 @@
+# Rozbudowa katalogu Fajnej Fabryki
+
+Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dziesięć generatorów do druku 3D. Liczby określają zakres prac. Zaznaczenie oznacza dostępny generator, bez potwierdzenia prób produkcyjnych.
+
+## Pierwsze etapy
+
+- [x] [Regały i szufladki](https://fajnafabryka.pl/generatory/?kategoria=regaly) (12). Półki, moduły, sortery, komódki i kasetki warsztatowe.
+- [ ] Opakowania na butelki (10). Wino, whisky, piwo i nosidła.
+- [ ] Napisy do wycinania. Tekst i font, łączenie liter, mostki szablonowe, toppery, szpikulec i podstawka.
+- [ ] Lampy i lampiony (15). Abażury, ażurowe lampiony i klosze LED.
+- [ ] Generator ażurów. Plastry miodu, geometria, Voronoi, fale i rozety z regulacją gęstości i szerokości mostków.
+- [ ] Kalkulator kosztów. Długość cięcia z SVG, materiał, prędkość, roboczogodzina, marża, VAT, cena jednostkowa i całe zamówienie.
+- [ ] Rozmieszczanie elementów z plików SVG na arkuszach z ograniczeniem odpadu.
+
+## Pozostałe kategorie laserowe
+
+- [ ] Stojaki i podstawki (12) na telefon, tablet, laptop i słuchawki.
+- [ ] Ekspozytory sklepowe (15) na wizytówki, ulotki, biżuterię i towary.
+- [ ] Organizery biurkowe (10) na długopisy, karteczki i dokumenty.
+- [ ] Dekoracje świąteczne (25). Choinki, bombki przestrzenne i kalendarze adwentowe.
+- [ ] Ślub i wesele (15). Winietki, numerki stołów i pudełka na obrączki.
+- [ ] Dekoracje domu (15). Napisy, numery domów, kwietniki i ramki.
+- [ ] Gry planszowe i łamigłówki (15). Domino, memory, warcaby i tangramy.
+- [ ] Ogród i zwierzęta (10). Karmniki, budki i domki dla owadów.
+- [ ] Opakowania kartonowe (20). Fasonowe, wysyłkowe i prezentowe.
+- [ ] Elementy techniczne (12). Koła zębate, kołnierze i dystanse.
+- [ ] Modele przestrzenne (25). Dinozaury, zwierzęta i pojazdy do składania.
+- [ ] Wzory i ornamenty (20). Mandale, rozety, ażury i panele dekoracyjne.
+
+## Pozostałe narzędzia
+
+- [ ] Kody QR do grawerowania w SVG. Adresy URL, Wi-Fi, wizytówki, telefon, tabliczki z opisem i logo.
+- [ ] Kalibracja lasera. Kerf, ząbki, średnice, gięcie i matryca graweru.
+
+## Osobny dział druku 3D
+
+- [ ] Organizery modułowe typu Gridfinity
+- [ ] Pudełka z zatrzaskami
+- [ ] Pudełka z gwintowaną pokrywką
+- [ ] Uchwyty ścienne
+- [ ] Doniczki geometryczne
+- [ ] Breloki z imieniem
+- [ ] Przestrzenne litery i napisy
+- [ ] Redukcje rur i adaptery
+- [ ] Tulejki i dystanse
+- [ ] Koła zębate
+
+Każdy projekt otrzymuje własny adres, unikalny opis i instrukcję, podgląd, eksport oraz wpis w mapie strony. Przy projektach do lasera sprawdzamy skalę w mm, geometrię, czerwony kontur 0,01 mm i informację o www.fajnafabryka.pl w pliku SVG.

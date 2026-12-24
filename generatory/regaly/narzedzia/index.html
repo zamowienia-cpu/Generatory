@@ -1,0 +1,90 @@
+<!doctype html>
+<html data-model="narzedzia" data-count="" data-family="regaly" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/regaly/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Organizer na narzędzia z otworami w blacie", "description": "Zaprojektuj stację na wkrętaki i pędzle. Ustaw średnicę otworów górnej płyty i dobierz wysokość pod wystające trzpienie.", "url": "https://fajnafabryka.pl/generatory/regaly/narzedzia/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Organizer na narzędzia z otworami w blacie – generator SVG</title>
+<meta name="description" content="Zaprojektuj stację na wkrętaki i pędzle. Ustaw średnicę otworów górnej płyty i dobierz wysokość pod wystające trzpienie.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/regaly/narzedzia/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../arkusz.js"></script>
+<script defer src="regaly.js?v=seo1"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{font-size:14px;width:100%}#scene svg{max-height:340px}
+@media(max-width:740px){#scene svg{max-height:205px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=regaly">← Regały</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Sklejka</small>
+<h1>Organizer na narzędzia z otworami w blacie</h1>
+<p>Zaprojektuj stację na wkrętaki i pędzle. Ustaw średnicę otworów górnej płyty i dobierz wysokość pod wystające trzpienie.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Wariant<select name="shape"></select></label>
+<label><span>Szerokość komory (mm)</span><input type="number" name="width" min="40" max="600" step="0.1" required></label>
+<label><span>Głębokość komory (mm)</span><input type="number" name="depth" min="40" max="600" step="0.1" required></label>
+<label><span>Wysokość komory (mm)</span><input type="number" name="height" min="20" max="450" step="0.1" required></label>
+<label><span>Kolumny</span><input type="number" name="cols" min="1" max="6" step="1" required></label>
+<label><span>Poziomy</span><input type="number" name="rows" min="1" max="6" step="1" required></label>
+<label><span>Luz na stronę (mm)</span><input type="number" name="clearance" min="0.1" max="3" step="0.05" value="0.5" required></label>
+<label><span>Kanały w szufladzie</span><input type="number" name="bins" min="2" max="10" step="1" value="3" required></label>
+<label><span>Średnica otworów (mm)</span><input type="number" name="diameter" min="5" max="60" step="0.1" value="16" required></label>
+<label><span>Grubość sklejki (mm)</span><input type="number" name="ply" min="1" max="10" step="0.1" value="3" required></label>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" min="0" max="1" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<label class="long">Zakres rozkroju<select name="scope"><option value="calosc">Cały zestaw</option><option value="korpus">Sam korpus</option><option value="jedna">Jedna szuflada</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Model 3D</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Lista części i wymiary (mm)</summary><ul id="list"></ul></details>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Przygotowanie i montaż</h2>
+<p>Zmierz najszerszą część narzędzia przechodzącą przez otwór. Wytnij otwory przed oddzieleniem blatu. Przymierz rękojeści i sprawdź, czy końcówki mieszczą się nad pierwszą półką.</p>
+<h3>Jak zapobiec stykaniu się szerokich rękojeści?</h3>
+<p>Sprawdź rozstaw środków na rozkroju i w razie potrzeby zajmuj co drugi otwór. Ciężkie narzędzia przechowuj nisko, aby ograniczyć ryzyko przewrócenia.</p>
+</section>
+<section class="guide">
+<h2>Jak złożyć regał ze sklejki?</h2>
+<p>Podane wymiary dotyczą wnętrza jednej komory. Lista części pokazuje nominalne wymiary przed kompensacją rzazu. W SVG wytnij najpierw otwory, potem obrysy. Rozdziel duże rozkroje na arkusze w edytorze, zachowując skalę 1:1.</p>
+<p>Ułóż boki otworami naprzeciw siebie. Osadź czopy półek w otworach i przymierz prostokątne plecy do tylnych krawędzi. Sprawdź równoległość półek, sklej korpus, doklej plecy i wstaw pionowe przegrody w równych odstępach.</p>
+<h3>Jak dopasować szufladę?</h3>
+<p>Na pełnym dnie przyklej front i tył, pomiędzy nimi osadź boki. Luz odejmujemy z lewej i prawej strony oraz u góry i z tyłu. Wybierz rozkrój jednej szuflady do próby. Przed serią sprawdź pasowanie na tej samej płycie. Gdy program lasera uwzględnia rzaz, ustaw kerf 0.</p>
+<h3>Jak sprawdzić stabilność?</h3>
+<p>Projekty służą do przechowywania lekkich przedmiotów. Sprawdź ugięcie półek i wytrzymałość klejenia. Wysokie regały zabezpiecz przed przewróceniem. Szuflady wysuwają się całkowicie. Podgląd bryły jest poglądowy, a rozkrój pokazuje wybrany zestaw części.</p>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/regaly/komoda/">Komódka ze sklejki z szufladami</a></li><li><a href="/generatory/regaly/otwory/">Szufladki warsztatowe z otworem na palec</a></li><li><a href="/generatory/regaly/srubki/">Regał na śrubki z wyjmowanymi kasetkami</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script type="application/json" id="project-routes">{"polki":"/generatory/regaly/polki/","kostki":"/generatory/regaly/kostki/","papier":"/generatory/regaly/papier/","farby":"/generatory/regaly/farby/","teczki":"/generatory/regaly/teczki/","narzedzia":"/generatory/regaly/narzedzia/","komoda":"/generatory/regaly/komoda/","otwory":"/generatory/regaly/otwory/","srubki":"/generatory/regaly/srubki/","podzial":"/generatory/regaly/podzial/","mieszany":"/generatory/regaly/mieszany/","tacki":"/generatory/regaly/tacki/"}</script>
+<script defer src="/generatory/projekty.js?v=2"></script>
+</body></html>

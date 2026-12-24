@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     catalog=browser.new_page(viewport=dict(width=1280,height=900))
     catalog.goto(base)
-    tiles=catalog.locator('.projects:not(.boxes):not(.shapes):not(.flex):not(.trays) a.tile')
+    tiles=catalog.locator('.projects:not(.boxes):not(.shapes):not(.flex):not(.trays):not(.racks) a.tile')
     assert tiles.count()==10
     assert catalog.evaluate('Array.from(document.images).every(i=>i.naturalWidth)')
     for link in tiles.evaluate_all('links=>links.map(a=>a.getAttribute("href"))'):
