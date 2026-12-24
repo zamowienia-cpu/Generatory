@@ -6,7 +6,7 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 
 - [x] [Regały i szufladki](https://fajnafabryka.pl/generatory/?kategoria=regaly) (12). Półki, moduły, sortery, komódki i kasetki warsztatowe.
 - [x] [Opakowania na butelki](https://fajnafabryka.pl/generatory/?kategoria=butelki) (10). Wino, whisky, piwo i nosidła.
-- [ ] Napisy do wycinania. Tekst i font, łączenie liter, mostki szablonowe, toppery, szpikulec i podstawka.
+- [x] [Napisy do wycinania](https://fajnafabryka.pl/generatory/?kategoria=napisy). Tekst i font, łączenie liter, mostki szablonowe, toppery, szpikulec i podstawka.
 - [ ] Lampy i lampiony (15). Abażury, ażurowe lampiony i klosze LED.
 - [ ] Generator ażurów. Plastry miodu, geometria, Voronoi, fale i rozety z regulacją gęstości i szerokości mostków.
 - [ ] Kalkulator kosztów. Długość cięcia z SVG, materiał, prędkość, roboczogodzina, marża, VAT, cena jednostkowa i całe zamówienie.

@@ -79,7 +79,7 @@ def related(family,items):
 
 def routing(family):
     config=json.dumps(routes[family],ensure_ascii=False,separators=(',',':'))
-    version="?v=3" if family in ("regaly","butelki") else ""
+    version="?v=4" if family=="napisy" else "?v=3" if family in ("regaly","butelki") else ""
     return f'<script type="application/json" id="project-routes">{config}</script>\n<script defer src="/generatory/projekty.js{version}"></script>'
 
 def render(family,template,item,index):

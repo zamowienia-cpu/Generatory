@@ -109,3 +109,9 @@ korzystają z tego samego kodu co gotowe warianty. Test `test_puzzles.py`
 sprawdza oba tryby, w tym podział na 2500 elementów.
 
 [Plan rozbudowy katalogu i stan prac](ROADMAP.md)
+
+## Napisy i toppery
+
+Generator w `generatory/napisy/` pracuje lokalnie w przeglądarce. Operacje na wielokątach wykonuje Clipper 6.4.2 (pakiet npm clipper-lib, plik zminimalizowany przez Terser, licencje Boost.txt i JSBN.txt). Zestaw obrysów zawiera Pacifico Regular (SIL OFL, Pacifico.txt) oraz DejaVu Sans Bold i Serif Bold (font-license.txt).
+
+Aby odtworzyć obrysy, zainstaluj fonttools i fonty DejaVu, a następnie uruchom `python fonty.py /ścieżka/do/Pacifico-Regular.ttf`. Źródłem Pacifico jest [Google Fonts](https://github.com/google/fonts/tree/main/ofl/pacifico). Zmiany w szablonie i treściach SEO uwzględnij przez `python make_seo.py`. Test `python test_napisy.py` wymaga Playwright, Chromium i Shapely.
