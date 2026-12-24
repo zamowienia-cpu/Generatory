@@ -131,11 +131,6 @@ function illustration({p,Wout:W,Hout:H,dw,dh,tools,pockets,lip,scoop,drop}){
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${[-pad,-pad,W+dx+2*pad,H+dy+2*pad].join(' ')}" role="img" aria-label="${models[s][0]}" stroke="${dark}" stroke-width="${sw}" stroke-linejoin="round">${svg}</g></svg>`
 }
 // UI
-const $=s=>document.querySelector(s)
-const form=$('form'),fields=form.elements
-const requested=document.documentElement.dataset.model
-for(const [id,[title]] of Object.entries(models))fields.shape.add(new Option(title,id,id===requested,id===requested))
-let flat=false,file
 function defaults(){
  const id=fields.shape.value,has=drawers.includes(id)
  for(const [i,name] of ['width','depth','height','cols','rows'].entries())fields[name].value=models[id][i+1]
@@ -144,72 +139,8 @@ function defaults(){
    fields[name].disabled=fields[name].parentElement.hidden=hide
  }
 }
-function render(){
- const p=Object.fromEntries([...form.querySelectorAll('input,select')].map(e=>[e.name,e.type==='number'?e.valueAsNumber:e.value]))
- const status=$('#status')
- try{
-   const bad=form.querySelector('input:invalid')
-   if(bad)throw Error('Sprawdź pole „'+bad.parentElement.textContent.trim()+'”. Zakres '+bad.min+'–'+bad.max+', krok '+bad.step.replace('.',',')+'.')
-   file=build(p)
-   const {W,H,parts,paths,Wout,Hout,dw,dd,dh,drawerCount}=file
-   $('#scene').innerHTML=flat?`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rozkrój"><g fill="none" stroke="#f00" stroke-width="${max(W,H)/1150}">${paths}</g></svg>`:illustration(file)
-   const size=(...a)=>a.map(n=>+n.toFixed(2)).join(' × ')+' mm'
+function filename(p){return 'regal-'+p.shape+'-'+p.scope}
+function describe({drawerCount,dw,dd,dh,p,Wout,Hout},size){
    const drawer=drawerCount?'<span>Szuflady · '+drawerCount+' szt. po '+size(dw,dd,dh+p.ply)+'</span>':''
-   status.innerHTML='<strong>Korpus · '+size(Wout,p.depth+p.ply,Hout)+'</strong>'+drawer+'<span>Rozkrój · '+parts.length+' szt. · '+size(W,H)+'</span>'
-   const list=new Map()
-   for(const a of parts){
-     const name=a.name+' · '+size(a.w-p.kerf,a.h-p.kerf)
-     list.set(name,(list.get(name)||0)+1)
-   }
-   $('#list').innerHTML=[...list].map(([name,n])=>'<li>'+n+' × '+name+'</li>').join('')
- }catch(e){
-   file=null
-   status.textContent=e.message
-   $('#scene').textContent='Popraw parametry projektu'
-   $('#list').textContent=''
- }
- status.classList.toggle('error',!file)
- for(const b of form.querySelectorAll('.export'))b.disabled=!file
+   return '<strong>Korpus · '+size(Wout,p.depth+p.ply,Hout)+'</strong>'+drawer
 }
-defaults()
-function show(value){
-  flat=value
-  $('#model').setAttribute('aria-pressed',!flat)
-  $('#flat').setAttribute('aria-pressed',flat)
-  render()
-}
-function save(blob,name){
-  const a=document.createElement('a')
-  a.href=URL.createObjectURL(blob)
-  a.download=name
-  a.click()
-  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-}
-$('#flat').onclick=()=>show(true)
-$('#model').onclick=()=>show(false)
-form.oninput=e=>{if(e.target===fields.shape)defaults();render()}
-form.onreset=()=>setTimeout(()=>{defaults();show(false)})
-form.onsubmit=e=>{
-  e.preventDefault()
-  render()
-  if(file)save(new Blob([file.svg],{type:'image/svg+xml'}),'regal-'+file.p.shape+'-'+file.p.scope+'.svg')
-}
-$('#png').onclick=()=>{
-  render()
-  if(!file)return
-  const {W,H,svg,p}=file
-  const canvas=document.createElement('canvas'),s=2048/Math.max(W,H)
-  canvas.width=Math.ceil(W*s)+32
-  canvas.height=Math.ceil(H*s)+32
-  const ctx=canvas.getContext('2d')
-  ctx.fillStyle='white'
-  ctx.fillRect(0,0,canvas.width,canvas.height)
-  ctx.translate(16,16)
-  ctx.scale(s,s)
-  ctx.lineWidth=2.5/s
-  ctx.strokeStyle='#ff0000'
-  const doc=new DOMParser().parseFromString(svg,'image/svg+xml')
-  for(const path of doc.querySelectorAll('path'))ctx.stroke(new Path2D(path.getAttribute('d')))
-  canvas.toBlob(blob=>{if(blob)save(blob,'regal-'+p.shape+'-'+p.scope+'-podglad.png')})
-}
-render()

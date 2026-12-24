@@ -38,6 +38,7 @@
       puzzle:['width','seed','styleType','stroke'],
       ksztalty:['width','depth','ply','layers','wall','lid','clearance','kerf','stroke','cols'],
       flex:['ply','pitch','cut','bridge','kerf','stroke','tooth'],
+      butelki:['ply','kerf','stroke','clearance'],
       regaly:['ply','kerf','stroke','clearance'],kuwety:['ply','kerf','stroke'],pudelka:['kerf','stroke']
     }[family]||[]
     const values={}
