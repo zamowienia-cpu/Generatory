@@ -1,7 +1,8 @@
 'use strict'
 const $=s=>document.querySelector(s)
 const form=$('form'), f=form.elements
-const params=new URLSearchParams(location.search)
+const page=document.documentElement.dataset
+const params=page.model?new URLSearchParams({model:page.model,ile:page.count}):new URLSearchParams(location.search)
 const initial=Object.hasOwn(designs,params.get('model'))?params.get('model'):'klasyczne'
 const start=designs[initial].levels.findIndex(level=>level.faces.length===Number(params.get('ile')))
 let technical=false, current

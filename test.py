@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     page.set_default_timeout(3000)
     catalog = (Path(__file__).parent/"generatory/index.html").read_text()
     page.set_content(catalog)
-    assert page.locator(".grid .tile").evaluate_all("links => links.map(a=>a.getAttribute('href'))") == ["pudelka/?tryb=laser"]
+    assert page.locator(".grid .tile").evaluate_all("links => links.map(a=>a.getAttribute('href'))") == ["pudelka/na-zabki/"]
     page.set_content((Path(__file__).parent/'generatory/pudelka/index.html').read_text())
     def download():
         with page.expect_download() as result:
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
                 assert abs(float(hole.get('r'))*2+k-20)<1e-6
     page.fill('#kerf','-0.1')
     assert page.is_disabled('#save')
-    page.goto(server_url+'pudelka/?tryb=druk-3d')
+    page.goto(server_url+'druk-3d/pudelko/')
     vertices = [tuple(map(float,l.split()[1:])) for l in download().splitlines() if l.startswith('vertex')]
     assert len(vertices)==84
     edges = Counter()
@@ -109,7 +109,7 @@ with sync_playwright() as pw:
     assert preview.input_value('#stroke')=='0.01'
     preview.fill('#kerf','-1')
     assert preview.is_disabled('#png')
-    preview.goto(server_url+'pudelka/?tryb=druk-3d')
+    preview.goto(server_url+'druk-3d/pudelko/')
     assert preview.is_hidden('#png') and preview.is_hidden('#stroke')
     browser.close()
     print('OK')

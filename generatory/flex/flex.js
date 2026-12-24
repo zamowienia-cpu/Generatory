@@ -1,7 +1,7 @@
 'use strict'
 const $=s=>document.querySelector(s)
 const form=$('form'),fields=form.elements
-const requested=new URLSearchParams(location.search).get('model')
+const requested=document.documentElement.dataset.model || new URLSearchParams(location.search).get('model')
 const initial=[...fields.shape.options].find(o=>o.value===requested)||fields.shape.options[0]
 initial.defaultSelected=true
 let flat=false,file

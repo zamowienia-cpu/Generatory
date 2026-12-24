@@ -1,0 +1,84 @@
+<!doctype html>
+<html data-model="sruby" data-count="" data-family="kuwety" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/kuwety/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kuweta warsztatowa na śrubki", "description": "Zaprojektuj otwarty pojemnik na wkręty z niskim przodem i skośnymi bokami. Ustaw głębokość pod regał warsztatowy.", "url": "https://fajnafabryka.pl/generatory/kuwety/na-srubki/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Kuweta warsztatowa na śrubki – generator SVG</title>
+<meta name="description" content="Zaprojektuj otwarty pojemnik na wkręty z niskim przodem i skośnymi bokami. Ustaw głębokość pod regał warsztatowy.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/kuwety/na-srubki/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../arkusz.js"></script>
+<script defer src="kuwety.js?v=seo1"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=kuwety">← Kuwety</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Sklejka</small>
+<h1>Kuweta warsztatowa na śrubki</h1>
+<p>Zaprojektuj otwarty pojemnik na wkręty z niskim przodem i skośnymi bokami. Ustaw głębokość pod regał warsztatowy.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Wariant<select name="shape"></select></label>
+<label><span>Szerokość (mm)</span><input type="number" name="width" min="40" max="800" step="0.1" value="224" required></label>
+<label><span>Głębokość (mm)</span><input type="number" name="depth" min="40" max="800" step="0.1" value="310" required></label>
+<label><span>Wysokość (mm)</span><input type="number" name="height" min="15" max="400" step="0.1" value="55" required></label>
+<label><span>Próg (mm)</span><input type="number" name="front" min="3" max="399" step="0.1" value="14" required></label>
+<label><span>Kolumny</span><input type="number" name="cols" min="1" max="12" step="1" value="1" required></label>
+<label><span>Rzędy</span><input type="number" name="rows" min="1" max="12" step="1" value="1" required></label>
+<label><span>Grubość sklejki (mm)</span><input type="number" name="ply" min="1" max="10" step="0.1" value="3" required></label>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" min="0" max="1" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Model 3D</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Przygotowanie i montaż</h2>
+<p>Ułóż najdłuższe wkręty na płasko. Dobierz głębokość tak, aby można było chwycić je za łby. Ustaw niski przód od strony dostępu i przed klejeniem sprawdź, czy obie skośne krawędzie opadają w jego kierunku.</p>
+<h3>Jak dobrać wysokość progu do nakrętek?</h3>
+<p>Usyp typową porcję nakrętek na płaskiej powierzchni. Ustaw próg powyżej planowanego poziomu napełnienia i zostaw miejsce na wsunięcie palców.</p>
+</section>
+<section class="guide">
+<h2>Jak złożyć kuwetę ze sklejki?</h2>
+<p id="guide"></p>
+<p>Najpierw dopasuj na sucho dno, przód, tył i dwa boki. Ząbki krótszych krawędzi boków wchodzą w wycięcia przodu i tyłu. Sprawdź kąty, sklej połączenia i pozostaw do wyschnięcia. Podgląd bryły jest uproszczony. Wszystkie ząbki zobaczysz w rozkroju.</p>
+
+<h3>Jak dobrać parametry do lasera?</h3>
+<p>Zmierz sklejkę i ustaw pełną szerokość rzazu. Przy kompensacji w programie lasera wpisz kerf 0. Importuj SVG w skali 1:1, sprawdź pole robocze i w razie potrzeby rozłóż elementy na kilku arkuszach. Przed cięciem całości sprawdź pasowanie na próbce. Do ciężkich części dobierz grubość dna i sprawdź nośność po sklejeniu.</p>
+<a href="../?kategoria=porzadek">Więcej organizerów →</a>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/kuwety/na-wkrety-z-przegrodami/">Kuweta na wkręty z podłużnymi przegrodami</a></li><li><a href="/generatory/kuwety/organizer-na-drobiazgi/">Organizer na śrubki z siatką komór</a></li><li><a href="/generatory/kuwety/na-dokumenty-a4/">Kuweta na dokumenty A4 w pionie</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script type="application/json" id="project-routes">{"a4":"/generatory/kuwety/na-dokumenty-a4/","pozioma":"/generatory/kuwety/a4-poziomo/","a5":"/generatory/kuwety/na-dokumenty-a5/","sruby":"/generatory/kuwety/na-srubki/","kanaly":"/generatory/kuwety/na-wkrety-z-przegrodami/","siatka":"/generatory/kuwety/organizer-na-drobiazgi/"}</script>
+<script defer src="/generatory/projekty.js"></script>
+</body></html>

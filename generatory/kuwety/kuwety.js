@@ -102,7 +102,7 @@ function illustration({p,Wout:W,Dout:D,cw,cd,top,scoop,f}){
 // UI
 const $=s=>document.querySelector(s)
 const form=$('form'),fields=form.elements
-const requested=new URLSearchParams(location.search).get('model')
+const requested=document.documentElement.dataset.model || new URLSearchParams(location.search).get('model')
 const initial=Object.hasOwn(models,requested)?requested:'a4'
 for(const [id,[title]] of Object.entries(models))fields.shape.add(new Option(title,id,id===initial,id===initial))
 let flat=false,file

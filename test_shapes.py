@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     links=cat.locator('.tile:visible').evaluate_all('nodes=>nodes.map(a=>a.getAttribute("href"))')
     assert len(links)==6
     for link in links:
-        slug=link.split('=')[1]
+        slug=link.rstrip('/').split('/')[-1]
         print(slug,flush=True)
         page=browser.new_page(viewport=dict(width=320,height=820))
         page.set_default_timeout(12000)

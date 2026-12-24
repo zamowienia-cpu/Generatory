@@ -1,0 +1,167 @@
+"""Generate static Polish project pages from the working generators and edited copy."""
+from pathlib import Path
+from html import escape
+from collections import defaultdict
+import json
+import re
+
+base = Path(__file__).parent
+site = base / 'generatory'
+origin = 'https://fajnafabryka.pl/generatory/'
+groups = defaultdict(list)
+routes = defaultdict(dict)
+aliases = {}
+
+def rows(name):
+    for line in (base/'seo'/name).read_text().splitlines():
+        if line and not line.startswith('#'):
+            yield line.split('|')
+
+def register(family, key, slug, name, intro, how, question, answer, count=None, spec=''):
+    assert re.fullmatch('[a-z0-9-]+', slug)
+    path = f'{family}/{slug}/'
+    target = '/generatory/'+path
+    model = key if not count else f'{key}-{count}'
+    assert model not in routes[family]
+    routes[family][model] = target
+    groups[family].append((key, path, name, intro, how, question, answer, count, spec))
+    if family=='druk-3d':
+        routes['pudelka']['stl']=target
+    else:
+        suffix=f'&amp;ile={count}' if count else ''
+        aliases[f'{family}/?model={key}{suffix}']=path
+        if count and slug==key:
+            aliases[f'puzzle/?model={key}']=path
+            routes[family][key]=target
+
+for row in rows('projekty.txt'):
+    if len(row)==1:
+        family=row[0].strip('[]')
+    else:
+        register(family,*row)
+aliases['pudelka/?tryb=laser']='pudelka/na-zabki/'
+
+designs=json.loads((site/'puzzle/wzory.js').read_text().split('=',1)[1].strip().rstrip(';'))
+shapes={'serce':'w kształcie serca','klasyczne':'prostokątne','kolo':'okrągłe','motyl':'w kształcie motyla',
+        'kot':'z głową kota','gwiazda':'w kształcie gwiazdy','ryba':'w kształcie ryby',
+        'kwiat':'w kształcie kwiatu','domek':'w kształcie domku','choinka':'w kształcie choinki'}
+for key,n,intro,how,question,answer in rows('puzzle.txt'):
+    design=designs[key]
+    levels=design['levels']
+    level=next(a for a in levels if len(a['faces'])==int(n))
+    slug=key if level==levels[1] else f'{key}-{n}'
+    name=f"Puzzle {shapes[key]} – {n} "+('elementy' if n[-1] in '234' and not 12<=int(n)<=14 else 'elementów')
+    height=f"{1.2*design['height']:.2f}".rstrip('0').rstrip('.').replace('.',',')
+    cuts=len(level['cuts'])
+    term='odcinki' if 2<=cuts%10<=4 and not 12<=cuts%100<=14 else 'odcinków'
+    spec=f'Przy szerokości 240 mm wysokość układanki wynosi {height} mm. Rozkrój zawiera {cuts} {term} wewnątrz jednego obrysu. Każdą wspólną krawędź laser powinien przejść tylko raz.'
+    register('puzzle',key,slug,name,intro,how,question,answer,n,spec)
+
+def update(source, block):
+    # Allow repeated generation without accumulating previously rendered sections.
+    return re.sub(r'<!-- '+block+r' -->.*?<!-- /'+block+r' -->\n?', '', source, flags=re.S)
+
+def marked(name, content):
+    return f'<!-- {name} -->\n{content}\n<!-- /{name} -->\n'
+
+def guide(title,how,q,a,spec=''):
+    detail=f'<p>{escape(spec)}</p>' if spec else ''
+    return f'''<section class="guide project-help">
+<h2>{escape(title)}</h2>
+<p>{escape(how)}</p>{detail}
+<h3>{escape(q)}</h3>
+<p>{escape(a)}</p>
+</section>'''
+
+def related(family,items):
+    links=''.join(f'<li><a href="/generatory/{p}">{escape(name)}</a></li>' for _,p,name,*_ in items)
+    return '<section class="guide"><h2>Powiązane projekty</h2><ul>'+links+'</ul></section>'
+
+def routing(family):
+    config=json.dumps(routes[family],ensure_ascii=False,separators=(',',':'))
+    return f'<script type="application/json" id="project-routes">{config}</script>\n<script defer src="/generatory/projekty.js"></script>'
+
+def render(family,template,item,index):
+    key,path,name,intro,how,q,a,count,spec=item
+    url=origin+path
+    folder='pudelka' if family=='druk-3d' else family
+    doc=template.replace('<html ',f'<html data-model="{key}" data-count="{count or ""}" ',1)
+    doc=doc.replace('<meta charset="utf-8">',f'<meta charset="utf-8">\n<base href="/generatory/{folder}/">',1)
+    doc=re.sub(r'<title>.*?</title>',f'<title>{escape(name)} – '+('generator STL' if key=='stl' else 'generator SVG')+'</title>',doc,count=1)
+    doc=re.sub(r'<meta name="description".*?>',f'<meta name="description" content="{escape(intro)}">',doc,count=1)
+    doc=re.sub(r'<link rel="canonical".*?>',f'<link rel="canonical" href="{url}">',doc,count=1)
+    doc=re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '',doc,flags=re.S)
+    schema={'@context':'https://schema.org','@type':'WebApplication','name':name,'description':intro,
+            'url':url,'applicationCategory':'DesignApplication','operatingSystem':'Any','inLanguage':'pl',
+            'isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'PLN'}}
+    doc=doc.replace('<title>', '<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>\n<title>',1)
+    doc=re.sub('<h1>.*?</h1>',f'<h1>{escape(name)}</h1>',doc,count=1)
+    doc=re.sub(r'(<h1>.*?</h1>\s*<p[^>]*>).*?</p>',lambda m:m[1]+escape(intro)+'</p>',doc,count=1)
+    if folder=='pudelka':
+        # The box engine still needs its two guide targets, even in a single-mode view.
+        doc=re.sub(r'<section class="guide" id="laserTips">.*?<div id="visit-count"', '<div id="laserTips" hidden></div><div id="printTips" hidden></div>\n<div id="visit-count"',doc,flags=re.S)
+        if key=='stl':
+            doc=doc.replace('href="../?kategoria=boxes"','href="../druk-3d/"').replace('← Pudełka ze sklejki','← Druk 3D')
+    title='Jak przygotować układankę do cięcia?' if count else 'Jak przygotować model do druku?' if key=='stl' else 'Przygotowanie i montaż'
+    content=guide(title,how,q,a,spec)
+    if count:
+        doc=re.sub(r'<section class="guide">.*?</section>', '',doc,count=1,flags=re.S)
+        content=content.replace('</section>', '<h3>Co zawiera SVG?</h3>\n<p>Plik zawiera czerwone linie cięcia w milimetrach. Grafikę dodaj w edytorze, np. CorelDRAW. Najpierw wykonaj grawer, potem podział wewnętrzny bez kompensacji rzazu, na końcu obrys. Przetestuj luz na ścinku materiału.</p>\n</section>')
+    if family=='kuwety' and key in ('sruby','siatka','kanaly'):
+        doc=re.sub(r'<h3>Jaki rozmiar wybrać na dokumenty.*?</p>', '',doc,count=1,flags=re.S)
+    siblings=groups[family]
+    if count:
+        links=[row for row in siblings if row[0]==key and row!=item]
+    else:
+        links=(siblings[index+1:]+siblings[:index])[:3]
+    anchor='<div id="visit-count"'
+    first='<section class="guide">' if '<section class="guide">' in doc else anchor
+    doc=doc.replace(first,content+'\n'+first,1)
+    if links:
+        doc=doc.replace(anchor,related(family,links)+'\n'+anchor,1)
+    target=site/path/'index.html'
+    target.parent.mkdir(exist_ok=True)
+    target.write_text(doc)
+
+sources={}
+for family in groups:
+    if family=='druk-3d':
+        continue
+    root=site/family/'index.html'
+    doc=update(update(root.read_text(),'links'),'routes')
+    if 'data-family=' not in doc:
+        doc=doc.replace('<html ',f'<html data-family="{family}" ',1)
+    sources[family]=doc
+    # Keep the model directory discoverable on the family landing page.
+    doc=doc.replace('<div id="visit-count"',marked('links',related(family,groups[family]))+'<div id="visit-count"',1)
+    doc=doc.replace('</body>',marked('routes',routing(family))+'</body>')
+    root.write_text(doc)
+for family,items in groups.items():
+    source=sources['pudelka' if family=='druk-3d' else family]
+    source=source.replace('data-family="pudelka"',f'data-family="{family}"')
+    for index,item in enumerate(items):
+        render(family,source.replace('</body>',routing(family)+'\n</body>'),item,index)
+
+for slug,title,how,q,a in rows('porady.txt'):
+    p=site/slug/'index.html'
+    doc=update(p.read_text(),'advice')
+    p.write_text(doc.replace('<div id="visit-count"',marked('advice',guide(title,how,q,a))+'<div id="visit-count"',1))
+
+catalog=site/'index.html'
+html=catalog.read_text()
+for old,new in aliases.items():
+    html=html.replace('href="'+old+'"','href="'+new+'"')
+catalog.write_text(html)
+printing=site/'druk-3d/index.html'
+printing.write_text(printing.read_text().replace('../pudelka/?tryb=druk-3d','pudelko/'))
+
+# Preserve the order of the existing family pages. Derive every project URL from its file.
+files={p.parent.relative_to(site).as_posix() for p in site.rglob('index.html')}
+paths={'' if name=='.' else name+'/' for name in files}
+sitemap=site/'sitemap.xml'
+old=re.findall(r'<loc>'+re.escape(origin)+r'([^<]*)</loc>',sitemap.read_text())
+order=[p for p in old if p in paths]+sorted(paths-set(old))
+assert len(order)==len(set(order))==len(files)
+sitemap.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+                   ''.join(f'  <url><loc>{origin}{path}</loc></url>\n' for path in order)+'</urlset>\n')
+print(sum(map(len,groups.values())), 'project variants,', len(order),'URLs')

@@ -1,0 +1,77 @@
+<!doctype html>
+<html data-model="kwiat" data-count="37" data-family="puzzle" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/puzzle/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Puzzle w kształcie kwiatu – 37 elementów", "description": "Wytnij 37 puzzli w obrysie kwiatu. Przygotuj botaniczny rysunek z żyłkami i sprawdź skalę najdrobniejszych pól.", "url": "https://fajnafabryka.pl/generatory/puzzle/kwiat-37/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Puzzle w kształcie kwiatu – 37 elementów – generator SVG</title>
+<meta name="description" content="Wytnij 37 puzzli w obrysie kwiatu. Przygotuj botaniczny rysunek z żyłkami i sprawdź skalę najdrobniejszych pól.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/puzzle/kwiat-37/">
+<link rel="stylesheet" href="../katalog.css?v=7">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="wzory.js"></script>
+<script defer src="puzzle.js?v=seo1"></script>
+<script defer src="../visits.js"></script>
+<style>
+.paper{align-self:start;position:sticky;top:14px;gap:14px}
+.views,.seed{display:flex;gap:8px;align-items:center}
+.views{background:var(--ff-bg);border-radius:10px;padding:4px}
+.views button{border:0;background:transparent}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+#legend,output{padding:5px 10px;background:white;text-align:center;border-radius:8px;font-size:14px}
+#scene svg{max-width:100%;height:auto;max-height:395px}
+.seed label{white-space:nowrap;gap:12px}
+#mix{margin-top:15px}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}#legend{font-size:12px}.seed label{gap:4px}.seed input[type=number]{width:75px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../#puzzle">← Puzzle</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+
+<main>
+<small>Cięcie laserem · 30 układanek</small>
+<h1>Puzzle w kształcie kwiatu – 37 elementów</h1>
+<p>Wytnij 37 puzzli w obrysie kwiatu. Przygotuj botaniczny rysunek z żyłkami i sprawdź skalę najdrobniejszych pól.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Kształt<select name="shape"></select></label>
+<label class="long">Liczba elementów<select name="level"></select></label>
+<label>Szerokość (mm)<input type="number" name="width" value="240" min="100" max="1000" step="0.1" required></label>
+<label class="long">Krawędzie<select name="styleType">
+<option value="zamek">Z wypustkami</option><option value="fala">Faliste</option><option value="proste">Proste</option>
+</select></label>
+<div class="seed"><label>Wzór nr<input name="seed" type="number" min="1" max="999" step="1" value="1" required></label>
+<button id="mix" type="button">Zmień wzór</button></div>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button id="color" aria-pressed="true">Układanka</button><button id="outline" aria-pressed="false">Linie cięcia</button></div>
+<div id="scene" role="img" aria-label="Podgląd puzzli"><noscript>Włącz JavaScript, aby zaprojektować puzzle.</noscript></div>
+<output id="status" aria-live="polite"></output><p id="legend"></p>
+</div>
+</div>
+
+<section class="guide project-help">
+<h2>Jak przygotować układankę do cięcia?</h2>
+<p>Zacznij od jednej żyłki na płatek. Dodawaj boczne linie dopiero po porównaniu z podziałem. Ogranicz liczbę kresek tam, gdzie kilka styków spotyka się blisko siebie.</p><p>Przy szerokości 240 mm wysokość układanki wynosi 269,02 mm. Rozkrój zawiera 86 odcinków wewnątrz jednego obrysu. Każdą wspólną krawędź laser powinien przejść tylko raz.</p>
+<h3>Jak sprawdzić, czy rysunek pozostanie czytelny?</h3>
+<p>Wybierz najgęściej zarysowany płatek i wygraweruj tylko jego fragment na próbce. Obejrzyj go z odległości, z jakiej będzie oglądana cała układanka.</p>
+<h3>Co zawiera SVG?</h3>
+<p>Plik zawiera czerwone linie cięcia w milimetrach. Grafikę dodaj w edytorze, np. CorelDRAW. Najpierw wykonaj grawer, potem podział wewnętrzny bez kompensacji rzazu, na końcu obrys. Przetestuj luz na ścinku materiału.</p>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/puzzle/kwiat-7/">Puzzle w kształcie kwiatu – 7 elementów</a></li><li><a href="/generatory/puzzle/kwiat/">Puzzle w kształcie kwiatu – 19 elementów</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script type="application/json" id="project-routes">{"klasyczne-6":"/generatory/puzzle/klasyczne-6/","klasyczne-24":"/generatory/puzzle/klasyczne/","klasyczne":"/generatory/puzzle/klasyczne/","klasyczne-100":"/generatory/puzzle/klasyczne-100/","serce-4":"/generatory/puzzle/serce-4/","serce-12":"/generatory/puzzle/serce/","serce":"/generatory/puzzle/serce/","serce-30":"/generatory/puzzle/serce-30/","kolo-8":"/generatory/puzzle/kolo-8/","kolo-20":"/generatory/puzzle/kolo/","kolo":"/generatory/puzzle/kolo/","kolo-48":"/generatory/puzzle/kolo-48/","motyl-8":"/generatory/puzzle/motyl-8/","motyl-18":"/generatory/puzzle/motyl/","motyl":"/generatory/puzzle/motyl/","motyl-36":"/generatory/puzzle/motyl-36/","kot-6":"/generatory/puzzle/kot-6/","kot-15":"/generatory/puzzle/kot/","kot":"/generatory/puzzle/kot/","kot-32":"/generatory/puzzle/kot-32/","gwiazda-5":"/generatory/puzzle/gwiazda-5/","gwiazda-15":"/generatory/puzzle/gwiazda/","gwiazda":"/generatory/puzzle/gwiazda/","gwiazda-25":"/generatory/puzzle/gwiazda-25/","ryba-6":"/generatory/puzzle/ryba-6/","ryba-14":"/generatory/puzzle/ryba/","ryba":"/generatory/puzzle/ryba/","ryba-28":"/generatory/puzzle/ryba-28/","kwiat-7":"/generatory/puzzle/kwiat-7/","kwiat-19":"/generatory/puzzle/kwiat/","kwiat":"/generatory/puzzle/kwiat/","kwiat-37":"/generatory/puzzle/kwiat-37/","domek-5":"/generatory/puzzle/domek-5/","domek-12":"/generatory/puzzle/domek/","domek":"/generatory/puzzle/domek/","domek-24":"/generatory/puzzle/domek-24/","choinka-7":"/generatory/puzzle/choinka-7/","choinka-16":"/generatory/puzzle/choinka/","choinka":"/generatory/puzzle/choinka/","choinka-30":"/generatory/puzzle/choinka-30/"}</script>
+<script defer src="/generatory/projekty.js"></script>
+</body></html>

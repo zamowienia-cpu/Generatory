@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl">
+<html data-family="kuwety" lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../katalog.css?v=6">
 <link rel="stylesheet" href="../projekt.css">
 <script defer src="../arkusz.js"></script>
-<script defer src="kuwety.js"></script>
+<script defer src="kuwety.js?v=seo1"></script>
 <script defer src="../visits.js"></script>
 <style>
 #scene svg{height:auto;max-height:430px}
@@ -70,5 +70,12 @@ output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
 <p>Zmierz sklejkę i ustaw pełną szerokość rzazu. Przy kompensacji w programie lasera wpisz kerf 0. Importuj SVG w skali 1:1, sprawdź pole robocze i w razie potrzeby rozłóż elementy na kilku arkuszach. Przed cięciem całości sprawdź pasowanie na próbce. Do ciężkich części dobierz grubość dna i sprawdź nośność po sklejeniu.</p>
 <a href="../?kategoria=porzadek">Więcej organizerów →</a>
 </section>
+<!-- links -->
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/kuwety/na-dokumenty-a4/">Kuweta na dokumenty A4 w pionie</a></li><li><a href="/generatory/kuwety/a4-poziomo/">Pozioma tacka na dokumenty A4</a></li><li><a href="/generatory/kuwety/na-dokumenty-a5/">Kuweta na notatki i dokumenty A5</a></li><li><a href="/generatory/kuwety/na-srubki/">Kuweta warsztatowa na śrubki</a></li><li><a href="/generatory/kuwety/na-wkrety-z-przegrodami/">Kuweta na wkręty z podłużnymi przegrodami</a></li><li><a href="/generatory/kuwety/organizer-na-drobiazgi/">Organizer na śrubki z siatką komór</a></li></ul></section>
+<!-- /links -->
 <div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
-</main></body></html>
+</main><!-- routes -->
+<script type="application/json" id="project-routes">{"a4":"/generatory/kuwety/na-dokumenty-a4/","pozioma":"/generatory/kuwety/a4-poziomo/","a5":"/generatory/kuwety/na-dokumenty-a5/","sruby":"/generatory/kuwety/na-srubki/","kanaly":"/generatory/kuwety/na-wkrety-z-przegrodami/","siatka":"/generatory/kuwety/organizer-na-drobiazgi/"}</script>
+<script defer src="/generatory/projekty.js"></script>
+<!-- /routes -->
+</body></html>

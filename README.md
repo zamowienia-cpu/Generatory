@@ -83,3 +83,18 @@ kuwety warsztatowe i organizer. Wymiary wejściowe są wewnętrzne.
 Wspólny plik `arkusz.js` obsługuje kompensację obrysów i rozmieszczanie
 części dla kuwet i FLEX. Testy `python test_trays.py` oraz
 `python test_flex.py` wymagają Shapely 2, Playwright i Chromium.
+
+### Strony projektów i mapa witryny
+
+Każdy projekt ma własny adres bez parametrów. Treści wariantów pochodzą z
+`seo/projekty.txt` i `seo/puzzle.txt`, a uzupełnienia dziesięciu samodzielnych
+generatorów z `seo/porady.txt`. Po zmianie treści, danych puzzli lub HTML
+generatora nadrzędnego uruchom `python make_seo.py` i dołącz wygenerowane strony
+oraz `generatory/sitemap.xml` do commita. Skrypt nie potrzebuje bibliotek zewnętrznych.
+Nie edytuj ręcznie plików wariantów z atrybutem `data-model` w elemencie HTML.
+Usunięcie projektu wymaga także usunięcia jego katalogu z repozytorium.
+
+`python test_seo.py` sprawdza metadane, mapę, zawartość katalogów i działanie
+generatorów w Chromium. Stare adresy z parametrami modelu obsługuje
+`generatory/projekty.js` po stronie przeglądarki. Wdrożenie nie wysyła
+zgłoszeń do Google Search Console.

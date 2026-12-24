@@ -1,0 +1,92 @@
+<!doctype html>
+<html data-model="osmiokat" data-count="" data-family="ksztalty" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/ksztalty/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ośmiokątna szkatułka z pokrywką", "description": "Zbuduj pudełko z ośmioma płaskimi bokami. Ustaw wysokość warstw i dopasuj wkładkę do wielokątnego otworu.", "url": "https://fajnafabryka.pl/generatory/ksztalty/osmiokat/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Ośmiokątna szkatułka z pokrywką – generator SVG</title>
+<meta name="description" content="Zbuduj pudełko z ośmioma płaskimi bokami. Ustaw wysokość warstw i dopasuj wkładkę do wielokątnego otworu.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/ksztalty/osmiokat/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="ksztalty.js?v=seo1"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../#ksztalty">← Kształty</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Sklejka warstwowa</small>
+<h1>Ośmiokątna szkatułka z pokrywką</h1>
+<p>Zbuduj pudełko z ośmioma płaskimi bokami. Ustaw wysokość warstw i dopasuj wkładkę do wielokątnego otworu.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Kształt<select name="shape">
+<option value="serce">Serce</option><option value="kolo">Koło</option>
+<option value="owal">Owal z prostymi bokami</option><option value="szesciokat">Sześciokąt</option>
+<option value="osmiokat">Ośmiokąt</option><option value="gwiazda">Gwiazda</option>
+</select></label>
+<label><span id="size">Szerokość (mm)</span><input type="number" name="width" value="120" min="40" max="600" step="0.1" required></label>
+<label id="depthField" hidden>Głębokość (mm)<input type="number" name="depth" value="80" min="25" max="600" step="0.1" required></label>
+<label>Grubość sklejki (mm)<input type="number" name="ply" value="3" min="1" max="12" step="0.1" required></label>
+<label>Warstwy ścianek<input type="number" name="layers" value="6" min="2" max="30" step="1" required></label>
+<label>Szerokość ścianki (mm)<input type="number" name="wall" value="6" min="2" max="50" step="0.1" required></label>
+<label class="long">Pokrywka<select name="lid">
+<option value="lift">Zdejmowana z wkładką</option>
+<option value="hole">Z otworem na palec Ø20 mm</option>
+<option value="open">Bez pokrywki</option>
+</select></label>
+<label id="clearanceField">Luz na stronę (mm)<input type="number" name="clearance" min="0" max="2" step="0.05" value="0.25" required></label>
+<label>Kerf (mm)<input type="number" name="kerf" min="0" max="1" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<label>Kolumny rozkroju<input type="number" name="cols" value="3" min="1" max="10" step="1" required></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Model 3D</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Przygotowanie i montaż</h2>
+<p>Wybierz jeden bok jako przód i zaznacz go ołówkiem na spodzie wszystkich części. Sklej ramki, opierając je o prostą listwę. Dopasuj pokrywkę, zanim przykleisz wkładkę, a oznaczenia usuń po wyschnięciu.</p>
+<h3>Dlaczego wieko opiera się na narożach?</h3>
+<p>Sprawdź, czy płaskie boki wkładki są równoległe do boków otworu. Nawet przy właściwym luzie lekko obrócony ośmiokąt może zahaczać wierzchołkami.</p>
+</section>
+<section class="guide">
+<h2>Jak złożyć pudełko warstwowe?</h2>
+<p>Najpierw wytnij otwory, potem obrysy. Pierwszy pełny element to dno. Przyklej do niego kolejne ramki, wyrównaj zewnętrzne krawędzie i dociśnij całość do wyschnięcia. Liczba warstw ścianek nie obejmuje dna ani wieka.</p>
+<h3>Jak dopasować pokrywkę?</h3>
+<p>Ostatnie dwa elementy rozkroju to wieko i mniejsza wkładka. Przyklej wkładkę centralnie od spodu wieka, zachowując tę samą orientację elementów. Wkładka wchodzi do środka na grubość jednej warstwy. Luz 0,25 mm na stronę to punkt wyjścia do prób.</p>
+<h3>Co sprawdzić przed cięciem?</h3>
+<p>Zmierz sklejkę i ustaw pełną szerokość rzazu. Jeśli kompensację stosujesz w oprogramowaniu lasera, ustaw kerf 0. Zaimportuj SVG w skali 1:1, sprawdź pole robocze i przetestuj jedną ramkę z wkładką. W razie potrzeby rozłóż elementy na kilku arkuszach. PNG służy do podglądu.</p>
+<a href="../pudelka/">Zobacz też pudełka prostokątne na ząbki →</a>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/ksztalty/gwiazda/">Pudełko gwiazda z warstw sklejki</a></li><li><a href="/generatory/ksztalty/serce/">Szkatułka warstwowa w kształcie serca</a></li><li><a href="/generatory/ksztalty/kolo/">Okrągłe pudełko z pierścieni ze sklejki</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script type="application/json" id="project-routes">{"serce":"/generatory/ksztalty/serce/","kolo":"/generatory/ksztalty/kolo/","owal":"/generatory/ksztalty/owal/","szesciokat":"/generatory/ksztalty/szesciokat/","osmiokat":"/generatory/ksztalty/osmiokat/","gwiazda":"/generatory/ksztalty/gwiazda/"}</script>
+<script defer src="/generatory/projekty.js"></script>
+</body></html>

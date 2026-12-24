@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="pl" data-project="ff-generatory">
+<html data-family="pudelka" lang="pl" data-project="ff-generatory">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Generator pudełek na wymiar – SVG do lasera i STL do druku 3D</title>
@@ -58,6 +59,8 @@ footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:
 .guide h3{margin:18px 0 4px;font-size:17px}
 .guide p{max-width:85ch}
 </style>
+</head>
+<body>
 <header><nav><a href="../" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px"><img src="../logo.svg" width="32" height="46" alt="">Fajna Fabryka</a><a id="back" href="../?kategoria=boxes" style="color:#806000;font-size:14px;letter-spacing:0;margin-left:auto">← Pudełka ze sklejki</a></nav></header>
 <main><h1>Generator pudełek</h1>
 <p id="intro">Zaprojektuj otwarte pudełko do cięcia laserem lub druku 3D.</p>
@@ -120,19 +123,23 @@ footer{padding:17px 22px;background:#fff;border-top:1px solid #e4ebee;font-size:
 <h2>Jak wydrukować pudełko 3D?</h2>
 <p>Ustaw wymiary i grubość materiału. Dno i ścianki będą miały tę samą grubość. Pobierz STL, otwórz go w slicerze w milimetrach i sprawdź, czy podstawa mieści się na stole drukarki.</p>
 </section>
+<!-- links -->
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/pudelka/na-zabki/">Pudełko ze sklejki na ząbki</a></li><li><a href="/generatory/pudelka/uchwyty/">Skrzynka ze sklejki z uchwytami</a></li><li><a href="/generatory/pudelka/sznurek/">Koszyk ze sklejki na sznurku</a></li><li><a href="/generatory/pudelka/nosidlo/">Nosidło z drewnianą rączką</a></li><li><a href="/generatory/pudelka/galka/">Szkatułka z gałką do przykręcenia</a></li><li><a href="/generatory/pudelka/okienko/">Pudełko prezentowe z okienkiem</a></li><li><a href="/generatory/pudelka/chusteczki/">Pudełko na chusteczki z podłużnym otworem</a></li><li><a href="/generatory/pudelka/skarbonka/">Skarbonka ze sklejki ze zdejmowanym wiekiem</a></li><li><a href="/generatory/pudelka/kredki/">Stojak na 12 kredek ze sklejki</a></li><li><a href="/generatory/pudelka/azur/">Skrzynka ażurowa ze sklejki</a></li><li><a href="/generatory/pudelka/organizer/">Organizer z poprzecznymi przegrodami</a></li></ul></section>
+<!-- /links -->
 <div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font:14px/1.7 Arial,Helvetica,sans-serif"></div>
 </main>
 <script defer src="/generatory/visits.js"></script>
 <script>
 const $=s=>document.querySelector(s), fmt=n=>+n.toFixed(3)
-const printMode = new URLSearchParams(location.search).get("tryb")==="druk-3d"
+const project=document.documentElement.dataset.model
+const printMode=project?project==='stl':new URLSearchParams(location.search).get("tryb")==="druk-3d"
 let flat=false, file
 if(printMode){
   $('#laserTips').hidden=true
   $('#printTips').hidden=false
   $('#back').href='../druk-3d/'
   $('#back').textContent='← Druk 3D'
-  document.title='Pudełko do druku 3D – generator STL | Fajna Fabryka'
+  if(!project)document.title='Pudełko do druku 3D – generator STL | Fajna Fabryka'
 }
 // Odd divisions keep opposite edges symmetric even when traversed in reverse.
 const variants={
@@ -148,7 +155,7 @@ const variants={
   azur:['Skrzynka ażurowa','open',240,145,120,'Obie dłuższe ścianki mają po siedem podłużnych otworów wentylacyjnych. Połącz ścianki z dnem na ząbki.','Szerokość szczelin',12,4,40],
   organizer:['Organizer z przegródkami','open',225,135,90,'Wklej przegrody poprzecznie w równych odstępach. Są o 5 mm niższe od ścian i mają łącznie 0,3 mm luzu na długości.','Liczba komór',4,2,10]
 }
-const requested=new URLSearchParams(location.search).get('model')
+const requested=project || new URLSearchParams(location.search).get('model')
 const initialVariant=Object.hasOwn(variants,requested)?requested:'klasyczne'
 for(const [id,[title]] of Object.entries(variants)){
   $('#variant').add(new Option(title,id,id===initialVariant,id===initialVariant))
@@ -428,13 +435,13 @@ function update(){
   $('#variants').hidden=printMode
   $('#custom').hidden=$('#extra').disabled=classic
   $('#lid').disabled=!classic
-  $('h1').textContent=printMode?'Pudełko do druku 3D':classic?'Generator pudełek':variants[id][0]
+  if(!project)$('h1').textContent=printMode?'Pudełko do druku 3D':classic?'Generator pudełek':variants[id][0]
   const lid=printMode?'open':$('#lid').value
   const kerf=$('#kerf').valueAsNumber
   const loose=lid==='lift'||lid==='hole'
   $('#laser').hidden=printMode
   $('#kerf').disabled=printMode
-  $('#intro').textContent=printMode?'Zaprojektuj otwarte pudełko do druku 3D.':'Zaprojektuj pudełko ze sklejki z łączeniami na ząbki.'
+  if(!project)$('#intro').textContent=printMode?'Zaprojektuj otwarte pudełko do druku 3D.':'Zaprojektuj pudełko ze sklejki z łączeniami na ząbki.'
   const tips={
     open:'Bez pokrywki. Połącz dno i cztery ścianki na ząbki.',
     fixed:'Wieko na ząbki zamyka pudełko na stałe po sklejeniu.',
@@ -523,4 +530,9 @@ $('#png').onclick=()=>{
 }
 update()
 </script>
+<!-- routes -->
+<script type="application/json" id="project-routes">{"klasyczne":"/generatory/pudelka/na-zabki/","uchwyty":"/generatory/pudelka/uchwyty/","sznurek":"/generatory/pudelka/sznurek/","nosidlo":"/generatory/pudelka/nosidlo/","galka":"/generatory/pudelka/galka/","okienko":"/generatory/pudelka/okienko/","chusteczki":"/generatory/pudelka/chusteczki/","skarbonka":"/generatory/pudelka/skarbonka/","kredki":"/generatory/pudelka/kredki/","azur":"/generatory/pudelka/azur/","organizer":"/generatory/pudelka/organizer/","stl":"/generatory/druk-3d/pudelko/"}</script>
+<script defer src="/generatory/projekty.js"></script>
+<!-- /routes -->
+</body>
 </html>

@@ -21,7 +21,7 @@ with sync_playwright() as pw:
     links=page.locator('.tile:visible').evaluate_all('nodes=>nodes.map(a=>a.href)')
     assert len(set(links))==6
     for link in links:
-        slug=link.split('=')[1]
+        slug={'na-dokumenty-a4':'a4','na-dokumenty-a5':'a5','a4-poziomo':'pozioma','na-srubki':'sruby','na-wkrety-z-przegrodami':'kanaly','organizer-na-drobiazgi':'siatka'}[link.rstrip('/').split('/')[-1]]
         print(slug,flush=True)
         page.goto(link)
         assert page.input_value('[name=shape]')==slug

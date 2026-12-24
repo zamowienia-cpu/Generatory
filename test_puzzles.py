@@ -11,7 +11,7 @@ server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/generatory/'
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import urlsplit
 from shapely import LineString, unary_union
 from shapely.ops import polygonize
 from svgpathtools import parse_path, Line
@@ -39,13 +39,12 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     page=browser.new_page(viewport=dict(width=320,height=810))
     page.goto(base+'?kategoria=puzzle')
-    links=page.locator('.levels a:visible').evaluate_all('nodes=>nodes.map(a=>a.href)')
-    assert len(set(links))==30
-    for link in links:
-        args=parse_qs(urlsplit(link).query)
-        count=int(args['ile'][0])
+    links=page.locator('.levels a:visible').evaluate_all('nodes=>nodes.map(a=>[a.href,parseInt(a.textContent,10)])')
+    assert len(set(url for url,count in links))==30
+    for link,count in links:
+        shape=urlsplit(link).path.strip('/').split('/')[-1].split('-')[0]
         page.goto(link)
-        assert page.evaluate('[current.slug,current.count]')==[args['model'][0],count]
+        assert page.evaluate('[current.slug,current.count]')==[shape,count]
         assert page.evaluate('document.documentElement.scrollWidth')<=320
         for style in ('zamek','fala','proste'):
             page.select_option('[name=styleType]',style)

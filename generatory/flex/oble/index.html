@@ -1,0 +1,92 @@
+<!doctype html>
+<html data-model="oble" data-count="" data-family="flex" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/flex/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pudełko z pionowymi zaokrągleniami FLEX", "description": "Zaplanuj pojemnik z czterema giętymi narożnikami wokół dna. Dobierz promień, wysokość pasa i zdejmowane wieko.", "url": "https://fajnafabryka.pl/generatory/flex/oble/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Pudełko z pionowymi zaokrągleniami FLEX – generator SVG</title>
+<meta name="description" content="Zaplanuj pojemnik z czterema giętymi narożnikami wokół dna. Dobierz promień, wysokość pasa i zdejmowane wieko.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/flex/oble/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../arkusz.js"></script>
+<script defer src="geometry.js?v=2"></script>
+<script defer src="view.js"></script>
+<script defer src="flex.js?v=seo1"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{width:100%;font-size:14px}ol{line-height:1.6}#scene svg{max-height:340px} @media(max-width:740px){#scene svg{max-height:210px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=flex">← Pudełka FLEX</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Gięta sklejka</small>
+<h1>Pudełko z pionowymi zaokrągleniami FLEX</h1>
+<p>Zaplanuj pojemnik z czterema giętymi narożnikami wokół dna. Dobierz promień, wysokość pasa i zdejmowane wieko.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Projekt<select name="shape"><option value="chlebak">Chlebak</option><option value="duo">Podwójna klapka</option><option value="flex">Cztery łuki</option><option value="luk">Półokrągły dach</option><option value="zawias">Wieko na zawiasie</option><option value="piornik">Piórnik</option><option value="kapsula">Kapsuła</option><option value="okladka">Okładka notesu</option><option value="serce">Serce FLEX</option><option value="oble">Zaokrąglone boki</option><option value="roleta">Pudełko z roletą</option><option value="koszyk">Koszyk z uchwytem</option><option value="u">Pudełko U</option><option value="probka">Próbka gięcia</option></select></label>
+<label><span>Szerokość (mm)</span><input type="number" name="width" value="150" min="40" max="600" step="0.1" required></label>
+<label><span>Głębokość (mm)</span><input type="number" name="depth" value="115" min="30" max="600" step="0.1" required></label>
+<label><span>Wysokość (mm)</span><input type="number" name="height" value="110" min="16" max="500" step="0.1" required></label>
+<label><span>Grubość sklejki (mm)</span><input type="number" name="ply" value="3" min="1" max="6" step="0.1" required></label>
+<label><span>Promień wewnętrzny (mm)</span><input type="number" name="radius" value="24" min="4" max="200" step="0.1" required></label>
+<label><span>Szerokość ząbka (mm)</span><input type="number" name="tooth" value="10" min="3" max="35" step="0.1" required></label>
+<label><span>Rozstaw nacięć (mm)</span><input type="number" name="pitch" value="2" min="1" max="8" step="0.1" required></label>
+<label><span>Długość nacięcia (mm)</span><input type="number" name="cut" value="16" min="5" max="80" step="0.1" required></label>
+<label><span>Mostek (mm)</span><input type="number" name="bridge" value="2" min="1" max="8" step="0.1" required></label>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" value="0" min="0" max="0.6" step="0.01" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz rozkrój PNG</button>
+<button type="button" class="export" id="sample" disabled>Pobierz próbkę SVG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Konstrukcja</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Lista części i wymiary</summary><ol id="list"></ol></details>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Przygotowanie i montaż</h2>
+<p>Wyznacz środek prostej krawędzi dna i od niego odmierz położenie pierwszego łuku. Owiń dno pasem, pilnując, aby nacięcia biegły pionowo. Przyłóż wieko i porównaj szerokość otworu u góry z szerokością dna.</p>
+<h3>Jak uniknąć rozszerzania się ścianek ku górze?</h3>
+<p>Podczas klejenia przytrzymaj pas w dwóch miejscach na wysokości. Przymierz wkładkę jako wzornik i wyjmij ją, zanim klej zwiąże.</p>
+</section>
+<section class="guide">
+<h2 id="name">Jak złożyć pudełko FLEX?</h2>
+<p id="guide"></p>
+<h3>Jak działa gięcie sklejki laserem?</h3>
+<p>Naprzemienne nacięcia tworzą elastyczne połączenie. Rozstaw oznacza odległość między rzędami, mostek to przerwa w cięciu wzdłuż rzędu. Przy brzegach nacięcia są krótsze. Długość pasa na łukach obliczamy po środku grubości materiału. Wymiary dotyczą profilu bocznego lub dna przed dodaniem pasa. Widok konstrukcji jest poglądowy.</p>
+<h3>Jak dobrać promień i kerf?</h3>
+<p>To projekty do prób warsztatowych. Wytnij próbkę z tej samej płyty, w tym samym kierunku względem włókien. Wyginaj powoli na wzorniku. Jeśli mostki pękają, zwiększ promień lub zmniejsz rozstaw. Sprawdź sprężynowanie, spasowanie ząbków i przesuw rolety na sucho przed klejeniem.</p>
+<p>Podaj pełną szerokość rzazu. Kompensujemy obrysy i otwory, a nacięcia zawiasu pozostają pojedynczymi liniami. Przy kompensacji w programie lasera wpisz tutaj 0. Importuj SVG w skali 1:1, wytnij nacięcia i otwory przed obrysami. Duże rozkroje rozdziel w edytorze na arkusze bez skalowania.</p>
+<a href="../?kategoria=boxes">Wszystkie pudełka →</a>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/flex/roleta/">Pudełko z roletą prowadzoną po łuku</a></li><li><a href="/generatory/flex/koszyk/">Koszyk z uchwytem i czterema komorami</a></li><li><a href="/generatory/flex/u/">Pudełko U ze zdejmowaną obudową</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script type="application/json" id="project-routes">{"chlebak":"/generatory/flex/chlebak/","duo":"/generatory/flex/duo/","flex":"/generatory/flex/flex/","luk":"/generatory/flex/luk/","zawias":"/generatory/flex/zawias/","piornik":"/generatory/flex/piornik/","kapsula":"/generatory/flex/kapsula/","okladka":"/generatory/flex/okladka/","serce":"/generatory/flex/serce/","oble":"/generatory/flex/oble/","roleta":"/generatory/flex/roleta/","koszyk":"/generatory/flex/koszyk/","u":"/generatory/flex/u/","probka":"/generatory/flex/probka/"}</script>
+<script defer src="/generatory/projekty.js"></script>
+</body></html>
