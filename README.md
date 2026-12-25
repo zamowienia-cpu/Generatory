@@ -147,3 +147,7 @@ Kategoria `generatory/ekspozytory/` zawiera sześć paneli, cztery kieszenie i p
 ## Organizery biurkowe
 
 W `generatory/organizery/` jest 10 modeli klejonych na pełnym dnie. Front i plecy mają szerokość dna, boki mieszczą się między poprzecznymi ściankami. Podgląd wylicza wolną przestrzeń każdego typu komory. Test `python test_organizery.py` sprawdza bilans wymiarów, liczbę części, miniatury, eksport SVG i PNG oraz blokadę niepoprawnego rozkroju.
+
+## Dekoracje świąteczne
+
+W `generatory/swieta/` jest 25 projektów. Choinki 3D korzystają z dwóch szczelin o głębokości połowy wysokości, figurki mają stopy do przyklejenia, osłony są wyłącznie do lamp LED. Kalendarze mają 24 miejsca na lekkie zawieszki i dwa otwory nośne. `numery.svg` to osobny arkusz A4 do druku na papierze. Test `python test_swieta.py` sprawdza m.in. liczbę części, otwory, kompensację szczelin, numerację i eksport.

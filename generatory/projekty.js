@@ -40,6 +40,7 @@
       stojaki:["ply","kerf","stroke","clearance"],
       ekspozytory:["ply","kerf","stroke","clearance"],
       organizery:["ply","kerf","stroke"],
+      swieta:["ply","kerf","stroke","clearance"],
       napisy:["text","font","width","bridge","kerf","stroke","stick","spike"],
       puzzle:['width','seed','styleType','stroke'],
       ksztalty:['width','depth','ply','layers','wall','lid','clearance','kerf','stroke','cols'],

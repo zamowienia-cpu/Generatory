@@ -1,0 +1,84 @@
+<!doctype html>
+<html data-model="gwiazdki" data-count="" data-family="swieta" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/swieta/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Bombka z pięcioma gwiazdami do lasera", "description": "Przygotuj okrągłą bombkę z gwiazdami różnej wielkości. Ustaw średnicę zawieszki i otwór na sznurek.", "url": "https://fajnafabryka.pl/generatory/swieta/gwiazdki/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Bombka z pięcioma gwiazdami do lasera – generator SVG</title>
+<meta name="description" content="Przygotuj okrągłą bombkę z gwiazdami różnej wielkości. Ustaw średnicę zawieszki i otwór na sznurek.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/swieta/gwiazdki/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../arkusz.js"></script>
+<script defer src="swieta.js?v=2"></script>
+<script defer src="../rozklad.js"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{font-size:14px;width:100%}#scene svg{max-height:340px}
+@media(max-width:740px){#scene svg{max-height:205px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=swieta">← Święta</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Sklejka</small>
+<h1>Bombka z pięcioma gwiazdami do lasera</h1>
+<p>Przygotuj okrągłą bombkę z gwiazdami różnej wielkości. Ustaw średnicę zawieszki i otwór na sznurek.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Wariant<select name="shape"></select></label>
+<label><span>Szerokość (mm)</span><input type="number" name="width" min="40" max="600" step="0.1" required></label>
+<label><span>Wysokość (mm)</span><input type="number" name="height" min="40" max="600" step="0.1" required></label>
+<label><span>Otwór (mm)</span><input type="number" name="diameter" min="1.1" max="25" step="0.1" required></label>
+<label><span>Luz szczeliny (mm)</span><input type="number" name="clearance" min="0" max="1" step="0.01" value="0.1" required></label>
+<label><span>Grubość sklejki (mm)</span><input type="number" name="ply" min="1" max="10" step="0.1" value="3" required></label>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" min="0" max="1" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Podgląd</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Lista części i wymiary (mm)</summary><ul id="list"></ul></details>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Przygotowanie i montaż</h2>
+<p>Zacznij od najmniejszych gwiazd. Po wycięciu sprawdź, czy w ich ramionach nie zostały luźne trójkąty sklejki. Przewlecz sznurek przez szyjkę.</p>
+<h3>Czy można wykorzystać wycięte gwiazdki?</h3>
+<p>Zachowaj je do przyklejenia na kartonowe bileciki. Przy małych bombkach użyj podkładu odpowiedniego do drobnych detali.</p>
+</section>
+<section class="guide">
+<h2>Jak przygotować ozdoby do cięcia?</h2>
+<p>Ustaw szerokość zewnętrzną. Zawieszki, figurki i kalendarze zachowują proporcje. Wytnij otwory przed obrysem. Kerf ustaw tylko raz, w generatorze albo w programie lasera. Sprawdź cienkie mostki i dopasowanie na próbce.</p>
+<p>W choinkach 3D luz dodajemy do grubości płyty. W figurkach przyklej dolną krawędź do środka stopy. Lampiony sklej na pełnym dnie, krótsze boki pomiędzy frontem i tyłem. <strong>Używaj wyłącznie chłodnych wkładów LED. Otwarty płomień grozi pożarem.</strong></p>
+<p>Kalendarze mają 24 miejsca na lekkie zawieszki i dwa otwory nośne. Sprawdź wytrzymałość mocowania. <a href="numery.svg" target="_blank" rel="noopener">Otwórz bileciki 1–24 do druku na papierze A4</a>.</p>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/swieta/las/">Bombka z wyciętą choinką</a></li><li><a href="/generatory/swieta/snieg/">Bombka w śnieżki z koncentrycznym wzorem</a></li><li><a href="/generatory/swieta/dzwonek/">Dzwonek choinkowy z gwiazdą</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script type="application/json" id="project-routes">{"jodla":"/generatory/swieta/jodla/","sosna":"/generatory/swieta/sosna/","swierk":"/generatory/swieta/swierk/","renifer":"/generatory/swieta/renifer/","balwan":"/generatory/swieta/balwan/","domek":"/generatory/swieta/domek/","aniol":"/generatory/swieta/aniol/","gwiazdki":"/generatory/swieta/gwiazdki/","las":"/generatory/swieta/las/","snieg":"/generatory/swieta/snieg/","dzwonek":"/generatory/swieta/dzwonek/","rekawica":"/generatory/swieta/rekawica/","gwiazda":"/generatory/swieta/gwiazda/","serce":"/generatory/swieta/serce/","prezent":"/generatory/swieta/prezent/","platek":"/generatory/swieta/platek/","piernik":"/generatory/swieta/piernik/","skarpeta":"/generatory/swieta/skarpeta/","drzewko":"/generatory/swieta/drzewko/","niebo":"/generatory/swieta/niebo/","bory":"/generatory/swieta/bory/","okna":"/generatory/swieta/okna/","zamiec":"/generatory/swieta/zamiec/","adwent":"/generatory/swieta/adwent/","grudzien":"/generatory/swieta/grudzien/"}</script>
+<script defer src="/generatory/projekty.js?v=10"></script>
+<script defer src="/generatory/kalkulator/wycen.js"></script>
+</body></html>
