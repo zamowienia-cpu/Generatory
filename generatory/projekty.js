@@ -47,6 +47,7 @@
       ogrod:["kerf","stroke"],
       kartony:["ply","kerf","stroke","clearance"],
       techniczne:["kerf","stroke"],
+      modele:["width","ply","kerf","stroke","clearance"],
       napisy:["text","font","width","bridge","kerf","stroke","stick","spike"],
       puzzle:['width','seed','styleType','stroke'],
       ksztalty:['width','depth','ply','layers','wall','lid','clearance','kerf','stroke','cols'],

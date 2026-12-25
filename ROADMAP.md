@@ -24,7 +24,7 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 
 ## Pozostałe kategorie laserowe
 
-- [ ] Modele przestrzenne (25). Dinozaury, zwierzęta i pojazdy do składania.
+- [x] [Modele przestrzenne](https://fajnafabryka.pl/generatory/?kategoria=modele) (25). Dinozaury, zwierzęta i pojazdy do składania.
 - [x] [Wzory i ornamenty](https://fajnafabryka.pl/generatory/?kategoria=azury) (20). Mandale, rozety, ażury i panele dekoracyjne.
 
 ## Pozostałe narzędzia
