@@ -11,10 +11,10 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 - [x] [Generator ażurów](https://fajnafabryka.pl/generatory/azury/). Plastry miodu, geometria, Voronoi, fale i rozety z regulacją gęstości i szerokości mostków.
 - [x] [Kalkulator kosztów](https://fajnafabryka.pl/generatory/kalkulator/). Długość cięcia z SVG, materiał, prędkość, roboczogodzina, marża, VAT, cena jednostkowa i całe zamówienie.
 - [x] [Rozmieszczanie elementów](https://fajnafabryka.pl/generatory/nesting/) z plików SVG na arkuszach z ograniczeniem odpadu.
+- [x] [Stojaki i podstawki](https://fajnafabryka.pl/generatory/?kategoria=stojaki) (12). Sprzęt, książki i ekspozycja.
 
 ## Pozostałe kategorie laserowe
 
-- [ ] Stojaki i podstawki (12) na telefon, tablet, laptop i słuchawki.
 - [ ] Ekspozytory sklepowe (15) na wizytówki, ulotki, biżuterię i towary.
 - [ ] Organizery biurkowe (10) na długopisy, karteczki i dokumenty.
 - [ ] Dekoracje świąteczne (25). Choinki, bombki przestrzenne i kalendarze adwentowe.

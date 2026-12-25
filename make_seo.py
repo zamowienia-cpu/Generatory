@@ -79,7 +79,7 @@ def related(family,items):
 
 def routing(family):
     config=json.dumps(routes[family],ensure_ascii=False,separators=(',',':'))
-    version={"azury":"?v=6","lampy":"?v=5","napisy":"?v=4","regaly":"?v=3","butelki":"?v=3"}.get(family,"")
+    version={"stojaki":"?v=7","azury":"?v=6","lampy":"?v=5","napisy":"?v=4","regaly":"?v=3","butelki":"?v=3"}.get(family,"")
     return f'<script type="application/json" id="project-routes">{config}</script>\n<script defer src="/generatory/projekty.js{version}"></script>'
 
 def render(family,template,item,index):

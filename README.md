@@ -135,3 +135,7 @@ Strona `generatory/nesting/` korzysta z lokalnego parsera geometrii kalkulatora.
 Automatyczne grupowanie zachowuje stykające się i zagnieżdżone obrysy. Dla luźnych detali wymagających niezmiennych pozycji wybierz „Cały plik razem”. Algorytm MaxRects porównuje cztery kolejności części i trzy sposoby wyboru pozycji. Operuje na prostokątach ograniczających w mikrometrach i dopuszcza opcjonalny obrót o 90°. Zajętość obejmuje także niewykorzystane przestrzenie wewnątrz tych prostokątów. Nie jest to dokładny pomiar odpadu ani gwarancja najkrótszego rozkroju.
 
 Test `python test_nesting.py` sprawdza odstępy, marginesy, obrót, grupowanie, zachowanie graweru, eksport i połączenie z kalkulatorem. Do sprawdzenia pozostałych funkcji użyj `python test_kalkulator.py`, `python test_catalog.py` i `python test_seo.py`.
+
+## Stojaki i podstawki
+
+W katalogu `generatory/stojaki/` jest 12 modeli. Plik `stojaki.js` wylicza profile boków, czopy, gniazda i naklejane półki. Zewnętrzna szerokość obejmuje sklejkę obu boków. Luz powiększa każdy wymiar gniazda łącznie, przed kompensacją rzazu. Test `python test_stojaki.py` sprawdza miniatury, rozkroje, pasowanie i pobieranie plików. Projekty wymagają prób materiałowych i sprawdzenia stateczności.

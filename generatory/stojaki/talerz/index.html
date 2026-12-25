@@ -1,0 +1,87 @@
+<!doctype html>
+<html data-model="talerz" data-count="" data-family="stojaki" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/stojaki/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Podstawka ekspozycyjna na talerz dekoracyjny", "description": "Zaprojektuj podpórkę z dwoma przednimi zaczepami do ekspozycji lekkich talerzy i okrągłych pamiątek.", "url": "https://fajnafabryka.pl/generatory/stojaki/talerz/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Podstawka ekspozycyjna na talerz dekoracyjny – generator SVG</title>
+<meta name="description" content="Zaprojektuj podpórkę z dwoma przednimi zaczepami do ekspozycji lekkich talerzy i okrągłych pamiątek.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/stojaki/talerz/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../arkusz.js"></script>
+<script defer src="stojaki.js?v=2"></script>
+<script defer src="../rozklad.js"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{font-size:14px;width:100%}#scene svg{max-height:340px}
+@media(max-width:740px){#scene svg{max-height:205px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=stojaki">← Stojaki</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Sklejka</small>
+<h1>Podstawka ekspozycyjna na talerz dekoracyjny</h1>
+<p>Zaprojektuj podpórkę z dwoma przednimi zaczepami do ekspozycji lekkich talerzy i okrągłych pamiątek.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Wariant<select name="shape"></select></label>
+<label><span>Szerokość (mm)</span><input type="number" name="width" min="40" max="600" step="0.1" required></label>
+<label><span>Głębokość (mm)</span><input type="number" name="depth" min="40" max="600" step="0.1" required></label>
+<label><span>Wysokość (mm)</span><input type="number" name="height" min="20" max="450" step="0.1" required></label>
+<label><span>Głębokość podparcia (mm)</span><input type="number" name="seat" min="3" max="200" step="0.1" required></label>
+<label><span>Odchylenie od pionu (°)</span><input type="number" name="angle" min="0" max="55" step="1" required></label>
+<label><span>Poziomy</span><input type="number" name="levels" min="2" max="8" step="1" required></label>
+<label><span>Luz w gnieździe (mm)</span><input type="number" name="clearance" min="0" max="0.5" step="0.01" value="0.1" required></label>
+<label><span>Grubość sklejki (mm)</span><input type="number" name="ply" min="1" max="10" step="0.1" value="3" required></label>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" min="0" max="1" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Model 3D</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Lista części i wymiary (mm)</summary><ul id="list"></ul></details>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Przygotowanie i montaż</h2>
+<p>Przyłóż dwie listewki do obrzeża w planowanym rozstawie. Zmierz potrzebną głębokość dla wypukłego dna. Wypróbuj stojak na nietłukącej się atrapie.</p>
+<h3>Dlaczego średnica nie wystarcza do doboru stojaka?</h3>
+<p>Punkty oparcia leżą na łuku. Im szerzej ustawisz boki, tym niżej między nimi znajdzie się środek obrzeża. Zostaw prześwit nad poprzeczkami.</p>
+</section>
+<section class="guide">
+<h2>Jak połączyć boki stojaka?</h2>
+<p>Wymiary obejmują oba boki. W modelach z rantem przedmiot musi opierać się na obu płozach. Głębokość podparcia mierzymy poziomo od rantu do początku oparcia. Wysokość podestu obejmuje naklejane półki.</p>
+<p>Zmierz sklejkę suwmiarką. Luz zwiększa oba wymiary gniazda o podaną wartość. Sprawdź pasowanie na ścinku i nie dodawaj ponownie kompensacji kerfu w programie lasera. Najpierw wytnij otwory.</p>
+<p>Połącz boki czopami poprzeczek, ustaw je równolegle na płaskim stole i sklej. Pełne półki, jeśli występują, przyklej na stopniach równo z zewnętrznymi krawędziami. Po wyschnięciu kleju sprawdź stateczność i sztywność z obciążeniem zastępczym. Nośność projektu nie została potwierdzona.</p>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/stojaki/wizytowki/">Stojaczek na wizytówki na ladę</a></li><li><a href="/generatory/stojaki/pocztowki/">Wielopoziomowy ekspozytor na pocztówki</a></li><li><a href="/generatory/stojaki/gry/">Stojak schodkowy na pudełka gier karcianych</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script type="application/json" id="project-routes">{"telefon":"/generatory/stojaki/telefon/","tablet":"/generatory/stojaki/tablet/","laptop":"/generatory/stojaki/laptop/","sluchawki":"/generatory/stojaki/sluchawki/","ksiazka":"/generatory/stojaki/ksiazka/","winyl":"/generatory/stojaki/winyl/","talerz":"/generatory/stojaki/talerz/","wizytowki":"/generatory/stojaki/wizytowki/","pocztowki":"/generatory/stojaki/pocztowki/","gry":"/generatory/stojaki/gry/","perfumy":"/generatory/stojaki/perfumy/","figurki":"/generatory/stojaki/figurki/"}</script>
+<script defer src="/generatory/projekty.js?v=7"></script>
+<script defer src="/generatory/kalkulator/wycen.js"></script>
+</body></html>

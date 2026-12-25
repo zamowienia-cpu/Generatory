@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     for width in [320,375,700,980,1280]:
         page.set_viewport_size(dict(width=width,height=820))
         page.goto(base)
-        assert page.locator('.category:visible').count()==17
+        assert page.locator('.category:visible').count()==18
         assert page.locator('.tile:visible').count()==0
         assert page.evaluate('document.documentElement.scrollWidth')<=width
         assert page.evaluate('Array.from(document.images).every(i=>i.naturalWidth)')
@@ -33,8 +33,8 @@ with sync_playwright() as pw:
         assert page.url==base
     page.goto(base+'?kategoria=druk')
     page.wait_for_url(base+'druk-3d/')
-    for anchor,count in [('puzzle',11),('flex',14),('ksztalty',6),('pudelka',29),('top10',10)]:
-        page.goto(base+'#'+anchor)
+    for anchor,count in [('stojaki',12),('puzzle',11),('flex',14),('ksztalty',6),('pudelka',29),('top10',10)]:
+        page.goto(base+('?kategoria=' if anchor=='stojaki' else '#')+anchor)
         page.wait_for_function('n=>document.querySelectorAll(".tile:not([hidden])").length===n',arg=count)
         assert not page.locator('a[href*="tryb=druk"]').count()
     browser.close()
