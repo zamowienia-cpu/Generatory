@@ -127,3 +127,11 @@ Test `python test_azury.py` używa Playwright, Chromium i Shapely 2. Sprawdza ge
 Strona `generatory/kalkulator/` czyta SVG lokalnie i oblicza koszt według powierzchni, pełnych arkuszy lub ceny materiału za sztukę. Stawki początkowe są przykładowe. Cena netto na sztukę uwzględnia marżę od sprzedaży i jest zaokrąglana w górę do grosza. VAT naliczany jest od sumy netto serii. CSV i wydruk są wewnętrzną kalkulacją z kosztami.
 
 Skrypt `wycen.js` dołączany przez `make_seo.py` przekazuje aktualny projekt do nowej karty w tej samej domenie. Importer tworzy podgląd wyłącznie ze współrzędnych zmierzonych ścieżek. Wspiera proste style klas i atrybuty SVG. Teksty wymagają zamiany na krzywe, a kopie rozwinięcia. Do normalizacji krzywych służy lokalny svgpath 2.6.0 (MIT, svgpath-LICENSE.txt). Plik można odtworzyć poleceniem `esbuild node_modules/svgpath/index.js --bundle --minify --global-name=svgpath --outfile=generatory/kalkulator/svgpath.js`. Test integracyjny uruchamia się przez `python test_kalkulator.py`.
+
+## Nesting SVG
+
+Strona `generatory/nesting/` korzysta z lokalnego parsera geometrii kalkulatora. Przycisk „Ułóż na arkuszu” przekazuje bieżący SVG do nowej karty w tej samej domenie. Przetwarzanie i eksport ZIP odbywają się w przeglądarce. Biblioteka fflate 0.8.2 pochodzi z pliku `umd/index.js` pakietu npm (licencja MIT w `fflate-LICENSE.txt`).
+
+Automatyczne grupowanie zachowuje stykające się i zagnieżdżone obrysy. Dla luźnych detali wymagających niezmiennych pozycji wybierz „Cały plik razem”. Algorytm MaxRects porównuje cztery kolejności części i trzy sposoby wyboru pozycji. Operuje na prostokątach ograniczających w mikrometrach i dopuszcza opcjonalny obrót o 90°. Zajętość obejmuje także niewykorzystane przestrzenie wewnątrz tych prostokątów. Nie jest to dokładny pomiar odpadu ani gwarancja najkrótszego rozkroju.
+
+Test `python test_nesting.py` sprawdza odstępy, marginesy, obrót, grupowanie, zachowanie graweru, eksport i połączenie z kalkulatorem. Do sprawdzenia pozostałych funkcji użyj `python test_kalkulator.py`, `python test_catalog.py` i `python test_seo.py`.

@@ -10,7 +10,7 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 - [x] [Lampy i lampiony](https://fajnafabryka.pl/generatory/?kategoria=lampy) (15). Abażury, ażurowe lampiony i klosze LED.
 - [x] [Generator ażurów](https://fajnafabryka.pl/generatory/azury/). Plastry miodu, geometria, Voronoi, fale i rozety z regulacją gęstości i szerokości mostków.
 - [x] [Kalkulator kosztów](https://fajnafabryka.pl/generatory/kalkulator/). Długość cięcia z SVG, materiał, prędkość, roboczogodzina, marża, VAT, cena jednostkowa i całe zamówienie.
-- [ ] Rozmieszczanie elementów z plików SVG na arkuszach z ograniczeniem odpadu.
+- [x] [Rozmieszczanie elementów](https://fajnafabryka.pl/generatory/nesting/) z plików SVG na arkuszach z ograniczeniem odpadu.
 
 ## Pozostałe kategorie laserowe
 

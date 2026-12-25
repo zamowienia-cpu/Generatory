@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nesting SVG – automatyczny rozkrój arkuszy do lasera | Fajna Fabryka</title>
+<meta name="description" content="Rozmieść części z wielu SVG na arkuszach sklejki. Ustaw format, marginesy, odstępy i obrót. Sprawdź wykorzystanie materiału i pobierz rozkrój SVG lub ZIP.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/nesting/">
+<link rel="stylesheet" href="../katalog.css?v=18">
+<link rel="stylesheet" href="nesting.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Nesting SVG","url":"https://fajnafabryka.pl/generatory/nesting/","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":"pl","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}}</script>
+<script defer src="../kalkulator/svgpath.js"></script>
+<script defer src="../kalkulator/pomiar.js?v=2"></script>
+<script defer src="fflate.js"></script>
+<script defer src="uklad.js"></script>
+<script defer src="elementy.js"></script>
+<script defer src="../kalkulator/wycen.js?v=2"></script>
+<script defer src="nesting.js"></script>
+<script defer src="../visits.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Fajna Fabryka">
+    <a class="brand" href="../"><img src="../logo.svg" alt="" width="34" height="48">Fajna Fabryka</a>
+    <a href="../">← Generatory</a>
+</nav>
+</header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+
+<main>
+<small>Narzędzia warsztatowe</small>
+<h1>Nesting SVG <em>na arkuszach</em></h1>
+<p>Dodaj projekty, podaj liczbę kompletów i wybierz format materiału. Rozkrój przeliczy się automatycznie.</p>
+<noscript>Włącz JavaScript, aby ułożyć elementy na arkuszu.</noscript>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;visibility:hidden"><path id="probe"/></svg>
+<div class="work">
+<div class="controls">
+<section>
+<div class="heading"><h2>Projekty</h2><button class="link" id="clear" hidden>Usuń wszystkie</button></div>
+<label class="upload" id="drop">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 16V3m-6 6 6-6M4 14v6h16v-6"/></svg>
+Dodaj lub upuść pliki SVG
+<input type="file" id="upload" multiple accept=".svg,image/svg+xml">
+</label>
+<p class="hint">Do 5 MB na plik. Projekty pozostają w przeglądarce.</p>
+<div id="files"></div>
+<p role="alert" id="errors"></p>
+</section>
+<section>
+<div class="heading"><h2>Arkusz</h2><button class="link" id="reset">↺ Ustawienia domyślne</button></div>
+<form novalidate>
+<label>Format (mm)<select name="preset">
+<option value="600x400">600 × 400</option><option value="300x200">300 × 200</option><option value="400x400">400 × 400</option><option value="600x300">600 × 300</option><option value="900x600">900 × 600</option><option value="1200x600">1200 × 600</option><option value="custom">Własny format</option>
+</select></label>
+<div class="row">
+<label>Szerokość (mm)<input type="number" name="width" value="600" min="10" max="5000" step="0.1" required></label>
+<label>Wysokość (mm)<input type="number" name="height" value="400" min="10" max="5000" step="0.1" required></label>
+<label>Margines (mm)<input type="number" name="margin" value="5" min="0" max="500" step="0.1" required></label>
+<label>Odstęp (mm)<input type="number" name="gap" value="3" min="0" max="200" step="0.1" required></label>
+</div>
+<label class="check"><input type="checkbox" name="rotate" checked>Zezwól na obrót elementów o 90°</label>
+<p class="hint">Wyłącz obrót, jeśli chcesz zachować kierunek słojów.</p>
+<label>Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+</form>
+</section>
+</div>
+<section class="preview">
+<div class="heading"><h2>Podgląd rozkroju</h2><button class="link" id="example">Wczytaj przykład</button></div>
+<p class="hint" id="demo"></p>
+<div id="empty">Dodaj SVG lub wybierz przykładowy zestaw.</div>
+<div id="result" hidden>
+<div class="stats" aria-live="polite">
+<div>Arkusze<strong id="count"></strong></div><div>Elementy<strong id="pieces"></strong></div><div>Zajętość <a href="#metoda" aria-label="Jak liczymy zajętość?">ⓘ</a><strong id="usage"></strong></div>
+</div>
+<div class="heading nav"><button id="prev" aria-label="Poprzedni arkusz">←</button><select id="sheet" aria-label="Arkusz"></select><button id="next" aria-label="Następny arkusz">→</button></div>
+<div id="scene"></div>
+<p id="info" class="hint"></p>
+<div class="row actions"><button class="primary" id="save">Pobierz arkusz SVG</button><button id="zip">Pobierz cały ZIP</button></div>
+<button id="price">Wyceń ten arkusz ↗</button>
+<p class="hint">Tła i przerywany margines służą tylko do podglądu. ZIP zawiera osobny SVG dla każdego arkusza i zestawienie CSV.</p>
+</div>
+</section>
+</div>
+<section class="guide" id="metoda">
+<h2>Jak działa nesting SVG do cięcia laserem?</h2>
+<p>Wczytaj pliki dla tego samego materiału i grubości. Liczba kompletów powiela cały plik. Program porównuje 12 układów prostokątów obejmujących części. Najpierw wybiera najmniejszą liczbę arkuszy, potem bardziej zwarty układ. Nie gwarantuje optymalnego rozwiązania. Nie wkłada elementów w otwory ani we wklęsłości innych części.</p>
+<h3>Co oznacza zajętość arkusza?</h3>
+<p>To udział powierzchni prostokątów otaczających elementy w całej powierzchni arkuszy. Otwory i puste narożniki w tych prostokątach też liczą się jako zajęte miejsce. Wynik pomaga porównać formaty i ustawienia obrotu. Nie określa dokładnego zużycia sklejki.</p>
+<h3>Jak zachować otwory, napisy i grawer?</h3>
+<p>Automatyczny podział łączy kontury, których prostokąty stykają się lub nakładają. Sprawdź liczbę części. Jeśli rysunek ma osobne znaki, które muszą zachować układ, wybierz „Cały plik razem”. W SVG z czerwonymi liniami program traktuje czerwień jako cięcie, a pozostałe kolory jako osobne oznaczenia. Gdy nie wykryje czerwieni, wszystkie kształty staną się czerwonymi liniami cięcia. Przed pracą sprawdź warstwy w programie lasera.</p>
+<h3>Jak przygotować plik do rozkroju?</h3>
+<p>Użyj zwykłych ścieżek i figur wektorowych. Zamień tekst na krzywe, rozwiń kopie, usuń maski, bitmapy i efekty. Zapisz stronę w mm. Przy braku jednostek fizycznych przyjmujemy 96 px na cal. Rozkrój zachowuje skalę i geometrię linii, w tym wprowadzoną wcześniej kompensację rzazu. Odstęp liczony jest między prostokątami po osiach linii. Zostaw zapas na rzaz, nagrzewanie i mocowanie materiału. Najpierw wykonaj grawer i otwory, potem obrysy.</p>
+<p><a href="../pudelka/na-zabki/">Przygotuj pudełko na ząbki</a> lub <a href="../kalkulator/">oblicz koszt cięcia z SVG</a>.</p>
+</section>
+<div id="visit-count" role="contentinfo" hidden></div>
+</main></body></html>

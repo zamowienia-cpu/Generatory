@@ -54,7 +54,7 @@ function geometry(node){
   }
  }
 }
-function measureSVG(source){
+function measureSVG(source,forNesting=false){
  if(source.length>5000000||/<!ENTITY|<!DOCTYPE[^>]*\[|<\?xml-stylesheet/i.test(source))fail('Zapisz uproszczony SVG do 5 MB bez encji ani zewnętrznych stylów.')
  const doc=new DOMParser().parseFromString(source,'image/svg+xml'),root=doc.documentElement
  if(root.localName!=='svg'||doc.querySelector('parsererror'))fail('Nie udało się odczytać SVG. Sprawdź format pliku.')
@@ -95,12 +95,12 @@ function measureSVG(source){
   }
  }
  const probe=document.createElementNS(NS,'path')
- function walk(node,parent,stroke,depth){
+ function walk(node,parent,stroke,depth,fill="black",rule="nonzero"){
   if(depth>80)fail('Zbyt wiele zagnieżdżonych grup.')
   const tag=node.localName
   if(['defs','style','title','desc','metadata','symbol','clipPath','mask','pattern','namedview'].includes(tag))return
   if(tag==='script'||tag==='foreignObject'||tag==='use'||(tag==='svg'&&depth))fail('Rozwiń kopie i zapisz płaski SVG bez skryptów, zagnieżdżonych rysunków ani obiektów osadzonych.')
-  const style=Object.assign({},...['stroke','display','visibility','opacity','clip-path','mask'].map(k=>({[k]:node.getAttribute(k)})))
+  const style=Object.assign({},...['stroke','fill','fill-rule','display','visibility','opacity','clip-path','mask'].map(k=>({[k]:node.getAttribute(k)})))
   function apply(css){
    if(!css)return
    if(css.transform)fail('Zamień transformacje CSS na zwykłe ścieżki SVG.')
@@ -111,9 +111,11 @@ function measureSVG(source){
   if(style.display==='none'||style.visibility==='hidden'||style.opacity==='0')return
   if([style['clip-path'],style.mask].some(v=>v&&v!=='none'))fail('Przed pomiarem zamień maski i przycięcia na krzywe.')
   if(style.stroke&&style.stroke!=='inherit')stroke=style.stroke
+  if(style.fill&&style.fill!=='inherit')fill=style.fill
+  if(style['fill-rule'])rule=style['fill-rule']
   const m=parent.multiply(transform(node.getAttribute('transform')||''))
   if(['svg','g','a','switch'].includes(tag)){
-   for(const child of node.children)walk(child,m,stroke,depth+1)
+   for(const child of node.children)walk(child,m,stroke,depth+1,fill,rule)
    return
   }
   const d=geometry(node)
@@ -121,13 +123,15 @@ function measureSVG(source){
   if(!d)return
   const shape=svgpath(d)
   if(shape.err)fail('Błąd danych ścieżki. Sprawdź krzywe w edytorze.')
-  const data=shape.abs().unshort().unarc().matrix([m.a,m.b,m.c,m.d,m.e,m.f]).round(6).toString()
+  shape.abs().unshort()
+  if(!forNesting)shape.unarc()
+  const data=shape.matrix([m.a,m.b,m.c,m.d,m.e,m.f]).round(6).toString()
   if(/NaN|Infinity/.test(data))fail('Błędne współrzędne.')
   probe.setAttribute('d',data)
   const length=probe.getTotalLength()
   if(!Number.isFinite(length))fail('Nie udało się zmierzyć ścieżki.')
   const color=stroke.toLowerCase().replace(/\s/g,'')
-  if(length>0)paths.push({d:data,length,outline:color!=='none',red:['#f00','#ff0000','red','rgb(255,0,0)','rgb(100%,0%,0%)'].includes(color)})
+  if(length>0)paths.push({d:data,length,stroke,fill,rule,outline:color!=='none',red:['#f00','#ff0000','red','rgb(255,0,0)','rgb(100%,0%,0%)'].includes(color)})
  }
  walk(root,base,'none',0)
  if(!paths.length)fail('Nie znaleziono linii cięcia. Zamień tekst na krzywe lub wpisz długość ręcznie.')
