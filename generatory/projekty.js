@@ -42,6 +42,7 @@
       organizery:["ply","kerf","stroke"],
       swieta:["ply","kerf","stroke","clearance"],
       slub:["ply","kerf","stroke","font"],
+      dekoracje:["ply","kerf","stroke","font"],
       napisy:["text","font","width","bridge","kerf","stroke","stick","spike"],
       puzzle:['width','seed','styleType','stroke'],
       ksztalty:['width','depth','ply','layers','wall','lid','clearance','kerf','stroke','cols'],

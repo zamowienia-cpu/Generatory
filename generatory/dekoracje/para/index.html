@@ -1,0 +1,92 @@
+<!doctype html>
+<html data-model="para" data-count="" data-family="dekoracje" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/dekoracje/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Podwójny kwietnik na dwie doniczki", "description": "Ustaw dwie rośliny na wspólnej podstawie z grawerowanym frontem. Dobierz średnicę obu otworów i wymiary korpusu.", "url": "https://fajnafabryka.pl/generatory/dekoracje/para/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Podwójny kwietnik na dwie doniczki – generator SVG</title>
+<meta name="description" content="Ustaw dwie rośliny na wspólnej podstawie z grawerowanym frontem. Dobierz średnicę obu otworów i wymiary korpusu.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/dekoracje/para/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../arkusz.js?v=2"></script>
+<script defer src="../napisy/fonty.js"></script>
+<script defer src="../grawer.js"></script>
+<script defer src="dekoracje.js?v=3"></script>
+<script defer src="../rozklad.js?v=2"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{font-size:14px;width:100%}#scene svg{max-height:340px}
+@media(max-width:740px){#scene svg{max-height:205px}}
+textarea{font:inherit;font-weight:400;border:1px solid var(--ff-border);padding:10px;border-radius:8px;resize:vertical;max-width:100%;box-sizing:border-box}form p{font-size:13px;line-height:1.55}</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=dekoracje">← Dekoracje domu</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Sklejka</small>
+<h1>Podwójny kwietnik na dwie doniczki</h1>
+<p>Ustaw dwie rośliny na wspólnej podstawie z grawerowanym frontem. Dobierz średnicę obu otworów i wymiary korpusu.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Wariant<select name="shape"></select></label>
+<label class="long">Krój graweru<select name="font"><option value="Serif">Szeryfowy</option><option value="Sans">Bezszeryfowy</option><option value="none">Bez graweru · 1 szt.</option></select></label>
+<label class="long">Tekst lub lista · do 30 wierszy<textarea name="names" rows="3" maxlength="2130" placeholder="Jeden wpis w wierszu"></textarea></label>
+<p>Jeden wiersz to jeden projekt. Znak <strong>|</strong> przenosi dalszą część napisu do drugiej linii, np. <strong>24A | ul. Leśna</strong>.</p>
+<p>Czerwone linie służą do cięcia. Niebieskie wypełnienia ustaw w programie lasera jako grawer. Wykonaj grawer przed cięciem.</p>
+<label><span>Szerokość (mm)</span><input type="number" name="width" min="40" max="600" step="0.1" required></label>
+<label><span>Wysokość (mm)</span><input type="number" name="height" min="20" max="500" step="0.1" required></label>
+<label><span>Głębokość (mm)</span><input type="number" name="depth" min="20" max="400" step="0.1" required></label>
+<label><span>Średnica otworu (mm)</span><input type="number" name="diameter" min="1.5" max="300" step="0.1" required></label>
+<label><span>Margines ramki (mm)</span><input type="number" name="border" min="6" max="90" step="0.1" required></label>
+<label><span>Grubość sklejki (mm)</span><input type="number" name="ply" min="1" max="10" step="0.1" value="3" required></label>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" min="0" max="1" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Podgląd</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Lista części i wymiary (mm)</summary><ul id="list"></ul></details>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Przygotowanie i montaż</h2>
+<p>Porównaj zewnętrzne średnice obu rantów. Zostaw między nimi przestrzeń na wyjmowanie doniczek. Sprawdź dopasowanie otworów przed sklejeniem płyty górnej.</p>
+<h3>Czy dwie różne doniczki zmieszczą się obok siebie?</h3>
+<p>Obydwa wycięcia mają tę samą średnicę. Upewnij się, że obydwa korpusy przechodzą przez otwór, a ich ranty są od niego szersze.</p>
+</section>
+<section class="guide">
+<h2>Przygotowanie dekoracji do cięcia</h2>
+<p>Wklej do 30 wpisów, po 70 znaków każdy. Krzywe graweru powstają w przeglądarce. Wykonaj próbę na ścinku materiału. Wytnij otwory przed obrysem, a kerf ustaw tylko raz. Kalkulator mierzy czerwone linie. Czas grawerowania dolicz osobno.</p>
+<h3>Wymiary i montaż</h3>
+<p>W ramkach podaj wymiary jednej odbitki. Dolna listwa i pionowe prowadnice tworzą między frontem a plecami kieszeń otwartą od góry. W kwietnikach przyklej front i tył na dnie, krótkie boki między nimi, a płytę z otworami na wierzchu. Sprawdź nośność przed włożeniem doniczek.</p>
+<p>Tablicę zewnętrzną wykonaj z materiału przeznaczonego do cięcia laserem i użytkowania na zewnątrz. Zabezpiecz obie strony i krawędzie przed wilgocią. Sprawdź lokalne wymagania dotyczące oznaczenia budynku.</p>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/dekoracje/ziola/">Zielnik kuchenny na trzy doniczki z ziołami</a></li><li><a href="/generatory/dekoracje/adres/">Numer domu z nazwą ulicy i daszkiem</a></li><li><a href="/generatory/dekoracje/ulica/">Szyld uliczny ze ściętymi narożnikami</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script type="application/json" id="project-routes">{"adres":"/generatory/dekoracje/adres/","ulica":"/generatory/dekoracje/ulica/","mieszkanie":"/generatory/dekoracje/mieszkanie/","chmurka":"/generatory/dekoracje/chmurka/","klamka":"/generatory/dekoracje/klamka/","drzwi":"/generatory/dekoracje/drzwi/","luk":"/generatory/dekoracje/luk/","owal":"/generatory/dekoracje/owal/","duet":"/generatory/dekoracje/duet/","gory":"/generatory/dekoracje/gory/","rodzina":"/generatory/dekoracje/rodzina/","slonce":"/generatory/dekoracje/slonce/","doniczka":"/generatory/dekoracje/doniczka/","para":"/generatory/dekoracje/para/","ziola":"/generatory/dekoracje/ziola/"}</script>
+<script defer src="/generatory/projekty.js?v=12"></script>
+<script defer src="/generatory/kalkulator/wycen.js"></script>
+</body></html>

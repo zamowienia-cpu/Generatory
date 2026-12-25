@@ -155,3 +155,7 @@ W `generatory/swieta/` jest 25 projektów. Choinki 3D korzystają z dwóch szcze
 ## Ślub i wesele
 
 W `generatory/slub/` jest 15 modeli. Wpisy z maksymalnie 30 niepustych wierszy są zamieniane na krzywe DejaVu Sans lub Serif w przeglądarce. Plik zawiera czerwone obrysy cięcia i niebieskie wypełnienia do grawerowania. Lista gości nie jest umieszczana w metadanych, ale jest widoczna na rysunku. Tryb bez graweru daje pojedynczy komplet. Test `python test_slub.py` sprawdza eksport, zachowanie graweru przy rozkroju i limity serii. Czas grawerowania trzeba wycenić osobno.
+
+## Dekoracje domu
+
+Kategoria `generatory/dekoracje/` zawiera 15 projektów. Każdy wiersz tworzy osobny komplet, a pionowa kreska rozdziela dwa napisy na jednej dekoracji. Grawer korzysta z tego samego modułu `generatory/grawer.js` co kategoria ślubna. Wymiary ramek dotyczą jednej odbitki, wymiary kwietników obejmują całą konstrukcję. Testy `python test_dekoracje.py` i `python test_slub.py` sprawdzają oba zastosowania graweru, rozkładanie na arkuszach i eksport.
