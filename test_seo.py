@@ -39,7 +39,7 @@ for url in links:
     if 'data-model=' in html:
         schema=json.loads(re.search('<script type="application/ld\\+json">(.*?)</script>',html,re.S)[1])
         assert schema['url']==url and schema['name'] in seen['h1']
-assert len(projects)==259
+assert len(projects)==279
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     page=browser.new_page(viewport=dict(width=320,height=820))

@@ -73,7 +73,7 @@ $('#png').onclick=()=>{
     if(path.getAttribute('stroke')==='none'){
       ctx.fillStyle=path.getAttribute('fill')
       ctx.fill(shape)
-    }else ctx.stroke(shape)
+    }else {ctx.strokeStyle=path.getAttribute("stroke")||"#ff0000";ctx.stroke(shape)}
   }
   canvas.toBlob(blob=>{if(blob)save(blob,filename(p)+'-podglad.png')})
 }

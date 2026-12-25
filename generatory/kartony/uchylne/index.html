@@ -1,0 +1,86 @@
+<!doctype html>
+<html data-model="uchylne" data-count="" data-family="kartony" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/kartony/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pudełko z uchylnym wiekiem i przednim językiem", "description": "Przygotuj jednoczęściową siatkę tacki z pokrywą połączoną z tylną ścianką. Dobierz rozmiar dna oraz długość wsuwki.", "url": "https://fajnafabryka.pl/generatory/kartony/uchylne/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Pudełko z uchylnym wiekiem i przednim językiem – generator SVG</title>
+<meta name="description" content="Przygotuj jednoczęściową siatkę tacki z pokrywą połączoną z tylną ścianką. Dobierz rozmiar dna oraz długość wsuwki.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/kartony/uchylne/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../arkusz.js?v=4"></script>
+<script defer src="kartony.js?v=3"></script>
+<script defer src="../rozklad.js?v=3"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{font-size:14px;width:100%}#scene svg{max-height:340px}
+@media(max-width:740px){#scene svg{max-height:205px}}
+textarea{font:inherit;font-weight:400;border:1px solid var(--ff-border);padding:10px;border-radius:8px;resize:vertical;max-width:100%;box-sizing:border-box}form p{font-size:13px;line-height:1.55}</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=kartony">← Opakowania kartonowe</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie i bigowanie · Karton</small>
+<h1>Pudełko z uchylnym wiekiem i przednim językiem</h1>
+<p>Przygotuj jednoczęściową siatkę tacki z pokrywą połączoną z tylną ścianką. Dobierz rozmiar dna oraz długość wsuwki.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Wariant<select name="shape"></select></label>
+<label><span>Szerokość (mm)</span><input type="number" name="width" min="40" max="900" step="0.1" value="200" required></label>
+<label><span>Głębokość (mm)</span><input type="number" name="depth" min="25" max="700" step="0.1" value="150" required></label>
+<label><span>Wysokość (mm)</span><input type="number" name="height" min="20" max="800" step="0.1" value="100" required></label>
+<label><span>Zakładka (mm)</span><input type="number" name="flap" min="4" max="80" step="0.1" value="15" required></label>
+<label><span>Grubość kartonu (mm)</span><input type="number" name="ply" min="0.1" max="5" step="0.05" value="0.6" required></label>
+<label><span>Luz na stronę (mm)</span><input type="number" name="clearance" min="0" max="5" step="0.05" value="0.5" required></label>
+<p><b style="color:#b02020">Czerwony · cięcie</b><br><b style="color:#184eb2">Niebieski · bigowanie</b><br>Przypisz osobne operacje. Najpierw wykonaj bigi. Do wyceny cięcia wybierz tylko czerwone linie.</p>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" min="0" max="1" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Podgląd</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Lista części i wymiary (mm)</summary><ul id="list"></ul></details>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Przygotowanie i montaż</h2>
+<p>Najpierw sklej narożniki podstawy. Przełam big na tylnej krawędzi pokrywy i uformuj przedni język. Wsuń go między zawartość a front pudełka.</p>
+<h3>Co zrobić, jeśli wieko podnosi się po zamknięciu?</h3>
+<p>Sprawdź, czy produkt nie opiera się o pokrywę i czy język mieści się przy przedniej ściance. Przetestuj big na pasku tego samego kartonu.</p>
+</section>
+<section class="guide">
+<h2>Jak przygotować wykrojnik z kartonu?</h2>
+<p>Wymiary określają odległości między osiami zgięć. Rzeczywiste wnętrze zależy od grubości materiału, kierunku włókien i sposobu bigowania. Grubość kartonu wpływa na pasowanie części w zestawach oraz ograniczenia zakładek. Przed serią złóż próbkę z docelowego arkusza.</p>
+<p>SVG ma skalę 1:1. Przy cięciu nożem zostaw kerf równy zero. Przy laserze skompensuj rzaz tylko raz. Niebieskie ścieżki są ciągłe. Przeznacz je na bigowanie narzędziem lub wyłącz je podczas cięcia i wykonaj zgięcia ręcznie. Karton jest łatwopalny. Nie zostawiaj lasera bez nadzoru.</p>
+<p>W rozkroju zachowaj kolory. Kalkulator domyślnie mierzy czerwone linie. Czas bigowania dolicz w polu „Dodatkowy czas”. Podgląd bryły jest poglądowy. Przed cięciem sprawdź płaską siatkę.</p>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/kartony/fasonowe/">Pudełko fasonowe z bocznymi skrzydełkami wieka</a></li><li><a href="/generatory/kartony/wieko/">Pudełko prezentowe z osobnym wiekiem</a></li><li><a href="/generatory/kartony/witryna/">Pudełko prezentowe z oknem w pokrywie</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script type="application/json" id="project-routes">{"klapowy":"/generatory/kartony/klapowy/","zakladka":"/generatory/kartony/zakladka/","otwarty":"/generatory/kartony/otwarty/","uchwyty":"/generatory/kartony/uchwyty/","wentylacja":"/generatory/kartony/wentylacja/","proste":"/generatory/kartony/proste/","odwrotne":"/generatory/kartony/odwrotne/","okienko":"/generatory/kartony/okienko/","obwoluta":"/generatory/kartony/obwoluta/","pas":"/generatory/kartony/pas/","tacka":"/generatory/kartony/tacka/","uchylne":"/generatory/kartony/uchylne/","fasonowe":"/generatory/kartony/fasonowe/","wieko":"/generatory/kartony/wieko/","witryna":"/generatory/kartony/witryna/","szuflada":"/generatory/kartony/szuflada/","poduszka":"/generatory/kartony/poduszka/","koperta":"/generatory/kartony/koperta/","piramida":"/generatory/kartony/piramida/","trojkat":"/generatory/kartony/trojkat/"}</script>
+<script defer src="/generatory/projekty.js?v=15"></script>
+<script defer src="/generatory/kalkulator/wycen.js"></script>
+</body></html>

@@ -40,7 +40,8 @@ function layout(parts,p,extra){
    const move=a=>path(a.map(([u,v])=>[x+u-part.x,y+v-part.y]))
    const lines=part.lines.map(move).join('')
    const engraving=part.engrave?.length?'<path stroke="none" fill="#174d9b" fill-rule="nonzero" d="'+part.engrave.map(q=>move(q)+'Z').join('')+'"/>':''
-   const html='<g><title>'+part.name+'</title>'+engraving+(lines?'<path d="'+lines+'"/>':'')+
+   const folds=part.folds?.length?'<path stroke="#0000ff" d="'+part.folds.map(move).join('')+'"><title>Bigowanie</title></path>':''
+   const html='<g><title>'+part.name+'</title>'+folds+engraving+(lines?'<path d="'+lines+'"/>':'')+
      [...part.holes,part.body].map(a=>'<path d="'+move(a)+'Z"/>').join('')+'</g>'
    W=max(W,x+part.w+3);H=max(H,y+part.h+3)
    x+=part.w+5;row=max(row,part.h)

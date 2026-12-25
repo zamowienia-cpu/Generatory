@@ -167,3 +167,7 @@ W `generatory/planszowe/` znajduje się 15 generatorów tradycyjnych gier i łam
 ## Ogród i zwierzęta
 
 W `generatory/ogrod/` znajduje się 10 projektów. Budki mają domyślną grubość desek 20 mm. SVG z zerową kompensacją rzazu można wykorzystać jako szablon 1:1 do obróbki ręcznej. Rozkrój nie obejmuje okuć, mocowań ani ręcznego dopasowania krawędzi pod dachem. Wymiary budki należy zweryfikować dla wybranego gatunku. Test `python test_ogrod.py` sprawdza części, geometrię dachu, układ otworów, walidację grubości i eksport.
+
+## Opakowania kartonowe
+
+W `generatory/kartony/` jest 20 konstrukcji. Czerwone ścieżki służą do cięcia. Niebieskie ścieżki są liniami bigowania i nie podlegają kompensacji kerfu. Podane wymiary dotyczą osi zgięć. Grubość kartonu i luz służą m.in. do obliczenia dopasowania wieka i obwoluty. Przed serią należy złożyć próbkę. Kalkulator domyślnie wycenia cięcie, czas bigowania można doliczyć osobno. Test `python test_kartony.py` sprawdza eksport, kolory oraz długość bigów przed rozkrojem i po nim.
