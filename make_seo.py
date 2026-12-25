@@ -162,7 +162,7 @@ quote_script='<script defer src="/generatory/kalkulator/wycen.js"></script>\n'
 for page in site.rglob('index.html'):
     text=page.read_text()
     clean=text.replace(quote_script,'')
-    if 'id="png"' in clean and 'data-family="druk-3d"' not in clean:
+    if 'id="png"' in clean and 'data-family="druk-3d"' not in clean and 'data-family="qr"' not in clean:
         clean=clean.replace('</body>',quote_script+'</body>')
     if clean!=text:
         page.write_text(clean)

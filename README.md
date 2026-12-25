@@ -183,3 +183,11 @@ Test `python test_techniczne.py` wymaga Playwright i Chromium. Sprawdza miniatur
 W folderze `generatory/modele/` znajduje się 8 dinozaurów, 10 zwierząt i 7 pojazdów. Tułów łączy się z podporami na krzyż. Pojazdy mają dwa boki ze stałymi kołami i dwie poprzeczki. Wymiary podglądu opisują złożoną dekorację. Długość zmienia skalę profilu, a szerokość nacięć zależy od sklejki, luzu całkowitego i kerfu.
 
 Test `python test_modele.py` sprawdza miniatury, pobranie SVG oraz liczbę, położenie i szerokość nacięć przy sklejce 3,2 mm, luzie 0,1 mm i kerfie 0,18 mm.
+
+## Kody QR
+
+Sześć projektów w `generatory/qr/` korzysta z lokalnej biblioteki qrcode-generator 2.0.4 (MIT, licencja w folderze QR). Dane i pliki logo pozostają w przeglądarce. Kod zawiera dane możliwe do odczytania przez każdego posiadacza pliku. Przykładowe dane kontaktowe i sieć są fikcyjne.
+
+Czarny grawer zawiera czteromodułowy margines bez znakowania. Obie tabliczki mają opcjonalny czerwony obrys do cięcia. Logo PNG/JPG jest zamieniane na jednobarwne ścieżki obok kodu. Wymiary podane na stronie są nominalne. Plik z obrysem uwzględnia dodatkowo kerf i grubość linii.
+
+Test `python test_qr.py` wymaga Playwright, Chromium, Pillow i zxing-cpp. Niezależny dekoder odczytuje PNG oraz wyrenderowane SVG i porównuje bajty z oczekiwanymi danymi.

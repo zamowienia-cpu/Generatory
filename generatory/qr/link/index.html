@@ -1,0 +1,107 @@
+<!doctype html>
+<html data-model="link" data-count="" data-family="qr" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/qr/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kod QR z adresem strony do grawerowania", "description": "Zamień adres strony, menu lub instrukcji w kod QR. Dobierz rozmiar w milimetrach i pobierz wektorowy wzór do graweru.", "url": "https://fajnafabryka.pl/generatory/qr/link/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Kod QR z adresem strony do grawerowania – generator SVG</title>
+<meta name="description" content="Zamień adres strony, menu lub instrukcji w kod QR. Dobierz rozmiar w milimetrach i pobierz wektorowy wzór do graweru.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/qr/link/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="qrcode.js"></script>
+<script defer src="../napisy/fonty.js"></script>
+<script defer src="../grawer.js"></script>
+<script defer src="generator.js"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{font-size:14px;width:100%}#scene svg{max-height:340px}
+@media(max-width:740px){#scene svg{max-height:205px}}
+textarea{font:inherit;font-weight:400;border:1px solid var(--ff-border);padding:10px;border-radius:8px;resize:vertical;max-width:100%;box-sizing:border-box}form p{font-size:13px;line-height:1.55}#scene svg{background:white;max-width:100%;height:auto}
+#scene{padding:10px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--ff-action)}
+input[type=file]{font-size:13px}#notice{background:#fff5da;padding:10px;border-radius:8px}
+</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=qr">← Kody QR</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Grawerowanie laserem · SVG i PNG</small>
+<h1>Kod QR z adresem strony do grawerowania</h1>
+<p>Zamień adres strony, menu lub instrukcji w kod QR. Dobierz rozmiar w milimetrach i pobierz wektorowy wzór do graweru.</p>
+<div class="workspace">
+<form novalidate autocomplete="off" method="post">
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Rodzaj kodu<select name="shape">
+<option value="link">Adres strony</option><option value="wifi">Sieć Wi-Fi</option><option value="kontakt">Wizytówka vCard</option><option value="telefon">Telefon</option><option value="tabliczka">Tabliczka z opisem</option><option value="logo">Tabliczka z logo</option>
+</select></label>
+<label class="long" data-for="link tabliczka logo">Adres URL<input type="url" name="url" value="https://fajnafabryka.pl/" required maxlength="600"></label>
+<div data-for="wifi">
+<p id="notice">Każdy, kto ma kod lub plik, może odczytać hasło. Użyj sieci gościnnej. Poniżej są dane przykładowe.</p>
+<label class="long">Nazwa sieci (SSID)<input name="ssid" value="Pracownia" required maxlength="32"></label>
+<label class="long">Zabezpieczenia<select name="security"><option value="WPA">WPA / WPA2 Personal</option><option value="nopass">Sieć otwarta</option></select></label>
+<label class="long">Hasło<input name="password" type="password" autocomplete="new-password" value="Przyklad123" required maxlength="63"></label>
+<label>Sieć ukryta<input type="checkbox" name="hiddenNetwork"></label>
+</div>
+<div data-for="kontakt">
+<label class="long">Imię<input name="first" value="Anna" required maxlength="60"></label>
+<label class="long">Nazwisko<input name="last" value="Kowalska" required maxlength="60"></label>
+<label class="long">Firma (opcjonalnie)<input name="company" maxlength="80"></label>
+<label class="long">E-mail (opcjonalnie)<input type="email" name="mail" value="anna@example.org" maxlength="120"></label>
+</div>
+<label class="long" data-for="kontakt telefon">Telefon z numerem kierunkowym<input type="tel" name="phone" value="+1 202 555 0142" required maxlength="30"></label>
+<div data-for="logo">
+<label class="long">Własne logo (PNG lub JPG)<input type="file" name="picture" accept="image/png,image/jpeg"></label>
+<p>Domyślnie używamy monogramu FF. Wybierz ciemny znak na tle jasnym lub przezroczystym, do 5 MB.</p>
+<label>Próg czerni (1–254)<input name="threshold" type="number" min="1" max="254" value="150" required></label>
+</div>
+<label class="long" data-for="logo tabliczka">Podpis<input name="caption" value="Zeskanuj mnie" maxlength="50" required></label>
+<label>Bok QR z marginesem (mm)<input type="number" name="sizeMm" min="15" max="250" step="0.1" value="45" required></label>
+<label class="long">Korekcja błędów<select name="ecc"><option value="M">M · średnia</option><option value="Q" selected>Q · wysoka</option><option value="H">H · najwyższa</option></select></label>
+<div data-for="tabliczka logo">
+<label>Dodaj linię cięcia<input name="cut" type="checkbox" checked></label>
+<div id="cutOptions">
+<label>Kerf (mm)<input name="kerf" type="number" min="0" max="1" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.1">0,1 mm</option></select></label>
+</div></div>
+<button type="button" class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz PNG</button>
+</form>
+<div class="paper">
+<div id="scene"><noscript>Włącz JavaScript, aby utworzyć kod QR.</noscript></div>
+<output id="status" aria-live="polite"></output>
+</div></div>
+<section class="guide project-help">
+<h2>Przygotowanie i montaż</h2>
+<p>Wklej docelowy adres z https:// i sprawdź go na telefonie bez logowania. Usuń zbędne parametry śledzące, aby zmniejszyć liczbę pól w kodzie.</p>
+<h3>Czy można zmienić stronę po wygrawerowaniu kodu?</h3>
+<p>Kod zapisuje konkretny adres. Jeśli chcesz później zmieniać treść, skieruj go na stały adres we własnej domenie i aktualizuj tę stronę.</p>
+</section>
+<section class="guide">
+<h2>Jak wygrawerować czytelny kod QR?</h2>
+<p>Czarne wypełnienie ustaw jako grawer. Wokół kodu zachowaj jasny obszar szerokości co najmniej czterech modułów. W SVG ten obszar jest przezroczysty. Przy imporcie zachowaj skalę 1:1 i nie przycinaj marginesu. PNG ma białe tło. Na tabliczkach opcjonalna czerwona linia wyznacza cięcie po grawerowaniu. Kerf dotyczy tylko tej linii.</p>
+<p>Wybierz jasny materiał, na którym laser pozostawia ciemny ślad. Im dłuższa treść, tym drobniejsze mogą być pola. Porównaj wielkość modułu z szerokością śladu lasera. Zeskanuj próbkę na kilku telefonach z docelowej odległości. Zmiana zapisanej treści wymaga wykonania nowego kodu.</p>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/qr/wifi/">Kod QR do sieci Wi-Fi dla gości</a></li><li><a href="/generatory/qr/kontakt/">Wizytówka QR vCard do graweru</a></li><li><a href="/generatory/qr/telefon/">Kod QR z numerem telefonu</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script type="application/json" id="project-routes">{"link":"/generatory/qr/link/","wifi":"/generatory/qr/wifi/","kontakt":"/generatory/qr/kontakt/","telefon":"/generatory/qr/telefon/","tabliczka":"/generatory/qr/tabliczka/","logo":"/generatory/qr/logo/"}</script>
+<script defer src="/generatory/projekty.js"></script>
+</body></html>

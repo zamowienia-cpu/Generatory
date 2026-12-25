@@ -29,7 +29,7 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 
 ## Pozostałe narzędzia
 
-- [ ] Kody QR do grawerowania w SVG. Adresy URL, Wi-Fi, wizytówki, telefon, tabliczki z opisem i logo.
+- [x] [Kody QR do grawerowania w SVG](https://fajnafabryka.pl/generatory/?kategoria=qr). Adresy URL, Wi-Fi, wizytówki, telefon, tabliczki z opisem i logo.
 - [ ] Kalibracja lasera. Kerf, ząbki, średnice, gięcie i matryca graweru.
 
 ## Osobny dział druku 3D
