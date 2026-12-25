@@ -163,3 +163,7 @@ Kategoria `generatory/dekoracje/` zawiera 15 projektów. Każdy wiersz tworzy os
 ## Gry planszowe i łamigłówki
 
 W `generatory/planszowe/` znajduje się 15 generatorów tradycyjnych gier i łamigłówek. Widok pokazuje przykładową partię lub rozwiązanie. Eksport obejmuje również żetony spoza podglądu. Czerwone obrysy służą do cięcia, niebieskie wypełnienia do grawerowania. W przesuwance luz dotyczy każdej strony całego zestawu kafelków. Test `python test_planszowe.py` sprawdza m.in. kompletność domina, pary, oba warianty warcabów, powierzchnie figur, luz ramki i eksport.
+
+## Ogród i zwierzęta
+
+W `generatory/ogrod/` znajduje się 10 projektów. Budki mają domyślną grubość desek 20 mm. SVG z zerową kompensacją rzazu można wykorzystać jako szablon 1:1 do obróbki ręcznej. Rozkrój nie obejmuje okuć, mocowań ani ręcznego dopasowania krawędzi pod dachem. Wymiary budki należy zweryfikować dla wybranego gatunku. Test `python test_ogrod.py` sprawdza części, geometrię dachu, układ otworów, walidację grubości i eksport.

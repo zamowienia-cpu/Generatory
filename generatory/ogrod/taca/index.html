@@ -1,0 +1,88 @@
+<!doctype html>
+<html data-model="taca" data-count="" data-family="ogrod" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/ogrod/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wisząca taca do karmienia ptaków", "description": "Przygotuj otwarty karmnik z niskim obrzeżem i czterema punktami zawieszenia. Dobierz powierzchnię dna oraz wysokość rantu.", "url": "https://fajnafabryka.pl/generatory/ogrod/taca/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Wisząca taca do karmienia ptaków – generator SVG</title>
+<meta name="description" content="Przygotuj otwarty karmnik z niskim obrzeżem i czterema punktami zawieszenia. Dobierz powierzchnię dna oraz wysokość rantu.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/ogrod/taca/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../arkusz.js?v=3"></script>
+<script defer src="ogrod.js?v=3"></script>
+<script defer src="../rozklad.js?v=2"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{font-size:14px;width:100%}#scene svg{max-height:340px}
+@media(max-width:740px){#scene svg{max-height:205px}}
+textarea{font:inherit;font-weight:400;border:1px solid var(--ff-border);padding:10px;border-radius:8px;resize:vertical;max-width:100%;box-sizing:border-box}form p{font-size:13px;line-height:1.55}</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=ogrod">← Ogród i zwierzęta</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Sklejka</small>
+<h1>Wisząca taca do karmienia ptaków</h1>
+<p>Przygotuj otwarty karmnik z niskim obrzeżem i czterema punktami zawieszenia. Dobierz powierzchnię dna oraz wysokość rantu.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Wariant<select name="shape"></select></label>
+<label><span>Szerokość (mm)</span><input type="number" name="width" min="50" max="800" step="0.1" required></label>
+<label><span>Głębokość (mm)</span><input type="number" name="depth" min="40" max="600" step="0.1" required></label>
+<label><span>Wysokość (mm)</span><input type="number" name="height" min="15" max="650" step="0.1" required></label>
+<label><span>Grubość deski (mm)</span><input type="number" name="ply" min="3" max="30" step="0.1" required></label>
+<label><span>Otwór (mm)</span><input type="number" name="diameter" min="5" max="160" step="0.1" required></label>
+<label><span>Kolumny</span><input type="number" name="cols" min="1" max="12" step="1" required></label>
+<label><span>Rzędy</span><input type="number" name="rows" min="1" max="10" step="1" required></label>
+<label><span>Okap z przodu (mm)</span><input type="number" name="eave" min="20" max="150" step="0.1" required></label>
+<p>Grubość materiału zależy od projektu. Grube deski możesz wyciąć piłą według wydruku 1:1. Przy wydruku ustaw kerf na 0 i sprawdź skalę linijką.</p>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" min="0" max="1" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Podgląd</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Lista części i wymiary (mm)</summary><ul id="list"></ul></details>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Przygotowanie i montaż</h2>
+<p>Na dnie ustaw pełny front i tył. Pomiędzy nimi umieść krótsze boki. Przeprowadź cztery równe linki przez otwory o średnicy 6 mm i zabezpiecz je pod spodem. Sprawdź poziom oraz mocowanie z obciążeniem próbnym.</p>
+<h3>Które otwory pozostawić wolne?</h3>
+<p>Większe otwory o średnicy 7 mm leżą bliżej narożników. Służą do odpływu wody. Sprawdzaj ich drożność i po opadach usuwaj zamokłe ziarno.</p>
+</section>
+<section class="guide">
+<h2>Materiały i montaż w ogrodzie</h2>
+<p>Używaj lasera tylko do materiałów i grubości dopuszczonych przez producenta urządzenia. Do budek wybieraj suche, nieimpregnowane deski o szorstkiej powierzchni wewnętrznej. Usuń luźne włókna i przypalenia. Nie pokrywaj wnętrza farbą ani impregnatem.</p>
+<p>W konstrukcjach z dachem wysokość wnętrza mierzymy z przodu od podłogi do linii dachu. Ustaw boki wyższym końcem do tyłu, dolne krawędzie równo ze spodem podłogi. Przymierz połać ze spadkiem ku przodowi i wysunięciem 25 mm z boków oraz z tyłu. Dopasuj górne krawędzie ręcznie. Przy domkach dla owadów boki osłaniają również tylną ściankę.</p>
+<p>Rozkrój zawiera części drewniane. Dobierz osobno wkręty, mocowania i zabezpieczenie zdejmowanego dachu przed wiatrem. Nawierć pod łączniki po przymiarce. Sprawdź stabilność i szczelność. Czyść budkę wyłącznie po upewnieniu się, że nie jest zasiedlona, zgodnie z zasadami ochrony ptaków.</p>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/ogrod/murarki/">Domek dla murarek z półkami na trzcinę</a></li><li><a href="/generatory/ogrod/owady/">Hotel dla owadów z osobnymi komorami</a></li><li><a href="/generatory/ogrod/rozsada/">Stojak na doniczki do rozsady z odpływami</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script type="application/json" id="project-routes">{"budka":"/generatory/ogrod/budka/","polotwarta":"/generatory/ogrod/polotwarta/","karmnik":"/generatory/ogrod/karmnik/","taca":"/generatory/ogrod/taca/","murarki":"/generatory/ogrod/murarki/","owady":"/generatory/ogrod/owady/","rozsada":"/generatory/ogrod/rozsada/","kratka":"/generatory/ogrod/kratka/","nasiona":"/generatory/ogrod/nasiona/","narzedzia":"/generatory/ogrod/narzedzia/"}</script>
+<script defer src="/generatory/projekty.js?v=14"></script>
+<script defer src="/generatory/kalkulator/wycen.js"></script>
+</body></html>

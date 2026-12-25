@@ -44,6 +44,7 @@
       slub:["ply","kerf","stroke","font"],
       dekoracje:["ply","kerf","stroke","font"],
       planszowe:["ply","kerf","stroke"],
+      ogrod:["kerf","stroke"],
       napisy:["text","font","width","bridge","kerf","stroke","stick","spike"],
       puzzle:['width','seed','styleType','stroke'],
       ksztalty:['width','depth','ply','layers','wall','lid','clearance','kerf','stroke','cols'],
