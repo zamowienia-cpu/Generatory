@@ -38,6 +38,7 @@
       azury:["width","height","border","radius","frame","bridge","angle","kerf","stroke"],
       lampy:["ply","kerf","stroke","clearance"],
       stojaki:["ply","kerf","stroke","clearance"],
+      ekspozytory:["ply","kerf","stroke","clearance"],
       napisy:["text","font","width","bridge","kerf","stroke","stick","spike"],
       puzzle:['width','seed','styleType','stroke'],
       ksztalty:['width','depth','ply','layers','wall','lid','clearance','kerf','stroke','cols'],

@@ -12,10 +12,10 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 - [x] [Kalkulator kosztów](https://fajnafabryka.pl/generatory/kalkulator/). Długość cięcia z SVG, materiał, prędkość, roboczogodzina, marża, VAT, cena jednostkowa i całe zamówienie.
 - [x] [Rozmieszczanie elementów](https://fajnafabryka.pl/generatory/nesting/) z plików SVG na arkuszach z ograniczeniem odpadu.
 - [x] [Stojaki i podstawki](https://fajnafabryka.pl/generatory/?kategoria=stojaki) (12). Sprzęt, książki i ekspozycja.
+- [x] [Ekspozytory sklepowe](https://fajnafabryka.pl/generatory/?kategoria=ekspozytory) (15). Biżuteria, ulotki i towary.
 
 ## Pozostałe kategorie laserowe
 
-- [ ] Ekspozytory sklepowe (15) na wizytówki, ulotki, biżuterię i towary.
 - [ ] Organizery biurkowe (10) na długopisy, karteczki i dokumenty.
 - [ ] Dekoracje świąteczne (25). Choinki, bombki przestrzenne i kalendarze adwentowe.
 - [ ] Ślub i wesele (15). Winietki, numerki stołów i pudełka na obrączki.

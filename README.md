@@ -139,3 +139,7 @@ Test `python test_nesting.py` sprawdza odstępy, marginesy, obrót, grupowanie, 
 ## Stojaki i podstawki
 
 W katalogu `generatory/stojaki/` jest 12 modeli. Plik `stojaki.js` wylicza profile boków, czopy, gniazda i naklejane półki. Zewnętrzna szerokość obejmuje sklejkę obu boków. Luz powiększa każdy wymiar gniazda łącznie, przed kompensacją rzazu. Test `python test_stojaki.py` sprawdza miniatury, rozkroje, pasowanie i pobieranie plików. Projekty wymagają prób materiałowych i sprawdzenia stateczności.
+
+## Ekspozytory sklepowe
+
+Kategoria `generatory/ekspozytory/` zawiera sześć paneli, cztery kieszenie i pięć tac na produkty. Wymiary zewnętrzne obejmują stopę lub dno. Gniazda czopów uwzględniają luz, a otwory produktowe mają zadany wymiar po kompensacji kerfu. Zapas na wkładanie przedmiotu należy dodać do wymiaru otworu. Test `python test_ekspozytory.py` sprawdza eksport, liczbę części, otwory i obsługę błędnych parametrów.
