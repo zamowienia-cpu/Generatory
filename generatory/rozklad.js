@@ -5,7 +5,7 @@ const requested=document.documentElement.dataset.model
 for(const [id,[title]] of Object.entries(models))fields.shape.add(new Option(title,id,id===requested,id===requested))
 let flat=false,file
 function render(){
- const p=Object.fromEntries([...form.querySelectorAll('input,select')].map(e=>[e.name,e.type==='number'?e.valueAsNumber:e.value]))
+ const p=Object.fromEntries([...form.querySelectorAll('input,select,textarea')].map(e=>[e.name,e.type==='number'?e.valueAsNumber:e.value]))
  const status=$('#status')
  try{
    const bad=form.querySelector('input:invalid')
@@ -68,7 +68,13 @@ $('#png').onclick=()=>{
   ctx.lineWidth=2.5/s
   ctx.strokeStyle='#ff0000'
   const doc=new DOMParser().parseFromString(svg,'image/svg+xml')
-  for(const path of doc.querySelectorAll('path'))ctx.stroke(new Path2D(path.getAttribute('d')))
+  for(const path of doc.querySelectorAll('path')){
+    const shape=new Path2D(path.getAttribute('d'))
+    if(path.getAttribute('stroke')==='none'){
+      ctx.fillStyle=path.getAttribute('fill')
+      ctx.fill(shape)
+    }else ctx.stroke(shape)
+  }
   canvas.toBlob(blob=>{if(blob)save(blob,filename(p)+'-podglad.png')})
 }
 render()

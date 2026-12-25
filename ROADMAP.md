@@ -15,10 +15,10 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 - [x] [Ekspozytory sklepowe](https://fajnafabryka.pl/generatory/?kategoria=ekspozytory) (15). Biżuteria, ulotki i towary.
 - [x] [Organizery biurkowe](https://fajnafabryka.pl/generatory/?kategoria=organizery) (10). Przybory, dokumenty i przewody.
 - [x] [Dekoracje świąteczne](https://fajnafabryka.pl/generatory/?kategoria=swieta) (25). Choinki, figurki, zawieszki, lampiony LED i kalendarze adwentowe.
+- [x] [Ślub i wesele](https://fajnafabryka.pl/generatory/?kategoria=slub) (15). Winietki, numerki stołów, szkatułki i dekoracje.
 
 ## Pozostałe kategorie laserowe
 
-- [ ] Ślub i wesele (15). Winietki, numerki stołów i pudełka na obrączki.
 - [ ] Dekoracje domu (15). Napisy, numery domów, kwietniki i ramki.
 - [ ] Gry planszowe i łamigłówki (15). Domino, memory, warcaby i tangramy.
 - [ ] Ogród i zwierzęta (10). Karmniki, budki i domki dla owadów.

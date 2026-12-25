@@ -151,3 +151,7 @@ W `generatory/organizery/` jest 10 modeli klejonych na pełnym dnie. Front i ple
 ## Dekoracje świąteczne
 
 W `generatory/swieta/` jest 25 projektów. Choinki 3D korzystają z dwóch szczelin o głębokości połowy wysokości, figurki mają stopy do przyklejenia, osłony są wyłącznie do lamp LED. Kalendarze mają 24 miejsca na lekkie zawieszki i dwa otwory nośne. `numery.svg` to osobny arkusz A4 do druku na papierze. Test `python test_swieta.py` sprawdza m.in. liczbę części, otwory, kompensację szczelin, numerację i eksport.
+
+## Ślub i wesele
+
+W `generatory/slub/` jest 15 modeli. Wpisy z maksymalnie 30 niepustych wierszy są zamieniane na krzywe DejaVu Sans lub Serif w przeglądarce. Plik zawiera czerwone obrysy cięcia i niebieskie wypełnienia do grawerowania. Lista gości nie jest umieszczana w metadanych, ale jest widoczna na rysunku. Tryb bez graweru daje pojedynczy komplet. Test `python test_slub.py` sprawdza eksport, zachowanie graweru przy rozkroju i limity serii. Czas grawerowania trzeba wycenić osobno.
