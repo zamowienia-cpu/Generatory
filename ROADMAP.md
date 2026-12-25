@@ -8,7 +8,7 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 - [x] [Opakowania na butelki](https://fajnafabryka.pl/generatory/?kategoria=butelki) (10). Wino, whisky, piwo i nosidła.
 - [x] [Napisy do wycinania](https://fajnafabryka.pl/generatory/?kategoria=napisy). Tekst i font, łączenie liter, mostki szablonowe, toppery, szpikulec i podstawka.
 - [x] [Lampy i lampiony](https://fajnafabryka.pl/generatory/?kategoria=lampy) (15). Abażury, ażurowe lampiony i klosze LED.
-- [ ] Generator ażurów. Plastry miodu, geometria, Voronoi, fale i rozety z regulacją gęstości i szerokości mostków.
+- [x] [Generator ażurów](https://fajnafabryka.pl/generatory/azury/). Plastry miodu, geometria, Voronoi, fale i rozety z regulacją gęstości i szerokości mostków.
 - [ ] Kalkulator kosztów. Długość cięcia z SVG, materiał, prędkość, roboczogodzina, marża, VAT, cena jednostkowa i całe zamówienie.
 - [ ] Rozmieszczanie elementów z plików SVG na arkuszach z ograniczeniem odpadu.
 
@@ -25,7 +25,7 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 - [ ] Opakowania kartonowe (20). Fasonowe, wysyłkowe i prezentowe.
 - [ ] Elementy techniczne (12). Koła zębate, kołnierze i dystanse.
 - [ ] Modele przestrzenne (25). Dinozaury, zwierzęta i pojazdy do składania.
-- [ ] Wzory i ornamenty (20). Mandale, rozety, ażury i panele dekoracyjne.
+- [x] [Wzory i ornamenty](https://fajnafabryka.pl/generatory/?kategoria=azury) (20). Mandale, rozety, ażury i panele dekoracyjne.
 
 ## Pozostałe narzędzia
 

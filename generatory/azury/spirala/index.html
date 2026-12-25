@@ -1,0 +1,96 @@
+<!doctype html>
+<html data-model="spirala" data-count="" data-family="azury" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/azury/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Spiralny ażur z zakrzywionymi ramionami", "description": "Wytnij spiralną przesłonę z promieniście skręconymi szczelinami. Dopasuj liczbę ramion i szerokość połączeń do średnicy panelu.", "url": "https://fajnafabryka.pl/generatory/azury/spirala/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Spiralny ażur z zakrzywionymi ramionami – generator SVG</title>
+<meta name="description" content="Wytnij spiralną przesłonę z promieniście skręconymi szczelinami. Dopasuj liczbę ramion i szerokość połączeń do średnicy panelu.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/azury/spirala/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../napisy/clipper.js"></script>
+<script defer src="../arkusz.js"></script>
+<script defer src="azury.js?v=2"></script>
+<script defer src="../rozklad.js"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{font-size:14px;width:100%}#scene svg{max-height:340px}
+@media(max-width:740px){#scene svg{max-height:205px}}
+#scene svg{max-height:430px}
+.views:has(#model[aria-pressed=true]) + #scene svg{filter:drop-shadow(0 1px 0 #7f441e) drop-shadow(0 3px 4px #65462532)}
+#shuffle{margin-top:8px}
+@media(max-width:740px){#scene svg{max-height:225px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=azury">← Ażury i ornamenty</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Sklejka</small>
+<h1>Spiralny ażur z zakrzywionymi ramionami</h1>
+<p>Wytnij spiralną przesłonę z promieniście skręconymi szczelinami. Dopasuj liczbę ramion i szerokość połączeń do średnicy panelu.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Wariant<select name="shape"></select></label>
+<label class="long">Obrys panelu<select name="border"><option value="rect">Prostokąt</option><option value="round">Zaokrąglony prostokąt</option><option value="oval">Owal lub koło</option><option value="hex">Sześciokąt</option></select></label>
+<label><span>Szerokość (mm)</span><input type="number" name="width" value="240" min="50" max="1200" step="0.1" required></label>
+<label><span>Wysokość (mm)</span><input type="number" name="height" value="180" min="50" max="1200" step="0.1" required></label>
+<label><span>Promień narożnika (mm)</span><input type="number" name="radius" value="12" min="1" max="600" step="0.5" required></label>
+<label><span>Ramka (mm)</span><input type="number" name="frame" value="10" min="1" max="150" step="0.5" required></label>
+<label><span>Rozstaw (mm)</span><input type="number" name="pitch" value="32" min="6" max="250" step="0.5" required></label>
+<label><span>Liczba sektorów</span><input type="number" name="sectors" value="16" min="4" max="64" step="1" required></label>
+<label><span>Mostek (mm)</span><input type="number" name="bridge" value="3" min="0.5" max="30" step="0.1" required></label>
+<label><span>Obrót wzoru (°)</span><input type="number" name="angle" value="0" min="0" max="360" step="1" required></label>
+<label><span>Numer układu</span><input type="number" name="seed" value="42" min="1" max="999999" step="1" required></label>
+<button type="button" id="shuffle" hidden>Losuj układ Voronoi</button>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" min="0" max="1" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Materiał</button><button aria-pressed="false" id="flat">Linie cięcia</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Wymiary panelu (mm)</summary><ul id="list"></ul></details>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Przygotowanie i montaż</h2>
+<p>Ustaw kwadratowy format i obrys owalny, aby uzyskać okrągłą tarczę. Wybierz tyle ramion, by ich nasady pozostały czytelne. Przymierz wycięty fragment przed produkcją serii.</p>
+<h3>Jak ustawić końce ramion względem ramki?</h3>
+<p>Kąt obrotu przesuwa wszystkie ramiona wokół środka. Zmienia punkty styku wzoru z ramką bez obracania zewnętrznego obrysu.</p>
+</section>
+<section class="guide">
+<h2>Jak dobrać gęstość ażuru?</h2>
+<p>Mniejszy rozstaw zwykle oznacza więcej otworów. Mostek to minimalny zaplanowany pas materiału między sąsiednimi polami. W miejscach, gdzie komórki nie stykają się, drewna zostanie więcej. Ramka pozostaje pełna. Drobne resztki otworów przy krawędzi są pomijane.</p>
+<p>Przy owalu podaj równe wymiary, aby wyciąć koło. Zmieniając wzór, zachowasz format i parametry cięcia. W mozaice Voronoi zapamiętaj numer układu. Udział otworów jest obliczany z konturów SVG, a długość cięcia obejmuje również obrys panelu.</p>
+<h3>Jak przygotować panel do cięcia laserem?</h3>
+<p>Sprawdź widok linii cięcia. W SVG zachowaj skalę 1:1 i milimetry. Plik zawiera margines 3 mm z każdej strony. Wycinaj otwory przed obrysem zewnętrznym. Kerf to pełna szerokość rzazu. Przy kompensacji w programie lasera wpisz tutaj 0. Podgląd PNG pokazuje linie cięcia.</p>
+<p>Wytnij próbkę z docelowego materiału. Sprawdź najwęższe połączenia i ugięcie długich pasów. Przy cienkiej sklejce zwiększ szerokość mostków. Projekty mają zastosowanie dekoracyjne.</p>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/azury/promienie-slonca/">Ażurowe słońce z promieniami</a></li><li><a href="/generatory/azury/wachlarz/">Panel dekoracyjny z motywem wachlarza</a></li><li><a href="/generatory/azury/pajeczyna/">Generator pajęczyny z wielokątnych obręczy</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script type="application/json" id="project-routes">{"plaster":"/generatory/azury/plaster-miodu/","voronoi":"/generatory/azury/voronoi/","fale":"/generatory/azury/fale/","rozeta":"/generatory/azury/rozeta/","mandala":"/generatory/azury/mandala/","spirala":"/generatory/azury/spirala/","slonce":"/generatory/azury/promienie-slonca/","wachlarz":"/generatory/azury/wachlarz/","siec":"/generatory/azury/pajeczyna/","luski":"/generatory/azury/rybie-luski/","liscie":"/generatory/azury/liscie/","koniczyna":"/generatory/azury/koniczyna/","gwiazdy":"/generatory/azury/gwiazdy/","kolka":"/generatory/azury/perforacja/","lamele":"/generatory/azury/lamele/","zygzak":"/generatory/azury/zygzak/","romby":"/generatory/azury/romby/","trojkaty":"/generatory/azury/trojkaty/","cegly":"/generatory/azury/cegielki/","kratka":"/generatory/azury/kratka/"}</script>
+<script defer src="/generatory/projekty.js?v=6"></script>
+</body></html>

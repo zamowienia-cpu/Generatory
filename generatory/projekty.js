@@ -22,7 +22,7 @@
       sessionStorage.removeItem(slot)
       for(const [name,value] of Object.entries(saved.values)){
         const field=form.elements.namedItem(name)
-        if(field && !field.disabled)field.value=value
+        if(field && (!field.disabled || (family==='azury' && name==='radius')))field.value=value
       }
       form.dispatchEvent(new Event('input',{bubbles:true}))
     }
@@ -35,6 +35,7 @@
     const target=routes[key]
     if(!target || target===location.pathname)return
     const keep={
+      azury:["width","height","border","radius","frame","bridge","angle","kerf","stroke"],
       lampy:["ply","kerf","stroke","clearance"],
       napisy:["text","font","width","bridge","kerf","stroke","stick","spike"],
       puzzle:['width','seed','styleType','stroke'],
