@@ -143,3 +143,7 @@ W katalogu `generatory/stojaki/` jest 12 modeli. Plik `stojaki.js` wylicza profi
 ## Ekspozytory sklepowe
 
 Kategoria `generatory/ekspozytory/` zawiera sześć paneli, cztery kieszenie i pięć tac na produkty. Wymiary zewnętrzne obejmują stopę lub dno. Gniazda czopów uwzględniają luz, a otwory produktowe mają zadany wymiar po kompensacji kerfu. Zapas na wkładanie przedmiotu należy dodać do wymiaru otworu. Test `python test_ekspozytory.py` sprawdza eksport, liczbę części, otwory i obsługę błędnych parametrów.
+
+## Organizery biurkowe
+
+W `generatory/organizery/` jest 10 modeli klejonych na pełnym dnie. Front i plecy mają szerokość dna, boki mieszczą się między poprzecznymi ściankami. Podgląd wylicza wolną przestrzeń każdego typu komory. Test `python test_organizery.py` sprawdza bilans wymiarów, liczbę części, miniatury, eksport SVG i PNG oraz blokadę niepoprawnego rozkroju.

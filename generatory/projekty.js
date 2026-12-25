@@ -39,6 +39,7 @@
       lampy:["ply","kerf","stroke","clearance"],
       stojaki:["ply","kerf","stroke","clearance"],
       ekspozytory:["ply","kerf","stroke","clearance"],
+      organizery:["ply","kerf","stroke"],
       napisy:["text","font","width","bridge","kerf","stroke","stick","spike"],
       puzzle:['width','seed','styleType','stroke'],
       ksztalty:['width','depth','ply','layers','wall','lid','clearance','kerf','stroke','cols'],

@@ -13,10 +13,10 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 - [x] [Rozmieszczanie elementów](https://fajnafabryka.pl/generatory/nesting/) z plików SVG na arkuszach z ograniczeniem odpadu.
 - [x] [Stojaki i podstawki](https://fajnafabryka.pl/generatory/?kategoria=stojaki) (12). Sprzęt, książki i ekspozycja.
 - [x] [Ekspozytory sklepowe](https://fajnafabryka.pl/generatory/?kategoria=ekspozytory) (15). Biżuteria, ulotki i towary.
+- [x] [Organizery biurkowe](https://fajnafabryka.pl/generatory/?kategoria=organizery) (10). Przybory, dokumenty i przewody.
 
 ## Pozostałe kategorie laserowe
 
-- [ ] Organizery biurkowe (10) na długopisy, karteczki i dokumenty.
 - [ ] Dekoracje świąteczne (25). Choinki, bombki przestrzenne i kalendarze adwentowe.
 - [ ] Ślub i wesele (15). Winietki, numerki stołów i pudełka na obrączki.
 - [ ] Dekoracje domu (15). Napisy, numery domów, kwietniki i ramki.
@@ -34,7 +34,6 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 
 ## Osobny dział druku 3D
 
-- [ ] Organizery modułowe typu Gridfinity
 - [ ] Pudełka z zatrzaskami
 - [ ] Pudełka z gwintowaną pokrywką
 - [ ] Uchwyty ścienne
