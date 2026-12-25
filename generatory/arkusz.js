@@ -36,7 +36,7 @@ function layout(parts,p,extra){
    return part.w
  }))
  const paths=parts.map(part=>{
-   if(x>3&&x+part.w>max(span,p.width*2+12)+4){x=3;y+=row+5;row=0}
+   if(x>3&&x+part.w>max(span,extra?.rowWidth??(p.width*2+12))+4){x=3;y+=row+5;row=0}
    const move=a=>path(a.map(([u,v])=>[x+u-part.x,y+v-part.y]))
    const lines=part.lines.map(move).join('')
    const engraving=part.engrave?.length?'<path stroke="none" fill="#174d9b" fill-rule="nonzero" d="'+part.engrave.map(q=>move(q)+'Z').join('')+'"/>':''

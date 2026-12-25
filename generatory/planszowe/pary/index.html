@@ -1,0 +1,85 @@
+<!doctype html>
+<html data-model="pary" data-count="" data-family="planszowe" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/planszowe/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gra w pary z symbolami geometrycznymi", "description": "Wytnij od 4 do 12 par kwadratowych kartoników ze sklejki. Wybierz wielkość kafelków i przygotuj grawer na jednej stronie.", "url": "https://fajnafabryka.pl/generatory/planszowe/pary/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Gra w pary z symbolami geometrycznymi – generator SVG</title>
+<meta name="description" content="Wytnij od 4 do 12 par kwadratowych kartoników ze sklejki. Wybierz wielkość kafelków i przygotuj grawer na jednej stronie.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/planszowe/pary/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../arkusz.js?v=3"></script>
+<script defer src="../napisy/fonty.js"></script>
+<script defer src="../grawer.js"></script>
+<script defer src="planszowe.js?v=3"></script>
+<script defer src="../rozklad.js?v=2"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{font-size:14px;width:100%}#scene svg{max-height:340px}
+@media(max-width:740px){#scene svg{max-height:205px}}
+textarea{font:inherit;font-weight:400;border:1px solid var(--ff-border);padding:10px;border-radius:8px;resize:vertical;max-width:100%;box-sizing:border-box}form p{font-size:13px;line-height:1.55}</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=planszowe">← Gry planszowe</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Sklejka</small>
+<h1>Gra w pary z symbolami geometrycznymi</h1>
+<p>Wytnij od 4 do 12 par kwadratowych kartoników ze sklejki. Wybierz wielkość kafelków i przygotuj grawer na jednej stronie.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Wariant<select name="shape"></select></label>
+<label><span>Moduł (mm)</span><input type="number" name="width" min="14" max="90" step="0.1" required></label>
+<label><span>Liczba</span><input type="number" name="qty" required></label>
+<label><span>Luz na stronę (mm)</span><input type="number" name="clearance" min="0.1" max="2" step="0.05" value="0.5" required></label>
+<p>Podgląd pokazuje przykładowy układ. Rozkrój zawiera wszystkie części. Czerwone linie służą do cięcia, niebieskie wypełnienia do grawerowania.</p>
+<label><span>Grubość sklejki (mm)</span><input type="number" name="ply" min="1" max="10" step="0.1" value="3" required></label>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" min="0" max="1" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Podgląd</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Lista części i wymiary (mm)</summary><ul id="list"></ul></details>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Przygotowanie i zasady gry</h2>
+<p>Ułóż wszystkie płytki symbolami do dołu i wymieszaj. Gracz odkrywa dwie płytki. Gdy symbole są takie same, zabiera parę i gra ponownie. W przeciwnym razie odwraca obie płytki i oddaje kolejkę. Wygrywa osoba z największą liczbą par.</p>
+<h3>Jak uniknąć rozpoznawania par po rewersie?</h3>
+<p>Wybierz płytę bez charakterystycznych sęków albo pomaluj wszystkie tyły jednakowo. Przed serią sprawdź, czy ciepło z grawerowania nie zostawia śladów po drugiej stronie.</p>
+</section>
+<section class="guide">
+<h2>Jak wyciąć grę ze sklejki?</h2>
+<p>Podane wymiary dotyczą gotowych części. Kerf ustaw tylko raz. Grubość sklejki służy do sprawdzenia zakresu kerfu. Najpierw wykonaj niebieski grawer, jeśli występuje, później wytnij czerwone kontury. Czas grawerowania uwzględnij osobno w wycenie.</p>
+<p>Kolory drewna w podglądzie pomagają odróżnić części. Pionki drugiej strony z kropką możesz dodatkowo pomalować. Usuń pył i wygładź krawędzie. Małe elementy grożą zadławieniem. Trzymaj je poza zasięgiem dzieci poniżej 3 lat.</p>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/planszowe/warcaby/">Warcaby 8 × 8 i 10 × 10 do wycięcia laserem</a></li><li><a href="/generatory/planszowe/kolko/">Kółko i krzyżyk na drewnianej planszy</a></li><li><a href="/generatory/planszowe/mlyn/">Młynek na 24 punktach z pionkami</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script type="application/json" id="project-routes">{"domino":"/generatory/planszowe/domino/","pary":"/generatory/planszowe/pary/","warcaby":"/generatory/planszowe/warcaby/","kolko":"/generatory/planszowe/kolko/","mlyn":"/generatory/planszowe/mlyn/","samotnik":"/generatory/planszowe/samotnik/","trojkat":"/generatory/planszowe/trojkat/","nim":"/generatory/planszowe/nim/","tangram":"/generatory/planszowe/tangram/","pietnastka":"/generatory/planszowe/pietnastka/","suma":"/generatory/planszowe/suma/","sudoku":"/generatory/planszowe/sudoku/","piatka":"/generatory/planszowe/piatka/","zaby":"/generatory/planszowe/zaby/","pentomino":"/generatory/planszowe/pentomino/"}</script>
+<script defer src="/generatory/projekty.js?v=13"></script>
+<script defer src="/generatory/kalkulator/wycen.js"></script>
+</body></html>

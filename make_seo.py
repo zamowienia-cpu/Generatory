@@ -79,7 +79,7 @@ def related(family,items):
 
 def routing(family):
     config=json.dumps(routes[family],ensure_ascii=False,separators=(',',':'))
-    version={"dekoracje":"?v=12","slub":"?v=11","swieta":"?v=10","organizery":"?v=9","ekspozytory":"?v=8","stojaki":"?v=7","azury":"?v=6","lampy":"?v=5","napisy":"?v=4","regaly":"?v=3","butelki":"?v=3"}.get(family,"")
+    version={"planszowe":"?v=13","dekoracje":"?v=12","slub":"?v=11","swieta":"?v=10","organizery":"?v=9","ekspozytory":"?v=8","stojaki":"?v=7","azury":"?v=6","lampy":"?v=5","napisy":"?v=4","regaly":"?v=3","butelki":"?v=3"}.get(family,"")
     return f'<script type="application/json" id="project-routes">{config}</script>\n<script defer src="/generatory/projekty.js{version}"></script>'
 
 def render(family,template,item,index):
@@ -104,6 +104,7 @@ def render(family,template,item,index):
         if key=='stl':
             doc=doc.replace('href="../?kategoria=boxes"','href="../druk-3d/"').replace('← Pudełka ze sklejki','← Druk 3D')
     title='Jak przygotować układankę do cięcia?' if count else 'Jak przygotować model do druku?' if key=='stl' else 'Przygotowanie i montaż'
+    if family=="planszowe":title="Przygotowanie i zasady gry"
     content=guide(title,how,q,a,spec)
     if count:
         doc=re.sub(r'<section class="guide">.*?</section>', '',doc,count=1,flags=re.S)

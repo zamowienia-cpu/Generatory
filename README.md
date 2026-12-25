@@ -159,3 +159,7 @@ W `generatory/slub/` jest 15 modeli. Wpisy z maksymalnie 30 niepustych wierszy s
 ## Dekoracje domu
 
 Kategoria `generatory/dekoracje/` zawiera 15 projektów. Każdy wiersz tworzy osobny komplet, a pionowa kreska rozdziela dwa napisy na jednej dekoracji. Grawer korzysta z tego samego modułu `generatory/grawer.js` co kategoria ślubna. Wymiary ramek dotyczą jednej odbitki, wymiary kwietników obejmują całą konstrukcję. Testy `python test_dekoracje.py` i `python test_slub.py` sprawdzają oba zastosowania graweru, rozkładanie na arkuszach i eksport.
+
+## Gry planszowe i łamigłówki
+
+W `generatory/planszowe/` znajduje się 15 generatorów tradycyjnych gier i łamigłówek. Widok pokazuje przykładową partię lub rozwiązanie. Eksport obejmuje również żetony spoza podglądu. Czerwone obrysy służą do cięcia, niebieskie wypełnienia do grawerowania. W przesuwance luz dotyczy każdej strony całego zestawu kafelków. Test `python test_planszowe.py` sprawdza m.in. kompletność domina, pary, oba warianty warcabów, powierzchnie figur, luz ramki i eksport.
