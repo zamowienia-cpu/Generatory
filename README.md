@@ -171,3 +171,9 @@ W `generatory/ogrod/` znajduje się 10 projektów. Budki mają domyślną grubo�
 ## Opakowania kartonowe
 
 W `generatory/kartony/` jest 20 konstrukcji. Czerwone ścieżki służą do cięcia. Niebieskie ścieżki są liniami bigowania i nie podlegają kompensacji kerfu. Podane wymiary dotyczą osi zgięć. Grubość kartonu i luz służą m.in. do obliczenia dopasowania wieka i obwoluty. Przed serią należy złożyć próbkę. Kalkulator domyślnie wycenia cięcie, czas bigowania można doliczyć osobno. Test `python test_kartony.py` sprawdza eksport, kolory oraz długość bigów przed rozkrojem i po nim.
+
+## Elementy techniczne
+
+W katalogu `generatory/techniczne/` znajduje się 12 generatorów SVG. Koła i listwa mają kąt przyporu 20°. Koła mają ewolwentowe boki zębów i uproszczoną stopę bez zaokrąglenia. Projekty służą do makiet i prób pasowania. Przed cięciem kompletu warto sprawdzić kerf i luz na próbce materiału.
+
+Test `python test_techniczne.py` wymaga Playwright i Chromium. Sprawdza miniatury, eksport SVG, podgląd PNG pary kół, rozstaw osi i liczbę otworów.
