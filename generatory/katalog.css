@@ -152,7 +152,7 @@ b span {font-size:21px}
  .free-puzzle h3{font-size:20px}
 }
 @media(min-width:971px){
- .directory-grid:has(> :nth-child(13):last-child){grid-template-columns:repeat(12,minmax(0,1fr))}
- .directory-grid:has(> :nth-child(13):last-child) .category{grid-column:span 4}
- .directory-grid:has(> :nth-child(13):last-child) .category:nth-last-child(-n+4){grid-column:span 3}
+ .directory-grid:has(> :nth-child(3n+1):last-child){grid-template-columns:repeat(12,minmax(0,1fr))}
+ .directory-grid:has(> :nth-child(3n+1):last-child) .category{grid-column:span 4}
+ .directory-grid:has(> :nth-child(3n+1):last-child) .category:nth-last-child(-n+4){grid-column:span 3}
 }

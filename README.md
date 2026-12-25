@@ -121,3 +121,9 @@ Aby odtworzyć obrysy, zainstaluj fonttools i fonty DejaVu, a następnie uruchom
 Wspólny silnik 20 wzorów znajduje się w `generatory/azury/azury.js`. Korzysta z lokalnej kopii Clippera w katalogu napisów. Współrzędne obliczeń wielokątów są w mikrometrach, a interfejs i SVG używają milimetrów. Każde pole wzoru jest przycinane do panelu i cofane o połowę sumy szerokości mostka oraz rzazu. Przy podziale motywu na fragmenty generator zachowuje większe otwory, które spełniają warunek odstępu. Pomija otwory poniżej 1 mm² lub niemieszczące koła o średnicy 0,6 mm.
 
 Test `python test_azury.py` używa Playwright, Chromium i Shapely 2. Sprawdza geometrię z eksportowanych ścieżek, odstępy i ramkę, powtarzalność Voronoi, eksport oraz przenoszenie wymiarów.
+
+## Kalkulator kosztów cięcia
+
+Strona `generatory/kalkulator/` czyta SVG lokalnie i oblicza koszt według powierzchni, pełnych arkuszy lub ceny materiału za sztukę. Stawki początkowe są przykładowe. Cena netto na sztukę uwzględnia marżę od sprzedaży i jest zaokrąglana w górę do grosza. VAT naliczany jest od sumy netto serii. CSV i wydruk są wewnętrzną kalkulacją z kosztami.
+
+Skrypt `wycen.js` dołączany przez `make_seo.py` przekazuje aktualny projekt do nowej karty w tej samej domenie. Importer tworzy podgląd wyłącznie ze współrzędnych zmierzonych ścieżek. Wspiera proste style klas i atrybuty SVG. Teksty wymagają zamiany na krzywe, a kopie rozwinięcia. Do normalizacji krzywych służy lokalny svgpath 2.6.0 (MIT, svgpath-LICENSE.txt). Plik można odtworzyć poleceniem `esbuild node_modules/svgpath/index.js --bundle --minify --global-name=svgpath --outfile=generatory/kalkulator/svgpath.js`. Test integracyjny uruchamia się przez `python test_kalkulator.py`.

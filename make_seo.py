@@ -156,6 +156,16 @@ catalog.write_text(html)
 printing=site/'druk-3d/index.html'
 printing.write_text(printing.read_text().replace('../pudelka/?tryb=druk-3d','pudelko/'))
 
+# Install the calculator only on SVG export pages. Keep regeneration idempotent.
+quote_script='<script defer src="/generatory/kalkulator/wycen.js"></script>\n'
+for page in site.rglob('index.html'):
+    text=page.read_text()
+    clean=text.replace(quote_script,'')
+    if 'id="png"' in clean and 'data-family="druk-3d"' not in clean:
+        clean=clean.replace('</body>',quote_script+'</body>')
+    if clean!=text:
+        page.write_text(clean)
+
 # Preserve the order of the existing family pages. Derive every project URL from its file.
 files={p.parent.relative_to(site).as_posix() for p in site.rglob('index.html')}
 paths={'' if name=='.' else name+'/' for name in files}

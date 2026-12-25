@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator kosztów cięcia laserem z pliku SVG | Fajna Fabryka</title>
+<meta name="description" content="Oblicz koszt cięcia laserem na podstawie długości linii SVG. Uwzględnij materiał, czas pracy, liczbę sztuk, marżę i VAT. Pobierz wycenę w CSV lub wydrukuj.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/kalkulator/">
+<link rel="stylesheet" href="../katalog.css?v=17">
+<link rel="stylesheet" href="kalkulator.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kalkulator kosztów cięcia laserem","url":"https://fajnafabryka.pl/generatory/kalkulator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"pl","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}}</script>
+<script defer src="svgpath.js"></script>
+<script defer src="pomiar.js"></script>
+<script defer src="kalkulator.js"></script>
+<script defer src="../visits.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Fajna Fabryka">
+    <a class="brand" href="../"><img src="../logo.svg" alt="" width="34" height="48">Fajna Fabryka</a>
+    <a href="../">← Generatory</a>
+</nav>
+</header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+
+<main>
+<small>Narzędzia warsztatowe</small>
+<h1>Kalkulator kosztów <em>cięcia laserem</em></h1>
+<p>Wczytaj SVG lub wpisz długość cięcia. Stawki są przykładowe. Podaj własne koszty netto w złotych.</p>
+<noscript>Włącz JavaScript, aby obliczyć wycenę.</noscript>
+<div class="work">
+<form novalidate>
+<section>
+<div class="heading"><h2>Projekt</h2><button type="reset" class="link">↺ Resetuj</button></div>
+<label class="upload" id="drop">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6"/></svg>
+<span>Wybierz lub upuść plik SVG</span>
+<input id="upload" type="file" accept=".svg,image/svg+xml">
+</label>
+<p class="hint">Do 5 MB. Pomiar odbywa się w przeglądarce. Plik pozostaje na Twoim urządzeniu.</p>
+<div id="source"><span id="filename">Wymiary ręczne</span><button type="button" class="link" id="manual" hidden>Wpisz ręcznie</button><button type="button" class="link" id="example">Wczytaj przykład</button></div>
+<div id="drawing" hidden>
+<div id="scene"></div>
+<div class="row">
+<label>Zakres pomiaru<select id="mode"><option value="red">Czerwone linie</option><option value="outline">Wszystkie obrysy</option><option value="all">Wszystkie kształty</option></select></label>
+<label>Skala (%)<input type="number" name="scale" value="100" step="any" min="0.01" max="10000" required></label>
+</div>
+<p class="hint" id="summary"></p>
+</div>
+<p id="alert" role="alert"></p>
+<div class="row">
+<label>Długość cięcia (mm/szt.)<input type="number" name="lengthMm" min="0.01" max="100000000" step="any" value="1200" required></label>
+<label>Liczba sztuk<input type="number" name="qty" value="10" min="1" max="100000" required></label>
+</div>
+<p class="hint">Jedna sztuka oznacza cały rysunek. Jeśli plik zawiera komplet elementów, wpisz liczbę kompletów.</p>
+</section>
+<section>
+<h2>Materiał</h2>
+<label>Jak rozliczasz materiał?<select name="method"><option value="area">Powierzchnia formatki</option><option value="sheet">Całe arkusze</option><option value="fixed">Stały koszt na sztukę</option></select></label>
+<div id="area" class="row">
+<label>Szerokość (mm)<input type="number" name="width" value="200" min="0.01" max="100000" step="any" required></label>
+<label>Wysokość (mm)<input type="number" name="height" value="150" min="0.01" max="100000" step="any" required></label>
+<label>Cena (zł/m²)<input type="number" name="sqm" value="60" min="0" max="100000" step="any" required></label>
+<label>Zapas materiału (%)<input type="number" name="waste" value="10" min="0" max="500" step="any" required></label>
+</div>
+<div id="sheet" class="row" hidden>
+<label>Cena arkusza (zł)<input type="number" name="sheetPrice" value="45" min="0" max="100000" step="any" required></label>
+<label>Sztuk na arkuszu<input type="number" name="yieldCount" value="8" min="1" max="100000" required></label>
+</div>
+<label id="fixed" hidden>Koszt materiału (zł/szt.)<input type="number" name="unitPrice" value="2" min="0" max="100000" step="any" required></label>
+<p class="hint" id="materialHint"></p>
+</section>
+<section>
+<h2>Laser i obsługa</h2>
+<div class="row">
+<label>Prędkość cięcia<input type="number" name="speed" min="0.000001" max="6000000" value="20" step="any" required></label>
+<label>Jednostka prędkości<select name="speedUnit"><option value="s">mm/s</option><option value="min">mm/min</option></select></label>
+<label>Stawka lasera (zł/h)<input type="number" name="machine" min="0" max="100000" value="120" step="any" required></label>
+<label>Liczba przejść<input type="number" name="passes" value="1" min="1" max="100" required></label>
+<label class="wide">Dodatkowy czas (s/szt.)<input type="number" name="extra" value="0" min="0" max="1000000" step="any" required></label>
+</div>
+<div class="row">
+<label>Przygotowanie serii (min)<input type="number" name="setup" min="0" max="100000" value="10" step="any" required></label>
+<label>Robocizna (zł/h)<input type="number" name="labor" min="0" max="100000" value="60" step="any" required></label>
+<label>Obsługa (min/szt.)<input type="number" name="handling" min="0" max="100000" value="1" step="any" required></label>
+<label>Inne koszty (zł/szt.)<input type="number" name="other" min="0" max="100000" value="0" step="any" required></label>
+</div>
+<p class="hint">Do dodatkowego czasu lasera dolicz przejazdy, przebicia i grawer. W obsłudze uwzględnij np. czyszczenie i pakowanie.</p>
+</section>
+<section>
+<h2>Cena sprzedaży</h2>
+<div class="row">
+<label>Marża (%)<input type="number" name="margin" min="0" max="99.99" step="any" value="25" required></label>
+<label>VAT (%)<input type="number" name="vat" min="0" max="100" step="any" value="23" required></label>
+</div>
+<p class="hint">Marża jest udziałem zysku w cenie netto. Wpisz właściwą stawkę VAT dla swojego zamówienia.</p>
+</section>
+</form>
+<section id="wycena" class="quote" aria-live="polite">
+<small>Szacunkowa wycena</small>
+<div id="invalid" hidden></div>
+<div id="result">
+<div class="total"><p>Razem brutto</p><strong id="gross"></strong><p id="unit"></p></div>
+<div class="times"><div>Cięcie na sztukę<strong id="distance"></strong></div><div>Laser na serię<strong id="time"></strong></div></div>
+<h2 id="series"></h2>
+<div class="bar" aria-hidden="true"></div>
+<dl id="costs"></dl>
+<dl id="sales"></dl>
+<div class="row actions"><button type="button" id="csv">Pobierz CSV</button><button type="button" id="print">Drukuj / PDF</button></div>
+<p class="hint">CSV i wydruk zawierają koszty oraz zysk. Cenę netto sztuki zaokrąglamy w górę do grosza. VAT liczymy od kwoty netto całej serii.</p>
+</div>
+</section>
+</div>
+<a class="shortcut" href="#wycena" hidden>Wycena brutto <span></span> ↓</a>
+<section class="guide">
+<h2>Jak obliczyć koszt cięcia laserowego z SVG?</h2>
+<p>Kalkulator sumuje długości wybranych linii i dzieli wynik przez prędkość cięcia. Czas mnoży przez liczbę przejść, dodaje dodatkowe sekundy na sztukę i stosuje stawkę godzinową lasera. Rzeczywisty czas zależy też od przyspieszeń i kolejności cięcia. Porównaj go z symulacją sterownika.</p>
+<h3>Co mierzy kalkulator w pliku SVG?</h3>
+<p>Pomiar obejmuje ścieżki, linie, prostokąty, wielokąty, łamane, koła i elipsy. Krzywe są mierzone w przybliżeniu. Domyślnie wybieramy czerwone linie, jeśli występują. Tryb wszystkich kształtów uwzględnia też kontury wypełnień. Każda powtórzona linia jest liczona ponownie, a linie przerywane są mierzone jako ciągłe. Przed wyceną sprawdź podgląd i skalę. Tekst zamień na krzywe, rozwiń kopie i usuń maski.</p>
+<h3>Jak wycenić sklejkę i czas przygotowania?</h3>
+<p>W trybie powierzchni kalkulator przyjmuje prostokąt strony SVG wraz z marginesami. Możesz zmienić wymiary formatki. Jeśli z arkusza uzyskujesz osiem sztuk, zamówienie dziewięciu wymaga rozliczenia dwóch arkuszy. Przygotowanie jest naliczane tylko raz na serię, obsługa osobno za każdą sztukę.</p>
+<h3>Czym różni się marża od narzutu?</h3>
+<p>Przy koszcie 75 zł i marży 25% cena netto wynosi 100 zł, bo koszt stanowi 75% ceny sprzedaży. Narzut 25% dałby 93,75 zł. Do ceny netto kalkulator dolicza wskazany VAT.</p>
+<p><a href="../azury/">Zaprojektuj panel ażurowy</a> lub <a href="../pudelka/na-zabki/">przygotuj pudełko na wymiar</a> i wczytaj pobrany plik do kalkulatora.</p>
+</section>
+<div id="visit-count" role="contentinfo" hidden></div>
+</main></body></html>
