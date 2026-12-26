@@ -1,6 +1,6 @@
 'use strict'
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
-const code=['arkusz','meble/meble'].map(f=>fs.readFileSync(__dirname+'/generatory/'+f+'.js','utf8')).join('\n;\n')
+const code=['arkusz','panele','meble/meble'].map(f=>fs.readFileSync(__dirname+'/generatory/'+f+'.js','utf8')).join('\n;\n')
 const {models,build,illustration}=vm.runInNewContext(code+'\n;({models,build,illustration})')
 const eps=1e-6
 const near=(a,b)=>assert(Math.abs(a-b)<eps,a+' vs '+b)

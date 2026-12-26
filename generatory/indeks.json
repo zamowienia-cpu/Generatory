@@ -2903,5 +2903,145 @@
   "description": "Wytnij blat z otworem i zagłębioną komorą zlewu. Dobierz wymiary szafki, aby ustawić ją obok miniaturowej kuchenki.",
   "image": "/generatory/meble/zlew.svg",
   "alias": "Szafka ze zlewem do miniaturowej kuchni meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/prezenty/banknoty-w-rulonach/",
+  "title": "Pudełko na banknoty w rulonach",
+  "description": "Wykonaj wyjmowaną płytkę z szeregiem okrągłych gniazd. Ustaw średnicę i liczbę pionowych rulonów pieniędzy.",
+  "image": "/generatory/prezenty/rolki.svg",
+  "alias": "Pudełko na banknoty w rulonach opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/bilety/",
+  "title": "Okładka na bilety z wiązanym grzbietem",
+  "description": "Przygotuj dwie okładki z otworami na sznurek i mocowaniem biletu pod wstążkę. Wygraweruj nazwę wydarzenia.",
+  "image": "/generatory/prezenty/folio.svg",
+  "alias": "Okładka na bilety z wiązanym grzbietem opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/bransoletka/",
+  "title": "Etui na bransoletkę z wkładem pod tasiemki",
+  "description": "Przygotuj dwie pary szczelin do przytrzymania rozpiętej bransoletki. Ustaw długość wkładu i wysokość pudełka.",
+  "image": "/generatory/prezenty/bransoletka.svg",
+  "alias": "Etui na bransoletkę z wkładem pod tasiemki opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/flakony/",
+  "title": "Pudełko na zestaw miniaturek perfum",
+  "description": "Ustaw liczbę podłużnych komór pod małe flakony lub próbki zapachów. Wytnij osobną pokrywę i wysokie przegrody.",
+  "image": "/generatory/prezenty/flakony.svg",
+  "alias": "Pudełko na zestaw miniaturek perfum opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/herbata/",
+  "title": "Herbaciarka prezentowa z przegródkami",
+  "description": "Zbuduj pudełko na aromatyczne herbaty w saszetkach. Dobierz liczbę kolumn i rzędów pod zdejmowanym wiekiem.",
+  "image": "/generatory/prezenty/herbata.svg",
+  "alias": "Herbaciarka prezentowa z przegródkami opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/karta-podarunkowa/",
+  "title": "Etui na kartę podarunkową z oknem",
+  "description": "Przygotuj sztywne etui z bocznym wsuwem i prostokątnym oknem. Dobierz miejsce na kartę prezentową lub wizytówkę.",
+  "image": "/generatory/prezenty/karta.svg",
+  "alias": "Etui na kartę podarunkową z oknem opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/kolczyki/",
+  "title": "Szkatułka na kolczyki z perforowaną wkładką",
+  "description": "Wybierz liczbę par kolczyków i rozmieść otwory w wyjmowanym ekspozytorze. Dodaj osobisty grawer na pokrywce.",
+  "image": "/generatory/prezenty/kolczyki.svg",
+  "alias": "Szkatułka na kolczyki z perforowaną wkładką opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/koperta/",
+  "title": "Drewniana koperta na banknoty",
+  "description": "Wytnij płaską kieszeń ze sklejki z grawerem klapy i otworem na palec. Dopasuj wnętrze do banknotu bez składania.",
+  "image": "/generatory/prezenty/koperta.svg",
+  "alias": "Drewniana koperta na banknoty opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/mydlo/",
+  "title": "Pudełko na mydło z owalnym oknem",
+  "description": "Wyeksponuj zapakowaną kostkę mydła w pokrywie z eliptycznym wycięciem. Zmień wielkość okna i dodaj podpis.",
+  "image": "/generatory/prezenty/mydlo.svg",
+  "alias": "Pudełko na mydło z owalnym oknem opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/naszyjnik/",
+  "title": "Opakowanie na naszyjnik z uchwytem łańcuszka",
+  "description": "Wytnij wkład z dwiema szczelinami u góry i parą otworów do przywiązania zawieszki. Dopasuj kasetkę do biżuterii.",
+  "image": "/generatory/prezenty/naszyjnik.svg",
+  "alias": "Opakowanie na naszyjnik z uchwytem łańcuszka opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/piernik/",
+  "title": "Opakowanie na piernik z gwiazdką",
+  "description": "Przygotuj pudełko z pięcioramiennym okienkiem do wręczenia zapakowanego piernika lub ozdoby. Dobierz rozmiar gwiazdy.",
+  "image": "/generatory/prezenty/gwiazda.svg",
+  "alias": "Opakowanie na piernik z gwiazdką opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/pioro/",
+  "title": "Piórnik prezentowy na pióro lub długopis",
+  "description": "Zaprojektuj długie etui z szufladką i dwiema poprzecznymi podpórkami pod przybór do pisania. Dopasuj średnicę gniazd.",
+  "image": "/generatory/prezenty/pioro.svg",
+  "alias": "Piórnik prezentowy na pióro lub długopis opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/praliny/",
+  "title": "Szufladka na praliny z podziałem",
+  "description": "Rozmieść pakowane czekoladki w dwóch rzędach równych komórek. Dobierz liczbę kolumn i luz obwoluty.",
+  "image": "/generatory/prezenty/praliny.svg",
+  "alias": "Szufladka na praliny z podziałem opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/serce/",
+  "title": "Pudełko z sercem na liściki",
+  "description": "Zaprojektuj kasetkę na wspomnienia z wyciętym sercem i miejscem na dedykację. Ustaw proporcje okienka do pokrywki.",
+  "image": "/generatory/prezenty/serce.svg",
+  "alias": "Pudełko z sercem na liściki opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/spinki/",
+  "title": "Pudełko na spinki do mankietów",
+  "description": "Zaprojektuj wkład z dwiema poziomymi szczelinami na obrotowe zapięcia spinek. Dobierz długość szczeliny do biżuterii.",
+  "image": "/generatory/prezenty/spinki.svg",
+  "alias": "Pudełko na spinki do mankietów opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/szufladka-na-pieniadze/",
+  "title": "Szufladka na pieniądze z uchwytem",
+  "description": "Wytnij kasetkę na banknoty z nasuwaną obwolutą i dwoma otworami na sznurkowy uchwyt. Ustaw luz prowadzenia tacki.",
+  "image": "/generatory/prezenty/gotowka.svg",
+  "alias": "Szufladka na pieniądze z uchwytem opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/voucher/",
+  "title": "Oprawa vouchera ze wstążkami",
+  "description": "Zaprojektuj podkładkę do wręczenia bonu z dwiema parami szczelin. Podaj wymiary papierowego vouchera i dodaj dedykację nad nim.",
+  "image": "/generatory/prezenty/voucher.svg",
+  "alias": "Oprawa vouchera ze wstążkami opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/zdjecia/",
+  "title": "Pudełko na odbitki z ramką na wieczku",
+  "description": "Wygeneruj kasetkę na fotografie z prostokątnym oknem w pokrywie. Ustaw rozmiar stosu zdjęć i procent odsłonięcia.",
+  "image": "/generatory/prezenty/zdjecia.svg",
+  "alias": "Pudełko na odbitki z ramką na wieczku opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/zegarki/",
+  "title": "Kasetka na zegarek i dodatkowe paski",
+  "description": "Wygeneruj asymetryczny podział kasetki na dużą komorę zegarka i wąskie miejsce na paski. Zmień proporcję podziału.",
+  "image": "/generatory/prezenty/zegarki.svg",
+  "alias": "Kasetka na zegarek i dodatkowe paski opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/prezenty/zestaw-prezentowy/",
+  "title": "Pudełko na upominek i drobne dodatki",
+  "description": "Rozdziel główny prezent od trzech mniejszych niespodzianek. Ustaw wielkość głównej komory w zestawie z wiekiem.",
+  "image": "/generatory/prezenty/duet.svg",
+  "alias": "Pudełko na upominek i drobne dodatki opakowania prezentowe prezenty sklejka dedykacja"
  }
 ]

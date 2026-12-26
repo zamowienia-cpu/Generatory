@@ -262,3 +262,9 @@ Miniatury odświeża `node seo/mechanizmy.cjs`. Po zmianie opisów w sekcji `[me
 Kategoria `meble` zawiera 20 modeli klejonych na styk. Wymiary oryginału są podawane w mm i dzielone przez mianownik skali. Grubość sklejki, kerf oraz grubość linii pozostają w rzeczywistych mm. Generator `generatory/meble/meble.js` wyprowadza rozkrój i rzut z tych samych płyt. Widok rozsunięty służy wyłącznie do prezentacji. Domyślne ustawienia to 1:12 i sklejka 2 mm.
 
 Po zmianie modeli odśwież miniatury poleceniem `node seo/meble.cjs`. Opisy w sekcji `[meble]` pliku `seo/projekty.txt` przetwarza `python make_seo.py`. Test `node test_meble.cjs` sprawdza wymiary, kompensację kerfu, położenie otworów i graweru oraz styki i kolizje prostopadłościennych płyt. Nie ocenia trwałości połączeń klejonych.
+
+## Opakowania prezentowe
+
+Kategoria `?kategoria=opakowania` prowadzi do 20 modeli w `generatory/prezenty/`. Istniejący filtr `?kategoria=prezenty` zachowuje wcześniejszy zestaw ozdób. Wymiary wejściowe opisują wnętrze przed montażem przegród albo format papieru. Luz mechaniczny jest niezależny od kerfu. Napis jest zamieniany na ścieżki bez dodawania tekstu do metadanych. Wspólny rzut paneli mebli i opakowań znajduje się w `generatory/panele.js`.
+
+Miniatury tworzy `node seo/prezenty.cjs`. Po zmianie opisów w sekcji `[prezenty]` uruchom `python make_seo.py`. Test `python test_prezenty.py` wymaga Node.js i Shapely. Sprawdza 80 rozkrojów i kolizje prostokątnych płyt w 1680 położeniach. Nie obejmuje właściwości kleju, grubości wstążek ani wykończenia materiału.

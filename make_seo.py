@@ -80,7 +80,7 @@ def related(family,items):
 
 def routing(family):
     config=json.dumps(routes[family],ensure_ascii=False,separators=(',',':'))
-    version={"meble":"?v=20","mechanizmy":"?v=19","edukacja":"?v=18","modele":"?v=17","techniczne":"?v=16","kartony":"?v=15","ogrod":"?v=14","planszowe":"?v=13","dekoracje":"?v=12","slub":"?v=11","swieta":"?v=10","organizery":"?v=9","ekspozytory":"?v=8","stojaki":"?v=7","azury":"?v=6","lampy":"?v=5","napisy":"?v=4","regaly":"?v=3","butelki":"?v=3"}.get(family,"")
+    version={"prezenty":"?v=21","meble":"?v=20","mechanizmy":"?v=19","edukacja":"?v=18","modele":"?v=17","techniczne":"?v=16","kartony":"?v=15","ogrod":"?v=14","planszowe":"?v=13","dekoracje":"?v=12","slub":"?v=11","swieta":"?v=10","organizery":"?v=9","ekspozytory":"?v=8","stojaki":"?v=7","azury":"?v=6","lampy":"?v=5","napisy":"?v=4","regaly":"?v=3","butelki":"?v=3"}.get(family,"")
     return f'<script type="application/json" id="project-routes">{config}</script>\n<script defer src="/generatory/projekty.js{version}"></script>'
 
 def render(family,template,item,index):
@@ -105,6 +105,7 @@ def render(family,template,item,index):
         if key=='stl':
             doc=doc.replace('href="../?kategoria=boxes"','href="../druk-3d/"').replace('← Pudełka ze sklejki','← Druk 3D')
     title='Jak przygotować układankę do cięcia?' if count else 'Jak przygotować model do druku?' if family=='druk-3d' else 'Przygotowanie i montaż'
+    if family=="prezenty":title="Montaż opakowania"
     if family=="meble":title="Montaż miniatury"
     if family=="mechanizmy":title="Montaż i zasada działania"
     if family=="edukacja":title="Przygotowanie i propozycja ćwiczenia"
@@ -213,24 +214,29 @@ for slug,title,how,q,a in rows('porady.txt'):
 
 catalog=site/'index.html'
 html=update(catalog.read_text(),'education')
-def section(family,title,description,link):
+def section(family,title,description,link,category=None):
+    category=category or family
     cards=[]
     for key,path,name,intro,*_ in groups[family]:
-        cards.append(f'''<a class="tile" data-category="{family}" href="{path}">
+        cards.append(f'''<a class="tile" data-category="{category}" href="{path}">
 <div class="art"><img src="{family}/{key}.svg" alt=""><span>SVG</span></div>
 <div class="content"><small>{title} · Sklejka</small>
 <h3>{escape(name)}</h3><p>{escape(intro)}</p>
 <b>Otwórz generator <span aria-hidden="true">→</span></b></div></a>''')
-    return f'''<section class="collection"><h2 id="{family}">{title}</h2>
+    return f'''<section class="collection"><h2 id="{category}">{title}</h2>
 <p>{description} <a href="{family}/">{link} →</a></p>
 <div class="projects">'''+''.join(cards)+'</div></section>'
 
 education=section('edukacja','Zabawki edukacyjne','20 projektów do zajęć z dorosłym. Małe części grożą zadławieniem. Nie dla dzieci poniżej 3 lat.','Wybierz pomoc edukacyjną')
+gifts=section('prezenty','Opakowania prezentowe','20 projektów ze sklejki z opcjonalną dedykacją do grawerowania.','Wybierz opakowanie','opakowania')
 furniture=section('meble','Meble miniaturowe','20 mebli do domku dla lalek w skalach od 1:6 do 1:24.','Wybierz mebel')
 mechanics=section('mechanizmy','Mechanizmy drewniane','15 modeli do ręcznego badania ruchu. Przesuń suwak kąta, aby sprawdzić położenie części.','Wybierz mechanizm')
 anchor='<section class="collection">\n    <h2 id="planszowe">'
 assert anchor in html
-html=update(update(html,'furniture'),'mechanics').replace(anchor,marked('education',education)+marked('mechanics',mechanics)+marked('furniture',furniture)+anchor,1)
+sections={'education':education,'mechanics':mechanics,'furniture':furniture,'gifts':gifts}
+for marker in sections:
+    html=update(html,marker)
+html=html.replace(anchor,''.join(marked(key,value) for key,value in sections.items())+anchor,1)
 for old,new in aliases.items():
     html=html.replace('href="'+old+'"','href="'+new+'"')
 catalog.write_text(html)
@@ -284,6 +290,8 @@ for path in order:
         title=unescape(re.sub('<[^>]+>','',re.search(r'<h1[^>]*>(.*?)</h1>',clean,re.S)[1])).strip()
         description=unescape(re.search(r'<meta name="description" content="([^"]+)"',clean)[1])
         img,alias=cards.get(url,(url+'mini.svg',''))
+        if path.startswith('prezenty/'):
+            alias+=' opakowania prezentowe prezenty sklejka dedykacja'
         if path.startswith('meble/'):
             alias+=' meble miniaturowe domek dla lalek sklejka'
         if path.startswith('mechanizmy/'):

@@ -1,0 +1,95 @@
+<!doctype html>
+<html data-family="prezenty" lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opakowania prezentowe ze sklejki do lasera | Generator SVG</title>
+<meta name="description" content="Drewniane koperty, szufladki na pieniądze, oprawy bonów i szkatułki na biżuterię. Wygeneruj SVG z własną dedykacją do grawerowania.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/prezenty/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../arkusz.js?v=3"></script>
+<script defer src="../panele.js"></script>
+<script defer src="../napisy/fonty.js"></script>
+<script defer src="../grawer.js"></script>
+<script defer src="prezenty.js?v=1"></script>
+<script defer src="../rozklad.js?v=2"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{font-size:14px;width:100%}#scene svg{max-height:340px}
+@media(max-width:740px){#scene svg{max-height:205px}}
+textarea{font:inherit;font-weight:400;border:1px solid var(--ff-border);padding:10px;border-radius:8px;resize:vertical;max-width:100%;box-sizing:border-box}form p{font-size:13px;line-height:1.55}</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=opakowania">← Opakowania prezentowe</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Sklejka</small>
+<h1>Opakowania <em>prezentowe</em></h1>
+<p>20 projektów na upominki ze sklejki. Wybierz konstrukcję, dopasuj wymiary i dodaj dedykację na wieczku lub okładce.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Wariant<select name="shape"></select></label>
+<p>Podaj wymiary wnętrza przed dodaniem przegródek lub format papieru. Uwzględnij zapas na wyjęcie prezentu.</p>
+<label>Szerokość (mm)<input type="number" name="width" min="65" max="450" step="0.1" required></label>
+<label>Głębokość (mm)<input type="number" name="depth" min="45" max="350" step="0.1" required></label>
+<label>Wysokość (mm)<input type="number" name="height" min="16" max="200" step="0.1" required></label>
+<label><span>Liczba</span><input type="number" name="qty" required></label>
+<label>Rzędy<input type="number" name="rows" min="1" max="5" value="2" required></label>
+<label>Otwór Ø (mm)<input type="number" name="diameter" step=".1" required></label>
+<label class="long">Dedykacja do graweru (opcjonalna)<input type="text" name="caption" maxlength="48" autocomplete="off" placeholder="Bez graweru tekstu"></label>
+<label class="long">Rozsuń części na podglądzie<input style="padding:0;accent-color:#805f00" type="range" min="0" max="100" value="0" name="open"></label>
+<label>Luz na stronę (mm)<input type="number" name="clearance" min=".1" max="1" step=".05" value=".35" required></label>
+<label><span>Grubość sklejki (mm)</span><input type="number" name="ply" min="1" max="6" step="0.1" value="3" required></label>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" min="0" max="1" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Podgląd</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Lista części i wymiary (mm)</summary><ul id="list"></ul></details>
+</div>
+</div>
+<section class="guide">
+<h2>Przygotowanie prezentu do cięcia</h2>
+<p>Zmierz materiał i wykonaj próbę. Wymiary zewnętrzne podano bez wstążek i dodatków. Luz ułatwia wsuwanie części, a kerf wyrównuje ubytek materiału. Ustaw kompensację tylko raz.</p>
+<p>Wczytaj SVG w skali 1:1. Niebieskie wypełnienia wygraweruj przed wycięciem czerwonych otworów i obrysów. Dedykacja składa się z krzywych. Pozostaw puste pole, aby usunąć napis. PNG pokazuje rozkrój.</p>
+<p>Elementy sklej na styk po przymiarce na sucho. Kolory podglądu ułatwiają rozpoznanie części. Sznurki, wstążki i wyściółki dobierz osobno.</p>
+</section>
+<!-- links -->
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/prezenty/koperta/">Drewniana koperta na banknoty</a></li><li><a href="/generatory/prezenty/karta-podarunkowa/">Etui na kartę podarunkową z oknem</a></li><li><a href="/generatory/prezenty/voucher/">Oprawa vouchera ze wstążkami</a></li><li><a href="/generatory/prezenty/bilety/">Okładka na bilety z wiązanym grzbietem</a></li><li><a href="/generatory/prezenty/szufladka-na-pieniadze/">Szufladka na pieniądze z uchwytem</a></li><li><a href="/generatory/prezenty/pioro/">Piórnik prezentowy na pióro lub długopis</a></li><li><a href="/generatory/prezenty/praliny/">Szufladka na praliny z podziałem</a></li><li><a href="/generatory/prezenty/herbata/">Herbaciarka prezentowa z przegródkami</a></li><li><a href="/generatory/prezenty/flakony/">Pudełko na zestaw miniaturek perfum</a></li><li><a href="/generatory/prezenty/zegarki/">Kasetka na zegarek i dodatkowe paski</a></li><li><a href="/generatory/prezenty/zestaw-prezentowy/">Pudełko na upominek i drobne dodatki</a></li><li><a href="/generatory/prezenty/kolczyki/">Szkatułka na kolczyki z perforowaną wkładką</a></li><li><a href="/generatory/prezenty/naszyjnik/">Opakowanie na naszyjnik z uchwytem łańcuszka</a></li><li><a href="/generatory/prezenty/bransoletka/">Etui na bransoletkę z wkładem pod tasiemki</a></li><li><a href="/generatory/prezenty/spinki/">Pudełko na spinki do mankietów</a></li><li><a href="/generatory/prezenty/banknoty-w-rulonach/">Pudełko na banknoty w rulonach</a></li><li><a href="/generatory/prezenty/mydlo/">Pudełko na mydło z owalnym oknem</a></li><li><a href="/generatory/prezenty/zdjecia/">Pudełko na odbitki z ramką na wieczku</a></li><li><a href="/generatory/prezenty/piernik/">Opakowanie na piernik z gwiazdką</a></li><li><a href="/generatory/prezenty/serce/">Pudełko z sercem na liściki</a></li></ul></section>
+<!-- /links -->
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><!-- notice -->
+<footer id="project-notice" style="box-sizing:border-box;display:block;width:min(1060px,94%);margin:0 auto;padding:20px 0 32px;border-top:1px solid #d5c6ae;color:#5e5850;font:14px/1.65 Arial,sans-serif;text-align:left;background:transparent">
+<strong style="color:#2b2a29">Projekty edukacyjne · Fajna Fabryka</strong><br>
+Projekty i wygenerowane pliki służą celom edukacyjnym i mogą zawierać błędy. Przed cięciem, grawerowaniem lub drukiem sprawdź wymiary, geometrię, materiał i ustawienia urządzenia. Wykonaj próbę i przestrzegaj instrukcji producenta. Korzystasz z projektów na własne ryzyko. W zakresie dozwolonym przez prawo nie ponosimy odpowiedzialności za błędy w projektach ani szkody wynikające z ich wykorzystania.
+</footer>
+<!-- /notice -->
+<!-- routes -->
+<script type="application/json" id="project-routes">{"koperta":"/generatory/prezenty/koperta/","karta":"/generatory/prezenty/karta-podarunkowa/","voucher":"/generatory/prezenty/voucher/","folio":"/generatory/prezenty/bilety/","gotowka":"/generatory/prezenty/szufladka-na-pieniadze/","pioro":"/generatory/prezenty/pioro/","praliny":"/generatory/prezenty/praliny/","herbata":"/generatory/prezenty/herbata/","flakony":"/generatory/prezenty/flakony/","zegarki":"/generatory/prezenty/zegarki/","duet":"/generatory/prezenty/zestaw-prezentowy/","kolczyki":"/generatory/prezenty/kolczyki/","naszyjnik":"/generatory/prezenty/naszyjnik/","bransoletka":"/generatory/prezenty/bransoletka/","spinki":"/generatory/prezenty/spinki/","rolki":"/generatory/prezenty/banknoty-w-rulonach/","mydlo":"/generatory/prezenty/mydlo/","zdjecia":"/generatory/prezenty/zdjecia/","gwiazda":"/generatory/prezenty/piernik/","serce":"/generatory/prezenty/serce/"}</script>
+<script defer src="/generatory/projekty.js?v=21"></script>
+<!-- /routes -->
+<script defer src="/generatory/kalkulator/wycen.js"></script>
+</body></html>
