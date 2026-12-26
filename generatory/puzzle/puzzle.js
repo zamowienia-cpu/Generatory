@@ -151,7 +151,7 @@ function save(blob,p,suffix){
   const a=document.createElement('a')
   a.href=URL.createObjectURL(blob)
   a.download='puzzle-'+p.slug+'-'+p.count+'el-'+p.width+(custom?'x'+p.height:'')+'mm'+suffix
-  a.click()
+  a.click();window.ffExport?.(a.download.split('.').pop())
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 form.onsubmit=e=>{

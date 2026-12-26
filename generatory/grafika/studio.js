@@ -365,7 +365,7 @@ function download(data,extension){
   if(data instanceof HTMLCanvasElement)return data.toBlob(blob=>download(blob,'png'))
   const a=document.createElement('a')
   a.href=URL.createObjectURL(data);a.download='fajnafabryka-'+mode+'.'+extension
-  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  a.click();window.ffExport?.(a.download.split('.').pop());setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 form.onsubmit=e=>{e.preventDefault();if(!save.disabled)download(file,fmt.toLowerCase())}
 extra.onclick=()=>{

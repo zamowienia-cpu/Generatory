@@ -292,3 +292,13 @@ Po zmianach odtwórz miniatury przez `node seo/scienne.cjs` i strony przez `pyth
 Kategoria `?kategoria=zwierzeta` zawiera 15 modeli w `generatory/zwierzeta/akcesoria.js`. Stojaki liczą otwór z łącznym luzem na średnicy. Przyjęto minimalne oparcie rantu 4 mm na stronę, odstęp między rantami 4 mm oraz zapas pod dnem 5 mm. To ograniczenia projektu do sprawdzenia na próbce. Imię i telefon są widoczne na grawerze w SVG i na PNG. Generator pomija je w metadanych i historii ustawień.
 
 Po zmianie modeli uruchom `node seo/zwierzeta.cjs`. Sekcję `[zwierzeta]` w `seo/projekty.txt` przetwarza `python make_seo.py`. Test `python test_zwierzeta.py` z Node.js i Shapely weryfikuje 60 rozkrojów, wymiary, kolizje i styki płyt, położenie graweru oraz odrzucanie niepasujących misek. Projekty wymagają fizycznej próby montażu, wytrzymałości i dopasowania do zwierzęcia. Zabawy prowadź wyłącznie pod nadzorem.
+
+## Zainteresowanie portalem
+
+Licznik na stronie nadal pokazuje wspólną sumę. `visits.js` przekazuje tylko ścieżkę kanoniczną albo identyfikator kategorii, rodzaj zdarzenia i grupę źródła odwiedzin. Automatyczne przeglądarki wykrywane w skrypcie wykonują tylko odczyt. Przy eksporcie nowego typu pliku po uruchomieniu pobierania wywołaj `window.ffExport?.(extension)` z samym rozszerzeniem. Statystyki obejmują rozpoczęcia pobrań, także PNG, a nie potwierdzenia zapisu. Blokady skryptów, brak obsługi cookies, boty i testy ręczne mogą zmienić wyniki. Odwiedziny nie są unikalnymi osobami.
+
+PHP zapisuje w tej samej bazie SQLite dzienne sumy według czasu polskiego. Przy nowej wizycie usuwa agregaty starsze niż 180 dni. W tabelach statystyk nie zapisuje IP, identyfikatorów użytkowników, parametrów projektów, nazw plików, pełnych referrerów ani treści formularzy. Logi hostingu są osobne. Zbiorcze źródło Google nie zastępuje Search Console.
+
+Raport jest dostępny po POST na `/generatory/statystyki.php` z prywatnego pliku dostępu spoza repozytorium. Nie umieszczaj klucza w URL, w repozytorium ani na serwerze publicznym. Przy zmianie klucza wygeneruj losowe 32 bajty zapisane szesnastkowo, wymień w PHP skrót SHA-256 tego tekstu i podmień klucz w prywatnym pliku. Zmiana unieważnia stare kopie. Opcje raportu to 7, 28 lub 90 dni. Porównanie wymaga dwóch pełnych okresów. GET na `visits.php` odczytuje licznik bez rejestracji odsłony.
+
+Test integracyjny `python test_metrics.py` używa osobnej tymczasowej bazy, PHP z PDO SQLite (ścieżka w zmiennej PHP) i Playwright z Chromium. Sprawdza zachowanie istniejącej sumy, dostęp do raportu, pomijanie automatycznych wizyt i eksport SVG, PNG oraz STL.

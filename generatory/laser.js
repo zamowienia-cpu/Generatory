@@ -150,7 +150,7 @@ function download(blob,name){
   const a=document.createElement('a')
   a.href=URL.createObjectURL(blob)
   a.download=name
-  a.click()
+  a.click();window.ffExport?.(a.download.split('.').pop())
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 form.oninput=render

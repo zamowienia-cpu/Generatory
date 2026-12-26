@@ -190,7 +190,7 @@ $('csv').onclick=()=>{
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}))
  a.download='wycena-laser-'+fields.qty.value+'-szt.csv'
- a.click()
+ a.click();window.ffExport?.(a.download.split('.').pop())
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 refresh()

@@ -114,7 +114,7 @@ for(const button of document.querySelectorAll('[data-part]'))button.onclick=()=>
  a.download=single?kind+'.stl':kind+'-'+(key==='lid'?'pokrywka':'korpus')+'.stl'
  if(personalized)a.download=kind+'-'+({body:'model',lower:'baza',upper:'tekst'})[key]+'.stl'
  if(pots)a.download='doniczka-'+kind+(key==='lid'?'-podstawka':'')+'.stl'
- a.click()
+ a.click();window.ffExport?.(a.download.split('.').pop())
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function view(value){

@@ -105,7 +105,7 @@ function save(blob,name){
  const link=document.createElement('a')
  link.href=URL.createObjectURL(blob)
  link.download=name
- link.click()
+ link.click();window.ffExport?.(link.download.split('.').pop())
  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
 $('save').onclick=()=>save(new Blob([sheetSVG(active())],{type:'image/svg+xml'}),fileName(active()))

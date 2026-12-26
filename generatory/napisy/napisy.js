@@ -48,7 +48,7 @@ function save(blob,extension){
  const a=document.createElement('a')
  a.download=fields.shape.value+'-'+fields.width.value+'mm.'+extension
  a.href=URL.createObjectURL(blob)
- a.click()
+ a.click();window.ffExport?.(a.download.split('.').pop())
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 $('#flat').onclick=()=>view(true)
