@@ -141,6 +141,24 @@ def storage_template(key):
         source=re.sub('<div id="montaz">.*?</div>', '',source)
     return source.replace('<div id="parameters"></div>', '\n'.join(fields)).replace('>Rzut<','>Od frontu<' if mounted else '>Z góry<')
 
+letter_defaults={
+    'brelok':('Zosia',49,4,0,3,'Sans'),
+    'tabliczka':('Pracownia',120,8,2,3,'Serif'),
+    'obrys':('Miłość',110,4,0,3,'pisany'),
+    'litery':('ABC',110,4,10,8,'Sans')
+}
+
+def letter_template(key):
+    text,width,margin,space,thickness,font=letter_defaults[key]
+    bare=key=='litery'
+    params=dict(text=text,width=width,margin=margin,space=space,thickness=thickness,
+                base='Grubość liter' if bare else 'Grubość podstawy',
+                depth='Górna warstwa' if bare else 'Wysokość lub głębokość liter')
+    doc=(base/'seo/napisy3d.html').read_text()
+    for field,value in params.items():
+        doc=doc.replace('@'+field+'@',str(value))
+    return doc.replace(f'value="{font}"',f'value="{font}" selected')
+
 sources={}
 for family in groups:
     if family=='druk-3d':
@@ -162,6 +180,8 @@ for family,items in groups.items():
         if family=='druk-3d' and item[0]!='stl':
             if item[0] in ('nasuwana','zatrzask','gwint'):
                 source=(base/'seo/pokrywy.html').read_text()
+            elif item[0] in letter_defaults:
+                source=letter_template(item[0])
             elif item[0] in ('okragla','wielokatna','spiralna','ryflowana'):
                 source=(base/'seo/doniczki.html').read_text()
             else:

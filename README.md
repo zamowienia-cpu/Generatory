@@ -218,3 +218,11 @@ Parametry sześciu modeli są w `seo/organizacja.json`. Po zmianie szablonu lub 
 Cztery generatory w dziale druku 3D korzystają z szablonu `seo/doniczki.html` i geometrii `generatory/druk-3d/doniczki.js`. Średnice zewnętrzne obejmują żebra lub określają okrąg opisany na wielokącie. Odpływ ustawiony na 0 zamyka dno. Podstawka ma trzy podpory wysokie na 2 mm. Jej luz jest liczony przy krawędzi rantu. Po zmianie parametrów pobierz oba pliki STL ponownie.
 
 Test `python test_doniczki.py` wymaga Playwright z Chromium, numpy, trimesh i manifold3d. Sprawdza wymiary odpływu, zamknięcie siatek oraz kontakt z podstawką dla 16 kompletów STL. Szczelność wydruków wymaga próby na materiale.
+
+## Personalizowane napisy 3D
+
+Cztery projekty w dziale druku 3D korzystają z lokalnych konturów znaków i biblioteki Clipper z działu laserowego. Triangulację płaskich powierzchni wykonuje Earcut 3.0.2 (ISC, `generatory/druk-3d/earcut-LICENSE.txt`). Ustawienia startowe są w `make_seo.py`, a szablon w `seo/napisy3d.html`.
+
+Plik `*-model.stl` zawiera całą bryłę. Do druku dwukolorowego wczytaj tylko parę `*-baza.stl` i `*-tekst.stl` jako dwie części tego samego obiektu bez zmiany położenia. Napis wklęsły ma opcjonalne wypełnienie do wspólnego druku na równi z powierzchnią. Osobne litery i ich akcenty mogą tworzyć kilka rozłącznych brył.
+
+Test `python test_napisy3d.py` korzysta z Chromium, Playwright, trimesh i manifold3d. Sprawdza wymiary, zamknięcie siatek, brak nakładania objętości oraz zgodność plików po podziale na kolory.

@@ -2,8 +2,10 @@
 const $=s=>document.querySelector(s)
 const form=$('form'),canvas=$('canvas'),kind=document.documentElement.dataset.model
 const pots=typeof planter==='function'
-const single=typeof storage==='function'
-let model,angle=.58,elevation=.54,closed=false,frame=0
+const personalized=typeof textSolid==='function'
+const single=personalized||typeof storage==='function'
+const startAngle=personalized?Math.PI+.19:.58,startElevation=personalized?1.06:.54
+let model,angle=startAngle,elevation=startElevation,closed=false,frame=0
 for(const group of form.querySelectorAll('[data-kinds]')){
  group.hidden=!group.dataset.kinds.split(' ').includes(kind)
  for(const input of group.querySelectorAll('input'))input.disabled=group.hidden
@@ -19,13 +21,13 @@ function draw(){
  const {body,lid,h,lidW,lidD,wall}=model
  const project=([x,y,z])=>[-c*x+s*y,v*(s*x+c*y)-u*z,u*(s*x+c*y)+v*z]
  // Camera looks along the positive depth axis, with screen y pointing down.
- const meshes=(single?[body]:[body,lid]).map((faces,i)=>{
+ const meshes=(personalized?model.preview:single?[body]:[body,lid]).map((faces,i)=>{
    const points=new Map()
    let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity
    for(const face of faces)for(const p of face)if(!points.has(p)){
      let position=p
      if(closed&&pots&&!i)position=[p[0],p[1],p[2]+model.seat]
-     if(closed&&!pots&&i)position=[p[0],-p[1],h+wall-p[2]]
+     if(closed&&!single&&!pots&&i)position=[p[0],-p[1],h+wall-p[2]]
      const q=project(position)
      left=Math.min(left,q[0]);right=Math.max(right,q[0])
      top=Math.min(top,q[1]);bottom=Math.max(bottom,q[1])
@@ -42,7 +44,7 @@ function draw(){
  const top=Math.min(...meshes.map(m=>m.top)),bottom=Math.max(...meshes.map(m=>m.bottom))
  const scale=.9*Math.min(W/(right-left),H/(bottom-top))
  meshes.forEach(({points,faces},index)=>{
-   const color=pots?(index?[91,160,156]:[246,154,107]):(index||model.mounted?[89,181,173]:[255,191,99])
+   const color=personalized?(index?[255,192,103]:[42,139,145]):pots?(index?[91,160,156]:[246,154,107]):(index||model.mounted?[89,181,173]:[255,191,99])
    for(const p of points.values()){
      p[0]=(p[0]-(right+left)/2)*scale+W/2
      p[1]=(p[1]-(top+bottom)/2)*scale+H/2
@@ -77,10 +79,19 @@ function render(){
    if(invalid)throw Error('Sprawdź zakres pola „'+invalid.parentElement.firstChild.textContent.trim()+'” od '+invalid.min+' do '+invalid.max+'.')
    const p={kind}
    for(const el of form.querySelectorAll('input:enabled'))p[el.name]=el.valueAsNumber
-   model=pots?planter(p):single?storage(p):{...shells(p),wall:p.wall}
+   if(personalized){
+     p.text=form.elements.caption.value
+     p.font=form.elements.font.value
+     p.mode=form.elements.mode?.value
+   }
+   model=personalized?textSolid(p):pots?planter(p):single?storage(p):{...shells(p),wall:p.wall}
    const size=(...a)=>a.map(n=>+n.toFixed(2)).join(' × ')+' mm'
    const {w,d,h,lidW,lidD,lidH}=model
-   if(pots){
+   if(personalized){
+     const label=model.carved?'Wklęsły napis · drugi kolor wypełnia zagłębienie':'Drugi kolor od wysokości '+ +model.join.toFixed(2)+' mm'
+     status.innerHTML='<strong>'+size(w,d,h)+'</strong><span>'+label+'</span>'
+     $('#upper').textContent=model.carved?'Wypełnienie STL':model.bare?'Wierzch STL':'Napis STL'
+   }else if(pots){
      const mm=n=>+n.toFixed(2)+' mm'
      status.innerHTML='<strong>Wysokość zestawu · '+mm(model.total)+'</strong><span>Otwór u góry · Ø '+mm(model.opening)+'</span><span>Podstawka · Ø '+mm(lidW)+' · wysokość '+mm(lidH)+'</span><span>'+(p.drain?'Odpływ · Ø '+mm(p.drain):'Dno bez odpływu')+'</span>'
    }else if(single){
@@ -100,6 +111,7 @@ for(const button of document.querySelectorAll('[data-part]'))button.onclick=()=>
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([binarySTL(model[key])],{type:'model/stl'}))
  a.download=single?kind+'.stl':kind+'-'+(key==='lid'?'pokrywka':'korpus')+'.stl'
+ if(personalized)a.download=kind+'-'+({body:'model',lower:'baza',upper:'tekst'})[key]+'.stl'
  if(pots)a.download='doniczka-'+kind+(key==='lid'?'-podstawka':'')+'.stl'
  a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
@@ -107,8 +119,8 @@ for(const button of document.querySelectorAll('[data-part]'))button.onclick=()=>
 function view(value){
  closed=value
  if(single){
-   angle=value?0:.58
-   elevation=value?(form.elements.mount?0:Math.PI/2):.54
+   angle=value?(personalized?Math.PI:0):startAngle
+   elevation=value?(form.elements.mount?0:Math.PI/2):startElevation
  }
  $('#open').setAttribute('aria-pressed',!closed)
  $('#closed').setAttribute('aria-pressed',closed)
@@ -139,5 +151,5 @@ canvas.onkeydown=e=>{
 }
 form.oninput=render
 form.onsubmit=e=>e.preventDefault()
-form.onreset=()=>setTimeout(()=>{angle=.58;elevation=.54;view(false);render()})
+form.onreset=()=>setTimeout(()=>{angle=startAngle;elevation=startElevation;view(false);render()})
 render()
