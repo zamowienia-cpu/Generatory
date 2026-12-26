@@ -212,3 +212,9 @@ Parametry sześciu modeli są w `seo/organizacja.json`. Po zmianie szablonu lub 
 
 - `node test_organizacja.js` sprawdza zamknięcie siatek STL, wymiary, średnice i rozstaw otworów dla 18 konfiguracji.
 - `python test_organizacja.py` sprawdza podglądy, zmianę wymiarów i eksport w Chromium z Playwright.
+
+## Doniczki z podstawkami
+
+Cztery generatory w dziale druku 3D korzystają z szablonu `seo/doniczki.html` i geometrii `generatory/druk-3d/doniczki.js`. Średnice zewnętrzne obejmują żebra lub określają okrąg opisany na wielokącie. Odpływ ustawiony na 0 zamyka dno. Podstawka ma trzy podpory wysokie na 2 mm. Jej luz jest liczony przy krawędzi rantu. Po zmianie parametrów pobierz oba pliki STL ponownie.
+
+Test `python test_doniczki.py` wymaga Playwright z Chromium, numpy, trimesh i manifold3d. Sprawdza wymiary odpływu, zamknięcie siatek oraz kontakt z podstawką dla 16 kompletów STL. Szczelność wydruków wymaga próby na materiale.

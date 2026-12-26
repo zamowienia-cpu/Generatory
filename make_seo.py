@@ -162,6 +162,8 @@ for family,items in groups.items():
         if family=='druk-3d' and item[0]!='stl':
             if item[0] in ('nasuwana','zatrzask','gwint'):
                 source=(base/'seo/pokrywy.html').read_text()
+            elif item[0] in ('okragla','wielokatna','spiralna','ryflowana'):
+                source=(base/'seo/doniczki.html').read_text()
             else:
                 source=storage_template(item[0])
         render(family,source.replace('</body>',routing(family)+'\n</body>'),item,index)

@@ -1,0 +1,78 @@
+<!doctype html>
+<html data-family="druk-3d" lang="pl" data-project="ff-generatory">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generatory do druku 3D – modele STL | Fajna Fabryka</title>
+  <meta name="description" content="Zaprojektuj pudełko do druku 3D na wymiar. Dobierz grubość ścianek i pobierz bezpłatny plik STL do slicera.">
+  <link rel="canonical" href="https://fajnafabryka.pl/generatory/druk-3d/">
+  <link rel="stylesheet" href="../katalog.css?v=9">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="bryly.js"></script>
+<script defer src="doniczki.js"></script>
+<script defer src="pokrywy.js?v=3"></script>
+<style>
+.paper{align-self:start;position:sticky;top:10px;gap:12px}
+#scene{width:100%}canvas{width:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px;width:auto}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+output{flex-direction:column;gap:5px;line-height:1.45}form p,.paper p{font-size:14px;line-height:1.5;margin:6px 0}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:5px}}
+</style></head>
+<body>
+<header>
+  <nav aria-label="Fajna Fabryka">
+    <a class="brand" href="../"><img src="../logo.svg" alt="" width="34" height="48">Fajna Fabryka</a>
+    <a href="./">Druk 3D <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+  </nav>
+</header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+  <h1>Generatory do <em>druku 3D</em></h1>
+  <p>Wybierz wymiary w milimetrach.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label>Górna średnica (mm)<input type="number" name="diameter" value="120" min="40" max="300" step="0.5" required></label>
+<label>Średnica dna (mm)<input type="number" name="base" value="90" min="32" max="300" step="0.5" required></label>
+<label>Wysokość doniczki (mm)<input type="number" name="height" value="105" min="30" max="300" step="0.5" required></label>
+<label>Ścianka i dno (mm)<input type="number" name="wall" value="2.4" min="1.2" max="6" step="0.1" required></label>
+<div data-kinds="wielokatna">
+<label>Liczba boków<input type="number" name="sides" value="6" min="4" max="16" step="1" required></label>
+<p>Średnice mierzymy po okręgu przechodzącym przez wierzchołki. Otwór u góry określa największy okrąg mieszczący się wewnątrz.</p>
+</div>
+<div data-kinds="spiralna ryflowana">
+<label>Liczba żeber<input type="number" name="ribs" value="18" min="6" max="36" step="1" required></label>
+<label>Wypukłość żeber (mm)<input type="number" name="relief" value="2.5" min="0.5" max="6" step="0.1" required></label>
+<p>Średnice zewnętrzne obejmują żebra. Wnętrze pozostaje gładkie.</p>
+</div>
+<div data-kinds="spiralna">
+<label>Kąt skrętu (°)<input type="number" name="twist" value="75" min="-180" max="180" step="1" required></label>
+<p>Ujemny kąt odwraca kierunek spirali.</p>
+</div>
+<label>Średnica odpływu (mm)<input type="number" name="drain" value="8" min="0" max="25" step="0.5" required></label>
+<p>Wpisz 0, jeśli chcesz wydrukować osłonkę bez otworu.</p>
+<label>Rant nad dnem podstawki (mm)<input type="number" name="rim" value="14" min="6" max="35" step="0.5" required></label>
+<label>Luz na stronę (mm)<input type="number" name="gap" value="4" min="0.5" max="20" step="0.5" required></label>
+<button type="button" class="primary export" data-part="body" disabled>Pobierz doniczkę STL</button>
+<button type="button" class="export" data-part="lid" disabled>Pobierz podstawkę STL</button>
+</form>
+<div class="paper">
+<div class="views"><button id="open" aria-pressed="true">Do druku</button><button id="closed" aria-pressed="false">Na podstawce</button></div>
+<div id="scene"><canvas width="1000" height="570" tabindex="0" aria-label="Podgląd 3D. Obróć, przeciągając lub używając strzałek."></canvas></div>
+<p>Przeciągnij model lub użyj strzałek, aby go obrócić.</p>
+<output id="status" aria-live="polite"></output>
+</div></div>
+<section class="guide">
+<h2>Jak wydrukować doniczkę z podstawką?</h2>
+<p>Pobierz oba pliki z tymi samymi ustawieniami. Wczytaj je do slicera w milimetrach i rozsuń na stole lub drukuj osobno. Sprawdź pierwszą warstwę, nawisy i drożność odpływu. Ustawiona grubość ścianki jest mierzona poziomo, a grubość dna pionowo.</p>
+<p>Trzy podpory unoszą doniczkę 2 mm nad dnem podstawki. Luz jest mierzony przy górnej krawędzi rantu. Przed ustawieniem na meblach przeprowadź próbę szczelności na powierzchni odpornej na wodę. Wydruk warstwowy może przeciekać. Po podlaniu usuń nadmiar wody.</p>
+</section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script defer src="../visits.js"></script>
+</body></html>

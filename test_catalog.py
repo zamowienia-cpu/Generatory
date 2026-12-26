@@ -23,7 +23,7 @@ with sync_playwright() as pw:
         assert page.evaluate('Array.from(document.images).every(i=>i.naturalWidth)')
         page.click('.methods a:last-child')
         assert page.url==base+'druk-3d/'
-        assert page.locator('.tile').count()==10
+        assert page.locator('.tile').count()==14
         assert page.evaluate('document.documentElement.scrollWidth')<=width
         page.click('.printing a[href="pudelko/"]')
         assert page.inner_text('#save')=='Pobierz STL'

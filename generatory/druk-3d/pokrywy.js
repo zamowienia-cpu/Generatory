@@ -1,6 +1,7 @@
 'use strict'
 const $=s=>document.querySelector(s)
 const form=$('form'),canvas=$('canvas'),kind=document.documentElement.dataset.model
+const pots=typeof planter==='function'
 const single=typeof storage==='function'
 let model,angle=.58,elevation=.54,closed=false,frame=0
 for(const group of form.querySelectorAll('[data-kinds]')){
@@ -22,7 +23,10 @@ function draw(){
    const points=new Map()
    let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity
    for(const face of faces)for(const p of face)if(!points.has(p)){
-     const q=project(i&&closed?[p[0],-p[1],h+wall-p[2]]:p)
+     let position=p
+     if(closed&&pots&&!i)position=[p[0],p[1],p[2]+model.seat]
+     if(closed&&!pots&&i)position=[p[0],-p[1],h+wall-p[2]]
+     const q=project(position)
      left=Math.min(left,q[0]);right=Math.max(right,q[0])
      top=Math.min(top,q[1]);bottom=Math.max(bottom,q[1])
      points.set(p,q)
@@ -38,7 +42,7 @@ function draw(){
  const top=Math.min(...meshes.map(m=>m.top)),bottom=Math.max(...meshes.map(m=>m.bottom))
  const scale=.9*Math.min(W/(right-left),H/(bottom-top))
  meshes.forEach(({points,faces},index)=>{
-   const color=index||model.mounted?[89,181,173]:[255,191,99]
+   const color=pots?(index?[91,160,156]:[246,154,107]):(index||model.mounted?[89,181,173]:[255,191,99])
    for(const p of points.values()){
      p[0]=(p[0]-(right+left)/2)*scale+W/2
      p[1]=(p[1]-(top+bottom)/2)*scale+H/2
@@ -73,10 +77,13 @@ function render(){
    if(invalid)throw Error('Sprawdź zakres pola „'+invalid.parentElement.firstChild.textContent.trim()+'” od '+invalid.min+' do '+invalid.max+'.')
    const p={kind}
    for(const el of form.querySelectorAll('input:enabled'))p[el.name]=el.valueAsNumber
-   model=single?storage(p):{...shells(p),wall:p.wall}
+   model=pots?planter(p):single?storage(p):{...shells(p),wall:p.wall}
    const size=(...a)=>a.map(n=>+n.toFixed(2)).join(' × ')+' mm'
    const {w,d,h,lidW,lidD,lidH}=model
-   if(single){
+   if(pots){
+     const mm=n=>+n.toFixed(2)+' mm'
+     status.innerHTML='<strong>Wysokość zestawu · '+mm(model.total)+'</strong><span>Otwór u góry · Ø '+mm(model.opening)+'</span><span>Podstawka · Ø '+mm(lidW)+' · wysokość '+mm(lidH)+'</span><span>'+(p.drain?'Odpływ · Ø '+mm(p.drain):'Dno bez odpływu')+'</span>'
+   }else if(single){
      status.innerHTML='<strong>Wymiary · '+size(w,d,h)+'</strong><span>'+model.info+'</span>'
    }else{
      const inner=kind==='nasuwana'?size(w-2*p.wall,d-2*p.wall,h-p.wall):'Ø '+size(p.diameter-2*p.wall,h-p.wall)
@@ -93,6 +100,7 @@ for(const button of document.querySelectorAll('[data-part]'))button.onclick=()=>
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([binarySTL(model[key])],{type:'model/stl'}))
  a.download=single?kind+'.stl':kind+'-'+(key==='lid'?'pokrywka':'korpus')+'.stl'
+ if(pots)a.download='doniczka-'+kind+(key==='lid'?'-podstawka':'')+'.stl'
  a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
