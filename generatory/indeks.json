@@ -2763,5 +2763,145 @@
   "description": "Zbuduj mechanizm czteroprętowy z pełnym obrotem korby i wahaniem ramienia wyjściowego. Dobierz skalę modelu.",
   "image": "/generatory/mechanizmy/wahacz.svg",
   "alias": "Czworobok korbowo-wahaczowy mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/meble/biurko/",
+  "title": "Biurko z bocznym kontenerkiem dla lalek",
+  "description": "Przygotuj blat do nauki z otwartym schowkiem po prawej stronie i przestrzenią na krzesło. Dobierz szerokość do wnętrza pokoju.",
+  "image": "/generatory/meble/biurko.svg",
+  "alias": "Biurko z bocznym kontenerkiem dla lalek meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/fotel/",
+  "title": "Fotel z bocznymi wycięciami dla lalek",
+  "description": "Dopasuj fotel do kącika czytelniczego. Laser wytnie dwa boki z okienkami, siedzisko, dolną poprzeczkę i oparcie.",
+  "image": "/generatory/meble/fotel.svg",
+  "alias": "Fotel z bocznymi wycięciami dla lalek meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/krzeslo/",
+  "title": "Krzesło z ażurowym oparciem dla lalek",
+  "description": "Wygeneruj krzesło ze szczelinami w oparciu. Dopasuj liczbę wycięć i wysokość mebla do stołu w tej samej skali.",
+  "image": "/generatory/meble/krzeslo.svg",
+  "alias": "Krzesło z ażurowym oparciem dla lalek meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/kuchenka/",
+  "title": "Kuchenka z piekarnikiem do domku dla lalek",
+  "description": "Zaprojektuj kuchenkę ze sklejki z grawerem czterech palników, pokręteł i szyby piekarnika. Pobierz SVG z osobnymi kolorami obróbki.",
+  "image": "/generatory/meble/kuchenka.svg",
+  "alias": "Kuchenka z piekarnikiem do domku dla lalek meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/lawka/",
+  "title": "Ławka z listwowym oparciem w miniaturze",
+  "description": "Zbuduj ławkę do ogrodu lub przedpokoju w domku. Wybierz liczbę poziomych listew oparcia między tylnymi słupkami.",
+  "image": "/generatory/meble/lawka.svg",
+  "alias": "Ławka z listwowym oparciem w miniaturze meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/lodowka/",
+  "title": "Lodówka z zamrażarką w skali domku",
+  "description": "Przygotuj wysoką lodówkę z dwoma stałymi frontami i pionowymi uchwytami do wygrawerowania. Ustaw wysokość zabudowy kuchennej.",
+  "image": "/generatory/meble/lodowka.svg",
+  "alias": "Lodówka z zamrażarką w skali domku meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/lozeczko/",
+  "title": "Łóżeczko ze szczebelkami w miniaturze",
+  "description": "Przygotuj model łóżeczka ze szczebelkowymi bokami. Ustaw liczbę wycinanych prześwitów i rozmiar mebla w skali domku.",
+  "image": "/generatory/meble/lozeczko.svg",
+  "alias": "Łóżeczko ze szczebelkami w miniaturze meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/lozko-pietrowe/",
+  "title": "Piętrowe łóżko dla lalek",
+  "description": "Wytnij dwa poziomy spania, szczyty i boczne barierki do miniaturowego pokoju rodzeństwa. Sprawdź odstęp między piętrami.",
+  "image": "/generatory/meble/pietrowe.svg",
+  "alias": "Piętrowe łóżko dla lalek meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/lozko/",
+  "title": "Łóżko z zagłówkiem do domku dla lalek",
+  "description": "Zaprojektuj miniaturowe łóżko z wysokim wezgłowiem, niższym zanóżkiem i dwiema listwami bocznymi. Pobierz rozkrój SVG do lasera.",
+  "image": "/generatory/meble/lozko.svg",
+  "alias": "Łóżko z zagłówkiem do domku dla lalek meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/regal-kostkowy/",
+  "title": "Regał kostkowy na miniaturowe akcesoria",
+  "description": "Wygeneruj regał z dwoma rzędami przegródek. Wybierz liczbę kolumn i dopasuj wielkość wnęk do pudełeczek.",
+  "image": "/generatory/meble/kostki.svg",
+  "alias": "Regał kostkowy na miniaturowe akcesoria meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/regal/",
+  "title": "Regał biblioteczny do domku dla lalek",
+  "description": "Dobierz liczbę półek w wysokim regale. Generator poda wysokość prześwitu na książeczki i przygotuje rozkrój z plecami.",
+  "image": "/generatory/meble/regal.svg",
+  "alias": "Regał biblioteczny do domku dla lalek meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/sofa/",
+  "title": "Sofa do miniaturowego salonu",
+  "description": "Przygotuj kanapę ze sklejki z pełnym oparciem, podłokietnikami i listwą pod siedziskiem. Szerokość ustawisz pod swoje lalki.",
+  "image": "/generatory/meble/sofa.svg",
+  "alias": "Sofa do miniaturowego salonu meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/stol/",
+  "title": "Stół jadalniany z czterema nogami",
+  "description": "Przygotuj miniaturowy stół z prostokątnym blatem, czterema płaskimi nogami i podłużnymi oskrzyniami pod blatem.",
+  "image": "/generatory/meble/stol.svg",
+  "alias": "Stół jadalniany z czterema nogami meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/stolik-kawowy/",
+  "title": "Stolik kawowy z dolną półką w skali",
+  "description": "Zaprojektuj niski stolik do salonu w domku dla lalek. Pod blatem znajduje się półka na miniaturowe książki.",
+  "image": "/generatory/meble/kawowy.svg",
+  "alias": "Stolik kawowy z dolną półką w skali meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/szafa/",
+  "title": "Szafa dwudrzwiowa do domku dla lalek",
+  "description": "Stwórz wysoką szafę z dwoma dekoracyjnymi frontami i grawerowanymi uchwytami. Dobierz proporcje do sypialni w miniaturze.",
+  "image": "/generatory/meble/szafa.svg",
+  "alias": "Szafa dwudrzwiowa do domku dla lalek meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/szafka-nocna/",
+  "title": "Szafka nocna z wnęką i atrapą szuflady",
+  "description": "Wygeneruj mały stolik przy łóżku z otwartą dolną półką i dekoracyjnym frontem u góry. Sprawdź wysokość blatu względem materaca.",
+  "image": "/generatory/meble/nocna.svg",
+  "alias": "Szafka nocna z wnęką i atrapą szuflady meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/szafka-rtv/",
+  "title": "Miniaturowa szafka RTV z podziałem",
+  "description": "Wytnij niską konsolę pod telewizor z równymi otwartymi wnękami. Wybierz liczbę przegród i skalę salonu.",
+  "image": "/generatory/meble/rtv.svg",
+  "alias": "Miniaturowa szafka RTV z podziałem meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/taboret/",
+  "title": "Taboret z poprzeczką do makiety",
+  "description": "Utwórz stołek z dwóch płyt bocznych, siedziska i pionowej rozpórki. Cztery elementy tworzą prosty projekt do nauki montażu.",
+  "image": "/generatory/meble/taboret.svg",
+  "alias": "Taboret z poprzeczką do makiety meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/toaletka/",
+  "title": "Toaletka z panelem na lustro dla lalek",
+  "description": "Stwórz miniaturową toaletkę z wysoką nadstawką. Grawer na panelu wyznacza miejsce na dekoracyjną folię lustrzaną.",
+  "image": "/generatory/meble/toaletka.svg",
+  "alias": "Toaletka z panelem na lustro dla lalek meble miniaturowe domek dla lalek sklejka"
+ },
+ {
+  "path": "/generatory/meble/zlew/",
+  "title": "Szafka ze zlewem do miniaturowej kuchni",
+  "description": "Wytnij blat z otworem i zagłębioną komorą zlewu. Dobierz wymiary szafki, aby ustawić ją obok miniaturowej kuchenki.",
+  "image": "/generatory/meble/zlew.svg",
+  "alias": "Szafka ze zlewem do miniaturowej kuchni meble miniaturowe domek dla lalek sklejka"
  }
 ]

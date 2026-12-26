@@ -256,3 +256,9 @@ Po zmianach modeli uruchom `node seo/edukacja.cjs` dla miniaturek i `python make
 W `generatory/mechanizmy/mechanizmy.js` znajduje się 15 modeli demonstracyjnych do ręcznego obracania. SVG zawiera części ze sklejki. Osie, łączniki, dystanse i pasy są zewnętrzne. Suwak pokazuje rzut ruchu bez symulacji tarcia lub ugięcia. Przerywane okręgi pomocnicze i paski występują tylko w podglądzie. Koła mają ewolwentę 20° z uproszczoną stopą i równym podziałem luzu obwodowego. Model planetarny ma nieruchome słońce i trzy satelity bez wieńca.
 
 Miniatury odświeża `node seo/mechanizmy.cjs`. Po zmianie opisów w sekcji `[mechanizmy]` pliku `seo/projekty.txt` uruchom `python make_seo.py`. Test `python test_mechanizmy.py` wymaga Node.js i Shapely. Obejmuje kontury, grawer, próbki zazębienia oraz wybrane zależności geometryczne w 37 położeniach dla każdej z 45 konfiguracji. Montaż i pasowanie trzeba sprawdzić na fizycznej próbie.
+
+## Meble miniaturowe
+
+Kategoria `meble` zawiera 20 modeli klejonych na styk. Wymiary oryginału są podawane w mm i dzielone przez mianownik skali. Grubość sklejki, kerf oraz grubość linii pozostają w rzeczywistych mm. Generator `generatory/meble/meble.js` wyprowadza rozkrój i rzut z tych samych płyt. Widok rozsunięty służy wyłącznie do prezentacji. Domyślne ustawienia to 1:12 i sklejka 2 mm.
+
+Po zmianie modeli odśwież miniatury poleceniem `node seo/meble.cjs`. Opisy w sekcji `[meble]` pliku `seo/projekty.txt` przetwarza `python make_seo.py`. Test `node test_meble.cjs` sprawdza wymiary, kompensację kerfu, położenie otworów i graweru oraz styki i kolizje prostopadłościennych płyt. Nie ocenia trwałości połączeń klejonych.

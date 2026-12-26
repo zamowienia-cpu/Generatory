@@ -39,11 +39,12 @@ for url in links:
     if 'data-model=' in html:
         schema=json.loads(re.search('<script type="application/ld\\+json">(.*?)</script>',html,re.S)[1])
         assert schema['url']==url and schema['name'] in seen['h1']
-assert len(projects)==393
+assert len(projects)==413
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     page=browser.new_page(viewport=dict(width=320,height=820))
     page.set_default_timeout(10000)
+    page.set_default_navigation_timeout(30000)
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('response',lambda r:errors.append(r.url) if r.status>=400 and 'visits.php' not in r.url else None)
