@@ -3218,5 +3218,145 @@
   "description": "Dobierz rozstaw rękojeści i otwory pod trzpienie. Pobierz półkę, dwa wsporniki i płytę do mocowania na ścianie.",
   "image": "/generatory/warsztat/wkretaki.svg",
   "alias": "Ścienny uchwyt na wkrętaki organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/szablony/alfabet-polski/",
+  "title": "Polski alfabet z mostkami do malowania",
+  "description": "Wytnij zestaw wielkich liter z polskimi znakami. Dobierz szerokość arkusza, krój oraz mostki podtrzymujące środki liter.",
+  "image": "/generatory/szablony/alfabet.svg",
+  "alias": "Polski alfabet z mostkami do malowania szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/cegielki/",
+  "title": "Cegiełki z przesunięciem rzędów",
+  "description": "Przygotuj szablon imitujący wiązanie ceglane w makiecie lub na dekoracyjnej płycie. Odstęp wyznacza szerokość spoiny.",
+  "image": "/generatory/szablony/cegla.svg",
+  "alias": "Cegiełki z przesunięciem rzędów szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/cyfry-0-9/",
+  "title": "Szablon cyfr od 0 do 9",
+  "description": "Przygotuj cyfry do numerowania skrzynek, pojemników i szafek. Ustaw kolejność znaków i szerokość mostków w zerze oraz ósemce.",
+  "image": "/generatory/szablony/cyfry.svg",
+  "alias": "Szablon cyfr od 0 do 9 szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/fale/",
+  "title": "Szablon fal na bordiurę",
+  "description": "Wyznacz rytm krótkich fal na listwie, skrzyni lub ścianie. Zmieniaj długość modułu i liczbę równoległych pasów.",
+  "image": "/generatory/szablony/fale.svg",
+  "alias": "Szablon fal na bordiurę szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/gory/",
+  "title": "Górski szlak z konturów szczytów",
+  "description": "Zbuduj panoramę z otwartych od dołu górskich szczytów. Dopasuj szerokość pasma do boku skrzyni lub dziecięcego pokoju.",
+  "image": "/generatory/szablony/gory.svg",
+  "alias": "Górski szlak z konturów szczytów szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/grochy/",
+  "title": "Szablon w grochy na ścianę",
+  "description": "Rozplanuj równe rzędy okrągłych kropek. Ustaw średnicę grochu, odstęp i liczbę powtórzeń na arkuszu.",
+  "image": "/generatory/szablony/grochy.svg",
+  "alias": "Szablon w grochy na ścianę szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/gwiazdy/",
+  "title": "Pięcioramienne gwiazdy do odbijania",
+  "description": "Rozmieść gwiazdki na papierze pakowym albo pudełku. Dopasuj wielkość ramion i gęstość kompozycji przez zmianę modułu i odstępu.",
+  "image": "/generatory/szablony/gwiazdy.svg",
+  "alias": "Pięcioramienne gwiazdy do odbijania szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/koniczyna/",
+  "title": "Czterolistna koniczyna na szczęście",
+  "description": "Wygeneruj zaokrąglone czterolistne motywy na kartki okolicznościowe i drewniane zawieszki. Ustaw liczbę odbitek w rzędzie.",
+  "image": "/generatory/szablony/koniczyna.svg",
+  "alias": "Czterolistna koniczyna na szczęście szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/kwiaty/",
+  "title": "Kwiaty o ośmiu płatkach",
+  "description": "Przygotuj kwiatowy deseń na tacę, front szuflady lub papier. Osobne otwory płatków i środka ułatwiają malowanie dwoma kolorami.",
+  "image": "/generatory/szablony/kwiaty.svg",
+  "alias": "Kwiaty o ośmiu płatkach szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/listki/",
+  "title": "Bordiura z naprzemiennych liści",
+  "description": "Stwórz roślinny pas z pochylonych listków na ramę, półkę lub donicę. Kolejne kolumny zmieniają kierunek nachylenia.",
+  "image": "/generatory/szablony/listki.svg",
+  "alias": "Bordiura z naprzemiennych liści szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/luski/",
+  "title": "Łuski z przesuniętych łuków",
+  "description": "Zaprojektuj dachówkowy ornament z łuków na skrzynkę lub ścianę. Co drugi rząd jest przesunięty względem poprzedniego.",
+  "image": "/generatory/szablony/luski.svg",
+  "alias": "Łuski z przesuniętych łuków szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/monogram/",
+  "title": "Monogram z rombami do malowania",
+  "description": "Wpisz od jednej do trzech liter i dodaj symetryczny akcent na pudełku lub okładce. Romby dopasują się do szerokości inicjałów.",
+  "image": "/generatory/szablony/inicjaly.svg",
+  "alias": "Monogram z rombami do malowania szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/napis-wielowierszowy/",
+  "title": "Wielowierszowy szablon napisu",
+  "description": "Zaprojektuj wyśrodkowany napis do sześciu wierszy na szyld, torbę lub drewnianą skrzynię. Ustal odstęp między liniami tekstu.",
+  "image": "/generatory/szablony/napis.svg",
+  "alias": "Wielowierszowy szablon napisu szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/plaster-miodu/",
+  "title": "Plaster miodu z sześciokątów",
+  "description": "Stwórz heksagonalny wzór do malowania frontów i ścian. Kolejne rzędy sześciokątów przesuwają się o pół podziałki.",
+  "image": "/generatory/szablony/plastry.svg",
+  "alias": "Plaster miodu z sześciokątów szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/romby/",
+  "title": "Pionowe romby na front meblowy",
+  "description": "Zaprojektuj siatkę smukłych rombów na drzwi szafki lub komody. Wybierz wysokość pojedynczego motywu oraz liczbę kolumn.",
+  "image": "/generatory/szablony/romby.svg",
+  "alias": "Pionowe romby na front meblowy szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/rozeta/",
+  "title": "Rozeta z dwoma okółkami płatków",
+  "description": "Zaprojektuj centralny ornament na wieko lub blat. Wewnętrzny krąg ośmiu płatków otacza szesnaście dłuższych elementów.",
+  "image": "/generatory/szablony/rozeta.svg",
+  "alias": "Rozeta z dwoma okółkami płatków szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/serca/",
+  "title": "Szablon serc na tkaninę",
+  "description": "Wybierz jeden motyw serca lub siatkę serduszek do dekorowania bawełnianej torby, kartki czy opakowania.",
+  "image": "/generatory/szablony/serca.svg",
+  "alias": "Szablon serc na tkaninę szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/strzalki/",
+  "title": "Strzałki kierunkowe do oznaczeń",
+  "description": "Wytnij zestaw strzałek do oznaczania regałów, pojemników i tras wystawowych. Długość strzałki odpowiada rozmiarowi modułu.",
+  "image": "/generatory/szablony/strzalki.svg",
+  "alias": "Strzałki kierunkowe do oznaczeń szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/szewron/",
+  "title": "Szewron do malowania pasów",
+  "description": "Zbuduj pas z powtarzalnych grotów w kształcie litery V. Ustaw szerokość modułu i liczbę pasów ornamentu.",
+  "image": "/generatory/szablony/szewron.svg",
+  "alias": "Szewron do malowania pasów szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/szablony/trojkaty/",
+  "title": "Naprzemienne trójkąty do malowania",
+  "description": "Ułóż geometryczną mozaikę z trójkątów skierowanych w górę i w dół. Dopasuj moduł do drewnianej płyty lub ściany.",
+  "image": "/generatory/szablony/trojkaty.svg",
+  "alias": "Naprzemienne trójkąty do malowania szablony malarskie stencil malowanie"
  }
 ]

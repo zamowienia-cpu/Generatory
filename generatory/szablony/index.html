@@ -1,0 +1,93 @@
+<!doctype html>
+<html data-family="szablony" lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szablony malarskie do wycięcia laserem | Generator SVG</title>
+<meta name="description" content="Zaprojektuj szablon malarski do ścian, mebli i oznaczeń. Wybierz litery z mostkami, cyfry, ornamenty lub geometrię. Pobierz plik SVG w milimetrach.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/szablony/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../arkusz.js?v=3"></script>
+<script defer src="../napisy/clipper.js"></script>
+<script defer src="../napisy/fonty.js"></script>
+<script defer src="../napisy/geometria.js"></script>
+<script defer src="wzory.js?v=1"></script>
+<script defer src="../rozklad.js?v=2"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{font-size:14px;width:100%}#scene svg{max-height:340px}
+@media(max-width:740px){#scene svg{max-height:205px}}
+textarea{font:inherit;font-weight:400;border:1px solid var(--ff-border);padding:10px;border-radius:8px;resize:vertical;max-width:100%;box-sizing:border-box}form p{font-size:13px;line-height:1.55}</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=szablony">← Szablony malarskie</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Malowanie</small>
+<h1>Szablony <em>malarskie</em></h1>
+<p>Wybierz napis lub motyw. Sprawdź efekt na jasnym tle, a następnie pobierz rozkrój do lasera.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Wariant<select name="shape"></select></label>
+<label class="long">Tekst (do 6 wierszy)<textarea name="caption" rows="4" maxlength="96"></textarea></label>
+<label>Krój pisma<select name="font"><option value="Sans">Bezszeryfowy</option><option value="Serif">Szeryfowy</option></select></label>
+<label>Szerokość tekstu (mm)<input type="number" name="width" min="20" max="800" value="200" required></label>
+<label>Mostek (mm)<input type="number" name="bridge" min="0.5" max="8" step="0.1" value="1.6" required></label>
+<label>Kolumny<input type="number" name="cols" min="1" max="12" value="4" required></label>
+<label>Rzędy<input type="number" name="rows" min="1" max="10" value="3" required></label>
+<label>Moduł (mm)<input type="number" name="size" min="12" max="300" value="36" required></label>
+<label><span>Odstęp (mm)</span><input type="number" name="gap" min="2" max="80" step="0.5" value="5" required></label>
+<label>Margines (mm)<input type="number" name="margin" min="4" max="100" value="12" required></label>
+<label class="long">Farba na podglądzie<select name="ink"><option value="#14665e">Morska zieleń</option><option value="#af492b">Terakota</option><option value="#293951">Granat</option><option value="#84530c">Ochra</option></select></label>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" min="0" max="0.5" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Efekt malowania</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Lista części i wymiary (mm)</summary><ul id="list"></ul></details>
+</div>
+</div>
+<section class="guide">
+<h2>Jak wyciąć i pomalować wzór?</h2>
+<p>Użyj kartonu lub cienkiej sklejki dopuszczonej do cięcia w Twoim laserze. Nie tnij PVC, winylu ani nieznanych tworzyw. Wczytaj SVG w skali 1:1, ustaw kerf tylko raz i wykonaj próbę. Wytnij otwory przed obrysem.</p>
+<p>Przymocuj brzegi taśmą malarską. Odsącz gąbkę i nakładaj farbę pionowymi ruchami. Podnieś arkusz prosto do góry. Przy powtarzaniu wzoru mierz przesunięcie od tego samego narożnika. PNG pokazuje linie cięcia.</p>
+</section>
+<!-- links -->
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/szablony/alfabet-polski/">Polski alfabet z mostkami do malowania</a></li><li><a href="/generatory/szablony/cyfry-0-9/">Szablon cyfr od 0 do 9</a></li><li><a href="/generatory/szablony/napis-wielowierszowy/">Wielowierszowy szablon napisu</a></li><li><a href="/generatory/szablony/monogram/">Monogram z rombami do malowania</a></li><li><a href="/generatory/szablony/grochy/">Szablon w grochy na ścianę</a></li><li><a href="/generatory/szablony/plaster-miodu/">Plaster miodu z sześciokątów</a></li><li><a href="/generatory/szablony/romby/">Pionowe romby na front meblowy</a></li><li><a href="/generatory/szablony/trojkaty/">Naprzemienne trójkąty do malowania</a></li><li><a href="/generatory/szablony/szewron/">Szewron do malowania pasów</a></li><li><a href="/generatory/szablony/cegielki/">Cegiełki z przesunięciem rzędów</a></li><li><a href="/generatory/szablony/fale/">Szablon fal na bordiurę</a></li><li><a href="/generatory/szablony/luski/">Łuski z przesuniętych łuków</a></li><li><a href="/generatory/szablony/gwiazdy/">Pięcioramienne gwiazdy do odbijania</a></li><li><a href="/generatory/szablony/serca/">Szablon serc na tkaninę</a></li><li><a href="/generatory/szablony/listki/">Bordiura z naprzemiennych liści</a></li><li><a href="/generatory/szablony/kwiaty/">Kwiaty o ośmiu płatkach</a></li><li><a href="/generatory/szablony/rozeta/">Rozeta z dwoma okółkami płatków</a></li><li><a href="/generatory/szablony/koniczyna/">Czterolistna koniczyna na szczęście</a></li><li><a href="/generatory/szablony/strzalki/">Strzałki kierunkowe do oznaczeń</a></li><li><a href="/generatory/szablony/gory/">Górski szlak z konturów szczytów</a></li></ul></section>
+<!-- /links -->
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><!-- notice -->
+<footer id="project-notice" style="box-sizing:border-box;display:block;width:min(1060px,94%);margin:0 auto;padding:20px 0 32px;border-top:1px solid #d5c6ae;color:#5e5850;font:14px/1.65 Arial,sans-serif;text-align:left;background:transparent">
+<strong style="color:#2b2a29">Projekty edukacyjne · Fajna Fabryka</strong><br>
+Projekty i wygenerowane pliki służą celom edukacyjnym i mogą zawierać błędy. Przed cięciem, grawerowaniem lub drukiem sprawdź wymiary, geometrię, materiał i ustawienia urządzenia. Wykonaj próbę i przestrzegaj instrukcji producenta. Korzystasz z projektów na własne ryzyko. W zakresie dozwolonym przez prawo nie ponosimy odpowiedzialności za błędy w projektach ani szkody wynikające z ich wykorzystania.
+</footer>
+<!-- /notice -->
+<!-- routes -->
+<script type="application/json" id="project-routes">{"alfabet":"/generatory/szablony/alfabet-polski/","cyfry":"/generatory/szablony/cyfry-0-9/","napis":"/generatory/szablony/napis-wielowierszowy/","inicjaly":"/generatory/szablony/monogram/","grochy":"/generatory/szablony/grochy/","plastry":"/generatory/szablony/plaster-miodu/","romby":"/generatory/szablony/romby/","trojkaty":"/generatory/szablony/trojkaty/","szewron":"/generatory/szablony/szewron/","cegla":"/generatory/szablony/cegielki/","fale":"/generatory/szablony/fale/","luski":"/generatory/szablony/luski/","gwiazdy":"/generatory/szablony/gwiazdy/","serca":"/generatory/szablony/serca/","listki":"/generatory/szablony/listki/","kwiaty":"/generatory/szablony/kwiaty/","rozeta":"/generatory/szablony/rozeta/","koniczyna":"/generatory/szablony/koniczyna/","strzalki":"/generatory/szablony/strzalki/","gory":"/generatory/szablony/gory/"}</script>
+<script defer src="/generatory/projekty.js?v=23"></script>
+<!-- /routes -->
+<script defer src="/generatory/kalkulator/wycen.js"></script>
+</body></html>

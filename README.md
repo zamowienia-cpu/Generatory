@@ -274,3 +274,9 @@ Miniatury tworzy `node seo/prezenty.cjs`. Po zmianie opisów w sekcji `[prezenty
 Kategoria `?kategoria=warsztat` zawiera 25 projektów z `generatory/warsztat/narzedzia.js`. Luz powiększa cały wymiar otworu. Kompensacja kerfu przesuwa obrys o połowę szerokości cięcia na stronę. Niebieskie ścieżki oznaczają grawer. Przed montażem sprawdź dopasowanie na próbce. Dobierz osobno pręty, rzepy, mocowania i dystanse.
 
 Po zmianie modeli uruchom `node seo/warsztat.cjs`, a po zmianie opisów w sekcji `[warsztat]` pliku `seo/projekty.txt` uruchom `python make_seo.py`. Test `python test_warsztat_laser.py` wymaga Node.js i Shapely. Sprawdza 100 rozkrojów, położenie graweru, styki płyt i kolizje. Testy geometryczne nie określają nośności.
+
+## Szablony malarskie
+
+Kategoria `?kategoria=szablony` udostępnia 4 szablony tekstowe i 16 powtarzalnych motywów. Plik `generatory/szablony/wzory.js` korzysta z krojów i mechanizmu łączenia wysp w `napisy/geometria.js`. Efekt malowania przedstawia nominalne otwory, PNG pokazuje rozkrój, a SVG zawiera kompensację kerfu. Tekst użytkownika jest zamieniany na kontury i pomijany w metadanych. Do zachowania naprzemiennego układu przy powtórzeniach dobierz parzystą liczbę rzędów i kolumn.
+
+Miniatury odtworzysz przez `node seo/szablony.cjs`. Po zmianie sekcji `[szablony]` w `seo/projekty.txt` uruchom `python make_seo.py`. Test `python test_szablony.py` z Node.js i Shapely sprawdza zamknięcie ścieżek, format i spójność arkusza po symulacji rzazu. Wytrzymałość mostków wymaga próby na docelowym materiale.
