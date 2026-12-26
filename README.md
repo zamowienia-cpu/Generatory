@@ -191,3 +191,9 @@ Sześć projektów w `generatory/qr/` korzysta z lokalnej biblioteki qrcode-gene
 Czarny grawer zawiera czteromodułowy margines bez znakowania. Obie tabliczki mają opcjonalny czerwony obrys do cięcia. Logo PNG/JPG jest zamieniane na jednobarwne ścieżki obok kodu. Wymiary podane na stronie są nominalne. Plik z obrysem uwzględnia dodatkowo kerf i grubość linii.
 
 Test `python test_qr.py` wymaga Playwright, Chromium, Pillow i zxing-cpp. Niezależny dekoder odczytuje PNG oraz wyrenderowane SVG i porównuje bajty z oczekiwanymi danymi.
+
+## Kalibracja lasera
+
+W `generatory/kalibracja/` są cztery próby cięcia i matryca grawerowania. Ramka i wkładka powstają bez kompensacji. Kalkulator wyznacza pełny kerf z połowy różnicy ich wymiarów. Test ząbków podaje całkowitą różnicę między gniazdem i zębem. Próbki gięcia zachowują nacięcia jednośladowe. Na wzorniku otworów widnieją średnice docelowe.
+
+W matrycy osobne czarne ścieżki mają identyfikatory w rodzaju `p10-v100` dla 10% i 100 mm/s. SVG nie steruje laserem. Parametry każdej operacji należy ustawić w programie urządzenia. Test `python test_kalibracja.py` sprawdza kalkulator, wymiary, eksport i zakresy matrycy.
