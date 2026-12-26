@@ -34,8 +34,8 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 
 ## Osobny dział druku 3D
 
-- [ ] Pudełka z zatrzaskami
-- [ ] Pudełka z gwintowaną pokrywką
+- [x] [Pudełka z zatrzaskami](https://fajnafabryka.pl/generatory/druk-3d/zatrzask/)
+- [x] [Pudełka z gwintowaną pokrywką](https://fajnafabryka.pl/generatory/druk-3d/gwint/)
 - [ ] Uchwyty ścienne
 - [ ] Doniczki geometryczne
 - [ ] Breloki z imieniem

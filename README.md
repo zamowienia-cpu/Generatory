@@ -197,3 +197,11 @@ Test `python test_qr.py` wymaga Playwright, Chromium, Pillow i zxing-cpp. Niezal
 W `generatory/kalibracja/` są cztery próby cięcia i matryca grawerowania. Ramka i wkładka powstają bez kompensacji. Kalkulator wyznacza pełny kerf z połowy różnicy ich wymiarów. Test ząbków podaje całkowitą różnicę między gniazdem i zębem. Próbki gięcia zachowują nacięcia jednośladowe. Na wzorniku otworów widnieją średnice docelowe.
 
 W matrycy osobne czarne ścieżki mają identyfikatory w rodzaju `p10-v100` dla 10% i 100 mm/s. SVG nie steruje laserem. Parametry każdej operacji należy ustawić w programie urządzenia. Test `python test_kalibracja.py` sprawdza kalkulator, wymiary, eksport i zakresy matrycy.
+
+## Pudełka z pokrywkami do druku 3D
+
+Projekty w dziale `druk-3d` wykorzystują `bryly.js` do budowy dwóch zamkniętych siatek i `pokrywy.js` do ich wyświetlania oraz zapisu w binarnym STL. Szablon podstron znajduje się w `seo/pokrywy.html`. Luz podajemy na stronę. Wcisk zatrzasku to odrębny parametr. Gwint jest prawy i przeznaczony do kompletu z generatora.
+
+- `node test_bryly.js` sprawdza zamknięcie i orientację siatek oraz wysokości po serializacji do STL.
+- `python test_pokrywy.py` sprawdza podgląd i pobieranie plików w Chromium z Playwright.
+- `python test_pasowanie.py` uruchamia test siatek i kontroluje przenikanie brył, w tym wkręcanie pokrywy. Wymaga numpy, trimesh i manifold3d. Symulacja geometryczna nie uwzględnia odkształcenia tworzywa ani tolerancji drukarki.

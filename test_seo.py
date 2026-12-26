@@ -39,7 +39,7 @@ for url in links:
     if 'data-model=' in html:
         schema=json.loads(re.search('<script type="application/ld\\+json">(.*?)</script>',html,re.S)[1])
         assert schema['url']==url and schema['name'] in seen['h1']
-assert len(projects)==327
+assert len(projects)==330
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     page=browser.new_page(viewport=dict(width=320,height=820))
@@ -57,7 +57,7 @@ with sync_playwright() as pw:
         assert page.locator('h1').inner_text() in seen['h1'],path
         assert page.locator('#save,.primary').first.is_enabled(),path
         assert page.evaluate('document.documentElement.scrollWidth')<=320,path
-        assert page.locator('#scene svg').count(),path
+        assert page.locator('#scene svg,#scene canvas').count(),path
         assert not errors,(path,errors)
     for old,new in [('pudelka/?tryb=druk-3d','druk-3d/pudelko/'),('pudelka/?tryb=laser','pudelka/na-zabki/'),
                     ('pudelka/?model=galka','pudelka/galka/'),('ksztalty/?model=owal','ksztalty/owal/'),

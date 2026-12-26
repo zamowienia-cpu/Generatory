@@ -1,0 +1,77 @@
+<!doctype html>
+<html data-family="druk-3d" lang="pl" data-project="ff-generatory">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generatory do druku 3D – modele STL | Fajna Fabryka</title>
+  <meta name="description" content="Zaprojektuj pudełko do druku 3D na wymiar. Dobierz grubość ścianek i pobierz bezpłatny plik STL do slicera.">
+  <link rel="canonical" href="https://fajnafabryka.pl/generatory/druk-3d/">
+  <link rel="stylesheet" href="../katalog.css?v=9">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="bryly.js"></script>
+<script defer src="pokrywy.js"></script>
+<style>
+.paper{align-self:start;position:sticky;top:10px;gap:12px}
+#scene{width:100%}canvas{width:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px;width:auto}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+output{flex-direction:column;gap:5px;line-height:1.45}form p,.paper p{font-size:14px;line-height:1.5;margin:6px 0}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:5px}}
+</style></head>
+<body>
+<header>
+  <nav aria-label="Fajna Fabryka">
+    <a class="brand" href="../"><img src="../logo.svg" alt="" width="34" height="48">Fajna Fabryka</a>
+    <a href="./">Druk 3D <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+  </nav>
+</header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+  <h1>Generatory do <em>druku 3D</em></h1>
+  <p>Wybierz wymiary w milimetrach.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<div data-kinds="nasuwana">
+<label>Szerokość (mm)<input type="number" name="width" value="100" min="25" max="350" step="0.1" required></label>
+<label>Głębokość (mm)<input type="number" name="depth" value="65" min="25" max="350" step="0.1" required></label>
+</div>
+<div data-kinds="zatrzask gwint">
+<label>Średnica bez występów (mm)<input type="number" name="diameter" value="60" min="25" max="300" step="0.1" required></label>
+</div>
+<label>Wysokość korpusu (mm)<input type="number" name="height" value="50" min="15" max="350" step="0.1" required></label>
+<label>Ścianka i dno (mm)<input type="number" name="wall" value="2" min="1.2" max="5" step="0.05" required></label>
+<label>Luz na stronę (mm)<input type="number" name="gap" value="0.25" min="0.1" max="0.6" step="0.01" required></label>
+<div data-kinds="nasuwana zatrzask">
+<label>Głębokość nasunięcia (mm)<input type="number" name="lip" value="10" min="6" max="35" step="0.1" required></label>
+</div>
+<div data-kinds="zatrzask">
+<label>Wcisk zatrzasku (mm)<input type="number" name="catchMm" value="0.2" min="0.05" max="0.4" step="0.01" required></label>
+<p>Wcisk oznacza ugięcie promieniowe potrzebne do przejścia przez pierścień. Zacznij od małej wartości i podatnego materiału.</p>
+</div>
+<div data-kinds="gwint">
+<label>Skok gwintu (mm)<input type="number" name="pitch" value="4" min="3" max="6" step="0.1" required></label>
+<p>Gwint prawy, jednokrotny o długości trzech skoków. Obie części mają wspólny profil.</p>
+</div>
+<button type="button" class="primary export" data-part="body" disabled>Pobierz korpus STL</button>
+<button type="button" class="export" data-part="lid" disabled>Pobierz pokrywkę STL</button>
+</form>
+<div class="paper">
+<div class="views"><button id="open" aria-pressed="true">Do druku</button><button id="closed" aria-pressed="false">Po zamknięciu</button></div>
+<div id="scene"><canvas width="1000" height="570" tabindex="0" aria-label="Podgląd 3D. Obróć, przeciągając lub używając strzałek."></canvas></div>
+<p>Przeciągnij model lub użyj strzałek, aby go obrócić.</p>
+<output id="status" aria-live="polite"></output>
+</div></div>
+<section class="guide">
+<h2>Jak wydrukować komplet?</h2>
+<p>Pobierz oba pliki po ustawieniu wymiarów. Importuj w milimetrach, bez skalowania. Rozmieść części obok siebie w slicerze. Korpus stoi na dnie, a pokrywka leży zewnętrzną stroną na stole. Sprawdź pierwszą warstwę, przewieszenia i miejsce na stole przed drukiem.</p>
+<p>Wymiary wejściowe dotyczą zewnętrznych ścian korpusu. Luz 0,25 mm na stronę daje różnicę 0,50 mm między przeciwległymi ściankami. Skurcz, szerokość ścieżki i dokładność drukarki wpływają na dopasowanie. Przy zmianie ustawień pobierz komplet ponownie.</p>
+</section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script defer src="../visits.js"></script>
+</body></html>

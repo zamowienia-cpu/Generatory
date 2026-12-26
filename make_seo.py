@@ -25,7 +25,7 @@ def register(family, key, slug, name, intro, how, question, answer, count=None, 
     assert model not in routes[family]
     routes[family][model] = target
     groups[family].append((key, path, name, intro, how, question, answer, count, spec))
-    if family=='druk-3d':
+    if family=='druk-3d' and key=='stl':
         routes['pudelka']['stl']=target
     else:
         suffix=f'&amp;ile={count}' if count else ''
@@ -85,10 +85,10 @@ def routing(family):
 def render(family,template,item,index):
     key,path,name,intro,how,q,a,count,spec=item
     url=origin+path
-    folder='pudelka' if family=='druk-3d' else family
+    folder='pudelka' if key=='stl' else family
     doc=template.replace('<html ',f'<html data-model="{key}" data-count="{count or ""}" ',1)
     doc=doc.replace('<meta charset="utf-8">',f'<meta charset="utf-8">\n<base href="/generatory/{folder}/">',1)
-    doc=re.sub(r'<title>.*?</title>',f'<title>{escape(name)} – '+('generator STL' if key=='stl' else 'generator SVG')+'</title>',doc,count=1)
+    doc=re.sub(r'<title>.*?</title>',f'<title>{escape(name)} – '+('generator STL' if family=='druk-3d' else 'generator SVG')+'</title>',doc,count=1)
     doc=re.sub(r'<meta name="description".*?>',f'<meta name="description" content="{escape(intro)}">',doc,count=1)
     doc=re.sub(r'<link rel="canonical".*?>',f'<link rel="canonical" href="{url}">',doc,count=1)
     doc=re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '',doc,flags=re.S)
@@ -103,7 +103,7 @@ def render(family,template,item,index):
         doc=re.sub(r'<section class="guide" id="laserTips">.*?<div id="visit-count"', '<div id="laserTips" hidden></div><div id="printTips" hidden></div>\n<div id="visit-count"',doc,flags=re.S)
         if key=='stl':
             doc=doc.replace('href="../?kategoria=boxes"','href="../druk-3d/"').replace('← Pudełka ze sklejki','← Druk 3D')
-    title='Jak przygotować układankę do cięcia?' if count else 'Jak przygotować model do druku?' if key=='stl' else 'Przygotowanie i montaż'
+    title='Jak przygotować układankę do cięcia?' if count else 'Jak przygotować model do druku?' if family=='druk-3d' else 'Przygotowanie i montaż'
     if family=="planszowe":title="Przygotowanie i zasady gry"
     content=guide(title,how,q,a,spec)
     if count:
@@ -139,9 +139,12 @@ for family in groups:
     doc=doc.replace('</body>',marked('routes',routing(family))+'</body>')
     root.write_text(doc)
 for family,items in groups.items():
-    source=sources['pudelka' if family=='druk-3d' else family]
-    source=source.replace('data-family="pudelka"',f'data-family="{family}"')
+    template=sources['pudelka' if family=='druk-3d' else family]
+    template=template.replace('data-family="pudelka"',f'data-family="{family}"')
     for index,item in enumerate(items):
+        source=template
+        if family=='druk-3d' and item[0]!='stl':
+            source=(base/'seo/pokrywy.html').read_text()
         render(family,source.replace('</body>',routing(family)+'\n</body>'),item,index)
 
 for slug,title,how,q,a in rows('porady.txt'):
