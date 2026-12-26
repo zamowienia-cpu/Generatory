@@ -244,3 +244,9 @@ Po zmianie kart lub podstron uruchom `python make_seo.py`, aby odświeżyć rów
 Pliki `seo/grafika.txt`, `seo/grafika.html` i `seo/grafika.py` definiują opisy, szablon i karty narzędzi. Uruchom `python make_seo.py` po zmianach. To polecenie dodaje też wspólną informację edukacyjną do każdej strony w mapie. Pliki zdjęć są przetwarzane lokalnie przez `generatory/grafika/studio.js`. Program przyjmuje PNG i JPEG do 20 MB, o proporcjach od 1:4 do 4:1. Przy imporcie PNG do programu lasera podaj wyświetloną szerokość w mm.
 
 Test `python test_grafika.py` wymaga Playwright, Chromium, Pillow i trimesh. Sprawdza stopkę, eksport po wczytaniu grafiki oraz geometrię plików. Fizyczne pasowanie, kontrast i wytrzymałość wymagają próby na materiale.
+
+## Zabawki edukacyjne
+
+Kategoria `edukacja` zawiera 20 pomocy do zajęć z dorosłym. Plik `generatory/edukacja/edukacja.js` opisuje modele i geometrię w mm. Wykorzystuje wspólne mechanizmy grawerowania, kompensacji kerfu, układania i eksportu. Dane opisowe i wskazówki do ćwiczeń są w sekcji `[edukacja]` pliku `seo/projekty.txt`.
+
+Po zmianach modeli uruchom `node seo/edukacja.cjs` dla miniaturek i `python make_seo.py` dla podstron, indeksu i mapy. Test `python test_edukacja.py` wymaga Node.js i Shapely. Kontroluje obrysy, otwory, położenie grawerów i luz w 60 konfiguracjach. Nie ocenia bezpieczeństwa gotowego przedmiotu ani faktycznego pasowania po cięciu.

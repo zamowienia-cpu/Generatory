@@ -2518,5 +2518,145 @@
   "description": "Zamień ciemne pola znaku lub rysunku w zamknięte ścieżki SVG. Ustaw próg odcięcia i dokładność obrysu.",
   "image": "/generatory/grafika/wektor.png",
   "alias": "Wektoryzacja PNG i JPG do SVG"
+ },
+ {
+  "path": "/generatory/edukacja/alfabet/",
+  "title": "Ruchomy alfabet polski Montessori",
+  "description": "Wytnij 32 wielkie litery polskiego alfabetu na zaokrąglonych płytkach. Ustaw bok kafelka i liczbę kompletów.",
+  "image": "/generatory/edukacja/alfabet.svg",
+  "alias": "Ruchomy alfabet polski Montessori zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/belki/",
+  "title": "Belki liczbowe do porównywania długości",
+  "description": "Wygeneruj komplet listewek od jednej do dziesięciu jednostek z grawerowanym podziałem na równe odcinki.",
+  "image": "/generatory/edukacja/belki.svg",
+  "alias": "Belki liczbowe do porównywania długości zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/dni-tygodnia/",
+  "title": "Dni tygodnia i znaczniki czasu",
+  "description": "Przygotuj siedem tabliczek z nazwami dni i trzy znaczniki do ćwiczeń z pojęciami wczoraj, dziś i jutro.",
+  "image": "/generatory/edukacja/tydzien.svg",
+  "alias": "Dni tygodnia i znaczniki czasu zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/dzialania/",
+  "title": "Cyfry i znaki działań na kafelkach",
+  "description": "Ułóż własne równania z ruchomych cyfr oraz znaków dodawania, odejmowania i równości. Wybierz liczbę kompletów cyfr.",
+  "image": "/generatory/edukacja/dzialania.svg",
+  "alias": "Cyfry i znaki działań na kafelkach zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/geoplan/",
+  "title": "Geoplan z siatką otworów na kołki",
+  "description": "Dobierz rozstaw, średnicę otworów i liczbę kołków na boku kwadratowej planszy geometrycznej.",
+  "image": "/generatory/edukacja/geoplan.svg",
+  "alias": "Geoplan z siatką otworów na kołki zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/kalendarz/",
+  "title": "Kołowy kalendarz miesięcy i pór roku",
+  "description": "Wytnij obrotowy kalendarz z dwunastoma nazwami miesięcy i czterema porami roku według podziału meteorologicznego.",
+  "image": "/generatory/edukacja/miesiace.svg",
+  "alias": "Kołowy kalendarz miesięcy i pór roku zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/kierunki/",
+  "title": "Róża wiatrów z obrotową strzałką",
+  "description": "Zaprojektuj tarczę z czterema lub ośmioma kierunkami świata do nauki orientacji na mapie.",
+  "image": "/generatory/edukacja/kierunki.svg",
+  "alias": "Róża wiatrów z obrotową strzałką zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/kola/",
+  "title": "Układanka z kołami rosnącej wielkości",
+  "description": "Przygotuj szereg krążków do porównywania średnic. Dobierz liczbę gniazd i luz między klockiem a ramką.",
+  "image": "/generatory/edukacja/gradacja.svg",
+  "alias": "Układanka z kołami rosnącej wielkości zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/liczby-i-kropki/",
+  "title": "Dopasuj liczby do zbiorów kropek",
+  "description": "Przygotuj pary płytek z zapisem liczby i odpowiadającą jej liczbą kropek. Wybierz zakres od 1 do 10.",
+  "image": "/generatory/edukacja/pary.svg",
+  "alias": "Dopasuj liczby do zbiorów kropek zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/liczydlo/",
+  "title": "Liczydło stołowe z żetonami",
+  "description": "Zbuduj pomoc do liczenia dziesiątkami. Wybierz liczbę rzędów po dziesięć krążków i rozstaw pól.",
+  "image": "/generatory/edukacja/liczydlo.svg",
+  "alias": "Liczydło stołowe z żetonami zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/linijka/",
+  "title": "Linijka szkolna z podziałką milimetrową",
+  "description": "Wybierz długość skali w centymetrach i wysokość korpusu. Wygraweruj oznaczenia co milimetr oraz liczby przy centymetrach.",
+  "image": "/generatory/edukacja/linijka.svg",
+  "alias": "Linijka szkolna z podziałką milimetrową zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/male-i-wielkie/",
+  "title": "Małe i wielkie litery w parach",
+  "description": "Zestaw małe litery z ich wielkimi odpowiednikami. Wybierz liczbę kolejnych par od początku polskiego alfabetu.",
+  "image": "/generatory/edukacja/male.svg",
+  "alias": "Małe i wielkie litery w parach zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/mnozenie/",
+  "title": "Tabliczka mnożenia w parach",
+  "description": "Wybierz mnożnik i wytnij dziesięć działań oraz dziesięć pasujących wyników do samodzielnego dopasowania.",
+  "image": "/generatory/edukacja/mnozenie.svg",
+  "alias": "Tabliczka mnożenia w parach zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/mozaika/",
+  "title": "Mozaika z trójkątów do nauki symetrii",
+  "description": "Wytnij dwie połówki każdego kwadratowego pola i ułóż lustrzane wzory z trójkątów prostokątnych.",
+  "image": "/generatory/edukacja/mozaika.svg",
+  "alias": "Mozaika z trójkątów do nauki symetrii zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/przewlekanka/",
+  "title": "Przewlekanka do ćwiczenia motoryki",
+  "description": "Przygotuj okrągłą tarczę z ponumerowanymi otworami do przewlekania sznurka po obwodzie lub na krzyż.",
+  "image": "/generatory/edukacja/sznurek.svg",
+  "alias": "Przewlekanka do ćwiczenia motoryki zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/ramka-dziesiatkowa/",
+  "title": "Ramka dziesiątkowa do nauki dodawania",
+  "description": "Wytnij tabliczkę z dwoma rzędami po pięć pól i zestaw znaczników do ćwiczenia dopełnień do dziesięciu.",
+  "image": "/generatory/edukacja/dziesiatka.svg",
+  "alias": "Ramka dziesiątkowa do nauki dodawania zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/sorter/",
+  "title": "Sorter sześciu figur ze sklejki",
+  "description": "Wytnij ramkę z sześcioma otworami, podkład i pasujące figury. Ustaw wielkość pola oraz luz na stronę.",
+  "image": "/generatory/edukacja/sorter.svg",
+  "alias": "Sorter sześciu figur ze sklejki zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/sylaby/",
+  "title": "Sylaby otwarte do nauki czytania",
+  "description": "Połącz spółgłoski z samogłoskami A, E, I, O i U w zestawie prostokątnych kart sylabowych.",
+  "image": "/generatory/edukacja/sylaby.svg",
+  "alias": "Sylaby otwarte do nauki czytania zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/ulamki/",
+  "title": "Paski ułamkowe z opisami części",
+  "description": "Podziel tę samą długość na połowy, trzecie i kolejne części. Każdy klocek ma wygrawerowaną wartość ułamka.",
+  "image": "/generatory/edukacja/ulamki.svg",
+  "alias": "Paski ułamkowe z opisami części zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/edukacja/zegar/",
+  "title": "Zegar do nauki godzin z ruchomymi wskazówkami",
+  "description": "Stwórz tarczę z 60 kreskami i dwiema wskazówkami. Dobierz średnicę zegara i otwór pod własną oś.",
+  "image": "/generatory/edukacja/zegar.svg",
+  "alias": "Zegar do nauki godzin z ruchomymi wskazówkami zabawki edukacyjne pomoce dydaktyczne"
  }
 ]
