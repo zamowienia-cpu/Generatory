@@ -1,0 +1,75 @@
+<!doctype html>
+<html data-model="redukcja" data-count="" data-family="druk-3d" lang="pl" data-project="ff-generatory">
+<head>
+  <meta charset="utf-8">
+<base href="/generatory/druk-3d/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Redukcja rur do druku 3D z dwoma gniazdami", "description": "Zaprojektuj redukcję nasuwaną na końce dwóch rur. Wpisz ich średnice zewnętrzne, dobierz luz i określ długość prostych odcinków oraz stożka.", "url": "https://fajnafabryka.pl/generatory/druk-3d/redukcja/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Redukcja rur do druku 3D z dwoma gniazdami – generator STL</title>
+  <meta name="description" content="Zaprojektuj redukcję nasuwaną na końce dwóch rur. Wpisz ich średnice zewnętrzne, dobierz luz i określ długość prostych odcinków oraz stożka.">
+  <link rel="canonical" href="https://fajnafabryka.pl/generatory/druk-3d/redukcja/">
+  <link rel="stylesheet" href="../katalog.css?v=9">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="bryly.js"></script>
+<script defer src="earcut.min.js"></script>
+<script defer src="technika.js"></script>
+<script defer src="pokrywy.js?v=5"></script>
+<style>
+.paper{align-self:start;position:sticky;top:10px;gap:12px}
+#scene{width:100%}canvas{width:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px;width:auto}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+output{flex-direction:column;gap:5px;line-height:1.45}form p,.paper p{font-size:14px;line-height:1.5;margin:6px 0}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:5px}}
+</style></head>
+<body>
+<header>
+  <nav aria-label="Fajna Fabryka">
+    <a class="brand" href="../"><img src="../logo.svg" alt="" width="34" height="48">Fajna Fabryka</a>
+    <a href="./">Druk 3D <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+  </nav>
+</header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+  <h1>Redukcja rur do druku 3D z dwoma gniazdami</h1>
+  <p>Zaprojektuj redukcję nasuwaną na końce dwóch rur. Wpisz ich średnice zewnętrzne, dobierz luz i określ długość prostych odcinków oraz stożka.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label>Dolna rura · Ø zewn. (mm)<input type="number" name="lower" value="75" min="10" max="250" step="0.1" required></label>
+<label>Górna rura · Ø zewn. (mm)<input type="number" name="upper" value="50" min="10" max="250" step="0.1" required></label>
+<label>Luz na stronę (mm)<input type="number" name="gap" value="0.3" min="0" max="2" step="0.05" required></label>
+<label>Ścianka (mm)<input type="number" name="wall" value="2.4" min="1.2" max="8" step="0.1" required></label>
+<label>Długość dołu (mm)<input type="number" name="first" value="25" min="5" max="150" step="0.5" required></label>
+<label>Długość stożka (mm)<input type="number" name="transition" value="28" min="5" max="200" step="0.5" required></label>
+<label>Długość góry (mm)<input type="number" name="second" value="22" min="5" max="150" step="0.5" required></label><p>Podaj wymiary w milimetrach. Po zmianie sprawdź rozmiar modelu pod podglądem.</p>
+<button type="button" class="primary export" data-part="body" disabled>Pobierz STL</button>
+</form>
+<div class="paper">
+<div class="views"><button id="open" aria-pressed="true">Widok 3D</button><button id="closed" aria-pressed="false">Z góry</button></div>
+<div id="scene"><canvas width="1000" height="570" tabindex="0" aria-label="Podgląd 3D. Obróć, przeciągając lub używając strzałek."></canvas></div>
+<p>Przeciągnij model lub użyj strzałek, aby go obrócić.</p>
+<output id="status" aria-live="polite"></output>
+</div></div>
+<section class="guide project-help">
+<h2>Jak przygotować model do druku?</h2>
+<p>Zmierz suwmiarką obie rury na zewnątrz w kilku kierunkach. W polu dolnym wpisz średnicę rury od strony stołu drukarki. Jeśli rury są owalne, uwzględnij największy wymiar. Długości prostych odcinków określają dostępne miejsce na nasunięcie rur.</p>
+<h3>Jak dobrać luz w redukcji z dwoma gniazdami?</h3>
+<p>Luz dotyczy jednej strony i jest wspólny dla obu końców. Przy rurze 75 mm i luzie 0,30 mm średnica otworu wynosi 75,60 mm. Przed pełnym wydrukiem sprawdź pasowanie na krótkiej próbce.</p>
+</section>
+<section class="guide">
+<h2>Przygotowanie pliku do druku</h2>
+<p>Wymiary w podglądzie podajemy jako szerokość × głębokość × wysokość. Pobierz STL i wczytaj go do slicera w milimetrach bez skalowania. Sprawdź obrys stołu, podgląd warstw i miejsca wymagające podpór. Zmierz pierwszy wydruk i w razie potrzeby skoryguj wymiary projektu. Projekty służą do prób pasowania i lekkich zastosowań. Nie używaj ich w instalacjach ciśnieniowych, gazowych, gorących ani w napędach maszyn.</p>
+
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/druk-3d/odkurzacz/">Adapter do odkurzacza z króćcem stożkowym 3D</a></li><li><a href="/generatory/druk-3d/tulejka/">Tulejka z kołnierzem do druku 3D</a></li><li><a href="/generatory/druk-3d/dystans/">Dystans sześciokątny z otworem przelotowym STL</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script defer src="../visits.js"></script>
+<script type="application/json" id="project-routes">{"stl":"/generatory/druk-3d/pudelko/","nasuwana":"/generatory/druk-3d/nasuwana/","zatrzask":"/generatory/druk-3d/zatrzask/","gwint":"/generatory/druk-3d/gwint/","pilot":"/generatory/druk-3d/pilot/","telefon":"/generatory/druk-3d/telefon/","klucze":"/generatory/druk-3d/klucze/","szuflada":"/generatory/druk-3d/szuflada/","przybornik":"/generatory/druk-3d/przybornik/","dokumenty":"/generatory/druk-3d/dokumenty/","okragla":"/generatory/druk-3d/okragla/","wielokatna":"/generatory/druk-3d/wielokatna/","spiralna":"/generatory/druk-3d/spiralna/","ryflowana":"/generatory/druk-3d/ryflowana/","brelok":"/generatory/druk-3d/brelok/","tabliczka":"/generatory/druk-3d/tabliczka/","obrys":"/generatory/druk-3d/obrys/","litery":"/generatory/druk-3d/litery/","redukcja":"/generatory/druk-3d/redukcja/","odkurzacz":"/generatory/druk-3d/odkurzacz/","tulejka":"/generatory/druk-3d/tulejka/","dystans":"/generatory/druk-3d/dystans/","pokretlo":"/generatory/druk-3d/pokretlo/","kolo-zebate":"/generatory/druk-3d/kolo-zebate/"}</script>
+<script defer src="/generatory/projekty.js"></script>
+</body></html>

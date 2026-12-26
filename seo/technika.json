@@ -1,0 +1,32 @@
+{
+ "fields":{
+   "lower":["Dolna rura · Ø zewn. (mm)",10,250,0.1],
+   "upper":["Górna rura · Ø zewn. (mm)",10,250,0.1],
+   "gap":["Luz na stronę (mm)",0,2,0.05],
+   "wall":["Ścianka (mm)",1.2,8,0.1],
+   "first":["Długość dołu (mm)",5,150,0.5],
+   "transition":["Długość stożka (mm)",5,200,0.5],
+   "second":["Długość góry (mm)",5,150,0.5],
+   "taper":["Zmniejszenie Ø na końcu (mm)",0,4,0.1],
+   "bore":["Otwór Ø (mm)",1,150,0.05],
+   "diameter":["Średnica zewnętrzna (mm)",5,180,0.1],
+   "flange":["Kołnierz Ø (mm)",8,220,0.1],
+   "lip":["Grubość kołnierza (mm)",1,40,0.1],
+   "height":["Wysokość całkowita (mm)",1,200,0.1],
+   "flat":["Wymiar pod klucz (mm)",4,100,0.1],
+   "seat":["Głębokość gniazda (mm)",1,40,0.1],
+   "lobes":["Liczba wypustów",4,12,1],
+   "relief":["Głębokość wyżłobień (mm)",0.5,15,0.1],
+   "module":["Moduł (mm)",0.5,4,0.05],
+   "teeth":["Liczba zębów",18,100,1],
+   "play":["Luz obwodowy pary (mm)",0,1,0.01]
+ },
+ "models":{
+   "redukcja":{"lower":75,"upper":50,"gap":0.3,"wall":2.4,"first":25,"transition":28,"second":22},
+   "odkurzacz":{"lower":38,"upper":32,"gap":0.2,"wall":2,"first":30,"transition":15,"second":30,"taper":0.8},
+   "tulejka":{"diameter":16,"bore":10.2,"height":24,"flange":25,"lip":3},
+   "dystans":{"flat":10,"bore":4.3,"height":14},
+   "pokretlo":{"diameter":42,"height":14,"lobes":7,"relief":4,"bore":6.4,"flat":10,"gap":0.2,"seat":5.2},
+   "kolo-zebate":{"module":2,"teeth":24,"height":10,"bore":8,"play":0.12}
+ }
+}

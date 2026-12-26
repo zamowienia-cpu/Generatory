@@ -226,3 +226,9 @@ Cztery projekty w dziale druku 3D korzystają z lokalnych konturów znaków i bi
 Plik `*-model.stl` zawiera całą bryłę. Do druku dwukolorowego wczytaj tylko parę `*-baza.stl` i `*-tekst.stl` jako dwie części tego samego obiektu bez zmiany położenia. Napis wklęsły ma opcjonalne wypełnienie do wspólnego druku na równi z powierzchnią. Osobne litery i ich akcenty mogą tworzyć kilka rozłącznych brył.
 
 Test `python test_napisy3d.py` korzysta z Chromium, Playwright, trimesh i manifold3d. Sprawdza wymiary, zamknięcie siatek, brak nakładania objętości oraz zgodność plików po podziale na kolory.
+
+## Części techniczne do druku 3D
+
+Parametry sześciu generatorów definiuje `seo/technika.json`. Po zmianie wartości uruchom `python make_seo.py`. Plik `generatory/druk-3d/technika.js` generuje modele z kanałem przelotowym. Redukcja ma dwa gniazda, adapter odkurzacza ma gniazdo i króciec. Luz to wartość na stronę. W kole zębatym luz obwodowy jest wartością dla całej pary. Zęby mają profil ewolwentowy 20° z uproszczoną stopą.
+
+Test `python test_technika3d.py` wymaga Playwright, Chromium, trimesh i manifold3d. Weryfikuje wymiary wyeksportowanych STL, drożność otworów, poprawność siatek i brak przenikania kół 20/40 w 25 położeniach. Pasowanie wydruków i ich trwałość trzeba ocenić na fizycznych próbkach.

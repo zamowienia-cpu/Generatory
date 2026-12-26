@@ -125,12 +125,26 @@ def render(family,template,item,index):
     target.parent.mkdir(exist_ok=True)
     target.write_text(doc)
 
+technical=json.loads((base/'seo/technika.json').read_text())
+
 def storage_template(key):
     source=(base/'seo/organizacja.html').read_text()
     settings=json.loads((base/'seo/organizacja.json').read_text())
+    if key in technical['models']:
+        settings=technical
+        source=source.replace('<script defer src="organizacja.js"></script>', '<script defer src="earcut.min.js"></script>\n<script defer src="technika.js"></script>').replace('pokrywy.js?v=2','pokrywy.js?v=5')
+        source=source.replace('<div id="parameters"></div>', '<div id="parameters"></div><p>Podaj wymiary w milimetrach. Po zmianie sprawdź rozmiar modelu pod podglądem.</p>')
+        source=source.replace('Zmierz pierwszy wydruk i w razie potrzeby skoryguj wymiary projektu.', 'Zmierz pierwszy wydruk i w razie potrzeby skoryguj wymiary projektu. Projekty służą do prób pasowania i lekkich zastosowań. Nie używaj ich w instalacjach ciśnieniowych, gazowych, gorących ani w napędach maszyn.')
     fields=[]
     for field,value in settings['models'][key].items():
         name,lo,hi,step=settings['fields'][field]
+        name={
+            ('odkurzacz','upper'):'Gniazdo ssawki · Ø wewn. (mm)',
+            ('pokretlo','flat'):'Nakrętka pod klucz (mm)',
+            ('pokretlo','gap'):'Luz nakrętki na stronę (mm)',
+            ('pokretlo','diameter'):'Ø po wypustach (mm)',
+            ('kolo-zebate','height'):'Szerokość wieńca (mm)',
+        }.get((key,field),name)
         if field=='height' and key=='przybornik':
             name='Wysokość przodu (mm)'
         if key in ('pilot','telefon') and field in ('width','depth'):

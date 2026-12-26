@@ -3,7 +3,8 @@ const $=s=>document.querySelector(s)
 const form=$('form'),canvas=$('canvas'),kind=document.documentElement.dataset.model
 const pots=typeof planter==='function'
 const personalized=typeof textSolid==='function'
-const single=personalized||typeof storage==='function'
+const mechanical=typeof technicalPart==='function'
+const single=mechanical||personalized||typeof storage==='function'
 const startAngle=personalized?Math.PI+.19:.58,startElevation=personalized?1.06:.54
 let model,angle=startAngle,elevation=startElevation,closed=false,frame=0
 for(const group of form.querySelectorAll('[data-kinds]')){
@@ -44,7 +45,7 @@ function draw(){
  const top=Math.min(...meshes.map(m=>m.top)),bottom=Math.max(...meshes.map(m=>m.bottom))
  const scale=.9*Math.min(W/(right-left),H/(bottom-top))
  meshes.forEach(({points,faces},index)=>{
-   const color=personalized?(index?[255,192,103]:[42,139,145]):pots?(index?[91,160,156]:[246,154,107]):(index||model.mounted?[89,181,173]:[255,191,99])
+   const color=mechanical?[102,172,198]:personalized?(index?[255,192,103]:[42,139,145]):pots?(index?[91,160,156]:[246,154,107]):(index||model.mounted?[89,181,173]:[255,191,99])
    for(const p of points.values()){
      p[0]=(p[0]-(right+left)/2)*scale+W/2
      p[1]=(p[1]-(top+bottom)/2)*scale+H/2
@@ -84,7 +85,7 @@ function render(){
      p.font=form.elements.font.value
      p.mode=form.elements.mode?.value
    }
-   model=personalized?textSolid(p):pots?planter(p):single?storage(p):{...shells(p),wall:p.wall}
+   model=mechanical?technicalPart(p):personalized?textSolid(p):pots?planter(p):single?storage(p):{...shells(p),wall:p.wall}
    const size=(...a)=>a.map(n=>+n.toFixed(2)).join(' × ')+' mm'
    const {w,d,h,lidW,lidD,lidH}=model
    if(personalized){

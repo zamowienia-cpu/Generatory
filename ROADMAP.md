@@ -41,8 +41,8 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 - [x] [Doniczki geometryczne z podstawkami](https://fajnafabryka.pl/generatory/druk-3d/#doniczki) (4)
 - [x] [Breloki z imieniem](https://fajnafabryka.pl/generatory/druk-3d/brelok/)
 - [x] [Przestrzenne litery i napisy](https://fajnafabryka.pl/generatory/druk-3d/#napisy)
-- [ ] Redukcje rur i adaptery
-- [ ] Tulejki i dystanse
-- [ ] Koła zębate
+- [x] [Redukcje rur i adaptery](https://fajnafabryka.pl/generatory/druk-3d/#technika)
+- [x] [Tulejki, dystanse i pokrętła](https://fajnafabryka.pl/generatory/druk-3d/#technika)
+- [x] [Koła zębate](https://fajnafabryka.pl/generatory/druk-3d/kolo-zebate/)
 
 Każdy projekt otrzymuje własny adres, unikalny opis i instrukcję, podgląd, eksport oraz wpis w mapie strony. Przy projektach do lasera sprawdzamy skalę w mm, geometrię, czerwony kontur 0,01 mm i informację o www.fajnafabryka.pl w pliku SVG.
