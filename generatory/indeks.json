@@ -3358,5 +3358,145 @@
   "description": "Ułóż geometryczną mozaikę z trójkątów skierowanych w górę i w dół. Dopasuj moduł do drewnianej płyty lub ściany.",
   "image": "/generatory/szablony/trojkaty.svg",
   "alias": "Naprzemienne trójkąty do malowania szablony malarskie stencil malowanie"
+ },
+ {
+  "path": "/generatory/scienne/drzewo-zycia-dab/",
+  "title": "Drzewo życia z koroną dębu",
+  "description": "Zamknij rozłożysty pień, korzenie i owalne liście w okrągłej obręczy. Dopasuj liczbę konarów oraz szerokość gałęzi.",
+  "image": "/generatory/scienne/dab.svg",
+  "alias": "Drzewo życia z koroną dębu dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/drzewo-zycia-jablon/",
+  "title": "Owocujące drzewo życia w kole",
+  "description": "Przygotuj drzewo z okrągłymi owocami na krótkich gałęziach. Zmieniaj rozmiar obręczy i liczbę rozwidleń.",
+  "image": "/generatory/scienne/jablon.svg",
+  "alias": "Owocujące drzewo życia w kole dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/drzewo-zycia-wierzba/",
+  "title": "Drzewo życia z gałązkami wierzby",
+  "description": "Wygeneruj wierzbę z pionowo zwisającymi gałązkami i wachlarzem korzeni. Wybierz średnicę obrazu oraz liczbę konarów.",
+  "image": "/generatory/scienne/wierzba.svg",
+  "alias": "Drzewo życia z gałązkami wierzby dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/gorska-gran/",
+  "title": "Górska grań w czterech warstwach",
+  "description": "Ułóż trzy pasma ostrych szczytów na pełnym tle. Ustaw format obrazu, rytm gór, szerokość ramy i położenie słońca.",
+  "image": "/generatory/scienne/tatry.svg",
+  "alias": "Górska grań w czterech warstwach dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/gorskie-jezioro/",
+  "title": "Górskie jezioro z leśnym brzegiem",
+  "description": "Połącz szczyty, równą taflę wody i drzewa na pierwszym planie w czterowarstwowej dekoracji. Wybierz format i gęstość brzegu.",
+  "image": "/generatory/scienne/jezioro.svg",
+  "alias": "Górskie jezioro z leśnym brzegiem dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/kot-geometryczny/",
+  "title": "Ażurowy kot z trójkątnymi uszami",
+  "description": "Przygotuj koci portret z wielokątnych pól. Dopasuj szerokość głowy i grubość mostków między wycięciami.",
+  "image": "/generatory/scienne/kot.svg",
+  "alias": "Ażurowy kot z trójkątnymi uszami dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/latarnia-morska/",
+  "title": "Latarnia morska na tle fal",
+  "description": "Zaprojektuj nadmorski obraz z wieżą, oknem latarni i falami. Przesunięcie słońca na drugą stronę zmienia położenie wieży.",
+  "image": "/generatory/scienne/latarnia.svg",
+  "alias": "Latarnia morska na tle fal dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/lis-geometryczny/",
+  "title": "Geometryczny lis ze sklejki",
+  "description": "Wytnij symetryczny portret lisa z wysokimi uszami i wąskim pyskiem. Zostaw prześwity lub dodaj podkład w kształcie głowy.",
+  "image": "/generatory/scienne/lis.svg",
+  "alias": "Geometryczny lis ze sklejki dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/mandala-koronka/",
+  "title": "Koronkowa mandala z owalami",
+  "description": "Przygotuj trzy koncentryczne pasy owalnych otworów na dwóch tarczach. Zmieniaj średnicę i gęstość koronkowego wzoru.",
+  "image": "/generatory/scienne/koronka.svg",
+  "alias": "Koronkowa mandala z owalami dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/mandala-lotos/",
+  "title": "Mandala lotos z dwóch ażurów i tła",
+  "description": "Zaprojektuj okrągły obraz z dwoma wieńcami płatków lotosu. Wybierz średnicę i liczbę segmentów w każdej warstwie.",
+  "image": "/generatory/scienne/lotos.svg",
+  "alias": "Mandala lotos z dwóch ażurów i tła dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/motyl/",
+  "title": "Geometryczny motyl z ażurowymi skrzydłami",
+  "description": "Stwórz symetryczną dekorację z czterech pól skrzydeł połączonych tułowiem. Wybierz rozpiętość i wariant tła.",
+  "image": "/generatory/scienne/motyl.svg",
+  "alias": "Geometryczny motyl z ażurowymi skrzydłami dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/niedzwiedz/",
+  "title": "Niedźwiedź z geometrycznych płaszczyzn",
+  "description": "Zaprojektuj głowę niedźwiedzia z szerokim nosem i kanciastymi uszami. Zmień rozmiar portretu oraz szerokość łączeń.",
+  "image": "/generatory/scienne/mis.svg",
+  "alias": "Niedźwiedź z geometrycznych płaszczyzn dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/ocean/",
+  "title": "Ocean z warstwowych fal",
+  "description": "Wytnij trzy przesunięte względem siebie linie fal pod tarczą słońca. Ustal częstotliwość grzbietów i wysokość obrazu.",
+  "image": "/generatory/scienne/ocean.svg",
+  "alias": "Ocean z warstwowych fal dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/panorama-miasta/",
+  "title": "Panorama miasta z oknami kamienic",
+  "description": "Złóż miejski pejzaż z trzech rzędów dachów i wyciętych okien na pierwszym planie. Dobierz szerokość zabudowy oraz położenie słońca.",
+  "image": "/generatory/scienne/miasto.svg",
+  "alias": "Panorama miasta z oknami kamienic dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/roza-wiatrow/",
+  "title": "Róża wiatrów z rombowymi grotami",
+  "description": "Wytnij trójwarstwową mandalę z długimi i krótkimi grotami oraz małymi rombami na obwodzie. Dopasuj liczbę kierunków.",
+  "image": "/generatory/scienne/kompas.svg",
+  "alias": "Róża wiatrów z rombowymi grotami dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/slonce-promienie/",
+  "title": "Słoneczna mandala z wachlarzem promieni",
+  "description": "Stwórz dekorację z rozszerzającymi się promieniami wokół okrągłego środka. Dobierz liczbę szczelin i średnicę tarczy.",
+  "image": "/generatory/scienne/slonce.svg",
+  "alias": "Słoneczna mandala z wachlarzem promieni dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/sosnowy-bor/",
+  "title": "Sosnowy bór z trzech planów lasu",
+  "description": "Zaprojektuj leśną panoramę z rzędami iglastych drzew i słońcem. Dobierz proporcje ramki i zagęszczenie lasu.",
+  "image": "/generatory/scienne/bory.svg",
+  "alias": "Sosnowy bór z trzech planów lasu dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/sowa/",
+  "title": "Geometryczna sowa z okrągłymi oczami",
+  "description": "Zbuduj sowę z dużymi otworami oczu i trójkątnym upierzeniem. Ustaw szerokość sylwetki oraz wybierz pełne tło lub ażur.",
+  "image": "/generatory/scienne/sowa.svg",
+  "alias": "Geometryczna sowa z okrągłymi oczami dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/wiadukt/",
+  "title": "Wiadukt z łukami nad doliną",
+  "description": "Rozplanuj przęsła wiaduktu między wzgórzami. Wyznacz szerokość panoramy, wysokość ramki i liczbę łuków.",
+  "image": "/generatory/scienne/most.svg",
+  "alias": "Wiadukt z łukami nad doliną dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/scienne/wydmy/",
+  "title": "Wydmy ze sklejki o falistych krawędziach",
+  "description": "Przygotuj spokojny pejzaż z trzema łagodnymi liniami piasku. Zmieniaj położenie słońca i rozciągnięcie pagórków.",
+  "image": "/generatory/scienne/wydmy.svg",
+  "alias": "Wydmy ze sklejki o falistych krawędziach dekoracje ścienne obrazy sklejka"
  }
 ]

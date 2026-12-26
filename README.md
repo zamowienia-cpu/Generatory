@@ -280,3 +280,9 @@ Po zmianie modeli uruchom `node seo/warsztat.cjs`, a po zmianie opisów w sekcji
 Kategoria `?kategoria=szablony` udostępnia 4 szablony tekstowe i 16 powtarzalnych motywów. Plik `generatory/szablony/wzory.js` korzysta z krojów i mechanizmu łączenia wysp w `napisy/geometria.js`. Efekt malowania przedstawia nominalne otwory, PNG pokazuje rozkrój, a SVG zawiera kompensację kerfu. Tekst użytkownika jest zamieniany na kontury i pomijany w metadanych. Do zachowania naprzemiennego układu przy powtórzeniach dobierz parzystą liczbę rzędów i kolumn.
 
 Miniatury odtworzysz przez `node seo/szablony.cjs`. Po zmianie sekcji `[szablony]` w `seo/projekty.txt` uruchom `python make_seo.py`. Test `python test_szablony.py` z Node.js i Shapely sprawdza zamknięcie ścieżek, format i spójność arkusza po symulacji rzazu. Wytrzymałość mostków wymaga próby na docelowym materiale.
+
+## Dekoracje ścienne
+
+Kategoria `?kategoria=scienne` obejmuje cztery mandale, pięć portretów zwierząt, trzy drzewa życia i osiem pejzaży. `generatory/scienne/obrazy.js` wyprowadza podgląd i rozkrój z tych samych warstw. Wewnętrzne otwory o powierzchni poniżej 2 mm² lub niemieszczące koła o średnicy 0,9 mm są pomijane przed kompensacją rzazu. Kolejność części biegnie od tyłu do przodu. Paleta i rozsunięcie dotyczą podglądu. Grubość obrazu pomija klej, a pliki nie zawierają mocowań ściennych.
+
+Po zmianach odtwórz miniatury przez `node seo/scienne.cjs` i strony przez `python make_seo.py`. Opisy są w sekcji `[scienne]` pliku `seo/projekty.txt`. Test `python test_scienne.py` z Node.js i Shapely sprawdza 80 złożeń, porównując warstwy podglądu z wyeksportowanymi ścieżkami po symulacji rzazu. Nie ocenia odporności sklejki na pękanie ani nośności mocowania.
