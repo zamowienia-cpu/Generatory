@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "width": ["Szerokość (mm)", 40, 350, 0.1],
+    "depth": ["Głębokość (mm)", 8, 320, 0.1],
+    "height": ["Wysokość (mm)", 12, 180, 0.1],
+    "front": ["Wysokość frontu nad dnem (mm)", 15, 140, 0.1],
+    "slot": ["Wycięcie na przewód (mm)", 6, 70, 0.1],
+    "hooks": ["Liczba haczyków", 2, 10, 1],
+    "pitch": ["Rozstaw haczyków (mm)", 18, 50, 0.5],
+    "reach": ["Wysięg użytkowy (mm)", 10, 55, 0.5],
+    "stop": ["Wysokość ogranicznika (mm)", 4, 25, 0.5],
+    "mount": ["Rozstaw śrub (mm)", 12, 450, 0.1],
+    "drill": ["Średnica otworów (mm)", 2, 8, 0.1],
+    "rows": ["Liczba rzędów", 1, 10, 1],
+    "cols": ["Liczba kolumn", 1, 10, 1],
+    "rise": ["Przyrost wysokości (mm)", 4, 35, 0.5],
+    "wall": ["Grubość ścianek i dna (mm)", 2, 6, 0.1]
+  },
+  "models": {
+    "pilot": {"width": 54, "depth": 28, "front": 66, "wall": 3, "mount": 36, "drill": 4.5},
+    "telefon": {"width": 84, "depth": 16, "front": 44, "slot": 24, "wall": 3, "mount": 60, "drill": 4.5},
+    "klucze": {"hooks": 5, "pitch": 30, "reach": 24, "stop": 10, "wall": 4, "mount": 110, "drill": 4},
+    "szuflada": {"width": 170, "depth": 115, "height": 32, "cols": 4, "rows": 3, "wall": 2},
+    "przybornik": {"width": 135, "depth": 105, "height": 42, "cols": 3, "rows": 3, "rise": 24, "wall": 2.4},
+    "dokumenty": {"width": 145, "depth": 108, "height": 68, "rows": 4, "wall": 3}
+  }
+}

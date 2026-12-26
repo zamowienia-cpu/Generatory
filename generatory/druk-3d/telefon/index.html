@@ -1,0 +1,74 @@
+<!doctype html>
+<html data-model="telefon" data-count="" data-family="druk-3d" lang="pl" data-project="ff-generatory">
+<head>
+  <meta charset="utf-8">
+<base href="/generatory/druk-3d/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Uchwyt ścienny na telefon z wycięciem na kabel", "description": "Dopasuj szerokość i głębokość kieszeni do telefonu w etui. Ustaw wycięcie we froncie i dnie, aby przeprowadzić kabel ładowarki.", "url": "https://fajnafabryka.pl/generatory/druk-3d/telefon/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Uchwyt ścienny na telefon z wycięciem na kabel – generator STL</title>
+  <meta name="description" content="Dopasuj szerokość i głębokość kieszeni do telefonu w etui. Ustaw wycięcie we froncie i dnie, aby przeprowadzić kabel ładowarki.">
+  <link rel="canonical" href="https://fajnafabryka.pl/generatory/druk-3d/telefon/">
+  <link rel="stylesheet" href="../katalog.css?v=9">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="bryly.js"></script>
+<script defer src="organizacja.js"></script>
+<script defer src="pokrywy.js?v=2"></script>
+<style>
+.paper{align-self:start;position:sticky;top:10px;gap:12px}
+#scene{width:100%}canvas{width:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px;width:auto}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+output{flex-direction:column;gap:5px;line-height:1.45}form p,.paper p{font-size:14px;line-height:1.5;margin:6px 0}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:5px}}
+</style></head>
+<body>
+<header>
+  <nav aria-label="Fajna Fabryka">
+    <a class="brand" href="../"><img src="../logo.svg" alt="" width="34" height="48">Fajna Fabryka</a>
+    <a href="./">Druk 3D <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+  </nav>
+</header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+  <h1>Uchwyt ścienny na telefon z wycięciem na kabel</h1>
+  <p>Dopasuj szerokość i głębokość kieszeni do telefonu w etui. Ustaw wycięcie we froncie i dnie, aby przeprowadzić kabel ładowarki.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label>Szerokość kieszeni (mm)<input type="number" name="width" value="84" min="40" max="350" step="0.1" required></label>
+<label>Głębokość kieszeni (mm)<input type="number" name="depth" value="16" min="8" max="320" step="0.1" required></label>
+<label>Wysokość frontu nad dnem (mm)<input type="number" name="front" value="44" min="15" max="140" step="0.1" required></label>
+<label>Wycięcie na przewód (mm)<input type="number" name="slot" value="24" min="6" max="70" step="0.1" required></label>
+<label>Grubość ścianek i dna (mm)<input type="number" name="wall" value="3" min="2" max="6" step="0.1" required></label>
+<label>Rozstaw śrub (mm)<input type="number" name="mount" value="60" min="12" max="450" step="0.1" required></label>
+<label>Średnica otworów (mm)<input type="number" name="drill" value="4.5" min="2" max="8" step="0.1" required></label>
+<button type="button" class="primary export" data-part="body" disabled>Pobierz STL</button>
+</form>
+<div class="paper">
+<div class="views"><button id="open" aria-pressed="true">Widok 3D</button><button id="closed" aria-pressed="false">Od frontu</button></div>
+<div id="scene"><canvas width="1000" height="570" tabindex="0" aria-label="Podgląd 3D. Obróć, przeciągając lub używając strzałek."></canvas></div>
+<p>Przeciągnij model lub użyj strzałek, aby go obrócić.</p>
+<output id="status" aria-live="polite"></output>
+</div></div>
+<section class="guide project-help">
+<h2>Jak przygotować model do druku?</h2>
+<p>Zmierz urządzenie w etui. Sprawdź położenie gniazda, szerokość wtyczki oraz miejsce potrzebne do łagodnego zgięcia przewodu. Zostaw zapas na łby śrub. Przymierz wydruk nad miękkim podłożem przed montażem.</p>
+<h3>Czy przewód trzeba przeciągać przez otwór od spodu?</h3>
+<p>Wycięcie jest otwarte od przodu i biegnie przez całe dno kieszeni. Możesz wsunąć przewód bokiem. Szczelina jest wyśrodkowana, więc sprawdź zgodność z położeniem gniazda.</p>
+</section>
+<section class="guide">
+<h2>Przygotowanie pliku do druku</h2>
+<p>Wymiary w podglądzie podajemy jako szerokość × głębokość × wysokość. Pobierz STL i wczytaj go do slicera w milimetrach bez skalowania. Sprawdź obrys stołu, podgląd warstw i miejsca wymagające podpór. Zmierz pierwszy wydruk i w razie potrzeby skoryguj wymiary projektu.</p>
+<div id="montaz"><p>Otwory przelotowe są w górnym pasie, 11 mm od górnej krawędzi. Przed wierceniem zmierz rozstaw na wydruku. Dobierz mocowania do podłoża i upewnij się, że za ścianą nie ma przewodów ani rur. Projekt służy do lekkich przedmiotów. Nośność zależy od wydruku i sposobu montażu.</p></div>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/druk-3d/klucze/">Wieszak ścienny na klucze z regulowanym rozstawem</a></li><li><a href="/generatory/druk-3d/szuflada/">Organizer do szuflady z przegródkami na wymiar</a></li><li><a href="/generatory/druk-3d/przybornik/">Stopniowany przybornik na biurko do druku 3D</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script defer src="../visits.js"></script>
+<script type="application/json" id="project-routes">{"stl":"/generatory/druk-3d/pudelko/","nasuwana":"/generatory/druk-3d/nasuwana/","zatrzask":"/generatory/druk-3d/zatrzask/","gwint":"/generatory/druk-3d/gwint/","pilot":"/generatory/druk-3d/pilot/","telefon":"/generatory/druk-3d/telefon/","klucze":"/generatory/druk-3d/klucze/","szuflada":"/generatory/druk-3d/szuflada/","przybornik":"/generatory/druk-3d/przybornik/","dokumenty":"/generatory/druk-3d/dokumenty/"}</script>
+<script defer src="/generatory/projekty.js"></script>
+</body></html>

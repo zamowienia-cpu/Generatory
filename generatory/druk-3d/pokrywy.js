@@ -1,6 +1,7 @@
 'use strict'
 const $=s=>document.querySelector(s)
 const form=$('form'),canvas=$('canvas'),kind=document.documentElement.dataset.model
+const single=typeof storage==='function'
 let model,angle=.58,elevation=.54,closed=false,frame=0
 for(const group of form.querySelectorAll('[data-kinds]')){
  group.hidden=!group.dataset.kinds.split(' ').includes(kind)
@@ -17,7 +18,7 @@ function draw(){
  const {body,lid,h,lidW,lidD,wall}=model
  const project=([x,y,z])=>[-c*x+s*y,v*(s*x+c*y)-u*z,u*(s*x+c*y)+v*z]
  // Camera looks along the positive depth axis, with screen y pointing down.
- const meshes=[body,lid].map((faces,i)=>{
+ const meshes=(single?[body]:[body,lid]).map((faces,i)=>{
    const points=new Map()
    let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity
    for(const face of faces)for(const p of face)if(!points.has(p)){
@@ -28,7 +29,7 @@ function draw(){
    }
    return {faces,points,left,top,right,bottom}
  })
- if(!closed){
+ if(!single&&!closed){
    const shift=meshes[0].right-meshes[1].left+Math.max(lidW,lidD)*.09
    for(const q of meshes[1].points.values())q[0]+=shift
    meshes[1].left+=shift;meshes[1].right+=shift
@@ -37,7 +38,7 @@ function draw(){
  const top=Math.min(...meshes.map(m=>m.top)),bottom=Math.max(...meshes.map(m=>m.bottom))
  const scale=.9*Math.min(W/(right-left),H/(bottom-top))
  meshes.forEach(({points,faces},index)=>{
-   const color=index?[89,181,173]:[255,191,99]
+   const color=index||model.mounted?[89,181,173]:[255,191,99]
    for(const p of points.values()){
      p[0]=(p[0]-(right+left)/2)*scale+W/2
      p[1]=(p[1]-(top+bottom)/2)*scale+H/2
@@ -69,14 +70,18 @@ function render(){
  const status=$('#status')
  try{
    const invalid=form.querySelector('input:invalid')
-   if(invalid)throw Error('Sprawdź zakres pola „'+invalid.parentElement.firstChild.textContent.trim()+'” od '+invalid.min+' do '+invalid.max+' mm.')
+   if(invalid)throw Error('Sprawdź zakres pola „'+invalid.parentElement.firstChild.textContent.trim()+'” od '+invalid.min+' do '+invalid.max+'.')
    const p={kind}
    for(const el of form.querySelectorAll('input:enabled'))p[el.name]=el.valueAsNumber
-   model={...shells(p),wall:p.wall}
+   model=single?storage(p):{...shells(p),wall:p.wall}
    const size=(...a)=>a.map(n=>+n.toFixed(2)).join(' × ')+' mm'
    const {w,d,h,lidW,lidD,lidH}=model
-   const inner=kind==='nasuwana'?size(w-2*p.wall,d-2*p.wall,h-p.wall):'Ø '+size(p.diameter-2*p.wall,h-p.wall)
-   status.innerHTML='<strong>Wnętrze · '+inner+'</strong><span>Korpus · '+size(w,d,h)+'</span><span>Pokrywka · '+size(lidW,lidD,lidH)+'</span><span>Po zamknięciu · '+size(lidW,lidD,h+p.wall)+'</span>'
+   if(single){
+     status.innerHTML='<strong>Wymiary · '+size(w,d,h)+'</strong><span>'+model.info+'</span>'
+   }else{
+     const inner=kind==='nasuwana'?size(w-2*p.wall,d-2*p.wall,h-p.wall):'Ø '+size(p.diameter-2*p.wall,h-p.wall)
+     status.innerHTML='<strong>Wnętrze · '+inner+'</strong><span>Korpus · '+size(w,d,h)+'</span><span>Pokrywka · '+size(lidW,lidD,lidH)+'</span><span>Po zamknięciu · '+size(lidW,lidD,h+p.wall)+'</span>'
+   }
  }catch(e){model=null;status.textContent=e.message}
  status.classList.toggle('error',!model)
  for(const b of document.querySelectorAll('.export'))b.disabled=!model
@@ -87,22 +92,30 @@ for(const button of document.querySelectorAll('[data-part]'))button.onclick=()=>
  if(!model)return
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([binarySTL(model[key])],{type:'model/stl'}))
- a.download=kind+'-'+(key==='lid'?'pokrywka':'korpus')+'.stl'
+ a.download=single?kind+'.stl':kind+'-'+(key==='lid'?'pokrywka':'korpus')+'.stl'
  a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function view(value){
  closed=value
+ if(single){
+   angle=value?0:.58
+   elevation=value?(form.elements.mount?0:Math.PI/2):.54
+ }
  $('#open').setAttribute('aria-pressed',!closed)
  $('#closed').setAttribute('aria-pressed',closed)
  redraw()
 }
 $('#open').onclick=()=>view(false)
 $('#closed').onclick=()=>view(true)
+function freeView(){
+ if(single)for(const button of document.querySelectorAll('.views button'))button.setAttribute('aria-pressed',false)
+}
 let last
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]}
 canvas.onpointermove=e=>{
  if(!canvas.hasPointerCapture(e.pointerId))return
+ freeView()
  angle-=(e.clientX-last[0])*.012
  elevation=Math.min(1.55,Math.max(-1.55,elevation+(e.clientY-last[1])*.012))
  last=[e.clientX,e.clientY]
@@ -111,6 +124,7 @@ canvas.onpointermove=e=>{
 canvas.onkeydown=e=>{
  if(!e.key.startsWith('Arrow'))return
  e.preventDefault()
+ freeView()
  angle-=(e.key==='ArrowRight')*.15-(e.key==='ArrowLeft')*.15
  elevation=Math.min(1.55,Math.max(-1.55,elevation+(e.key==='ArrowUp')*.15-(e.key==='ArrowDown')*.15))
  redraw()

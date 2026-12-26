@@ -125,6 +125,22 @@ def render(family,template,item,index):
     target.parent.mkdir(exist_ok=True)
     target.write_text(doc)
 
+def storage_template(key):
+    source=(base/'seo/organizacja.html').read_text()
+    settings=json.loads((base/'seo/organizacja.json').read_text())
+    fields=[]
+    for field,value in settings['models'][key].items():
+        name,lo,hi,step=settings['fields'][field]
+        if field=='height' and key=='przybornik':
+            name='Wysokość przodu (mm)'
+        if key in ('pilot','telefon') and field in ('width','depth'):
+            name=name.replace(' (mm)',' kieszeni (mm)')
+        fields.append(f'<label>{name}<input type="number" name="{field}" value="{value}" min="{lo}" max="{hi}" step="{step}" required></label>')
+    mounted='mount' in settings['models'][key]
+    if not mounted:
+        source=re.sub('<div id="montaz">.*?</div>', '',source)
+    return source.replace('<div id="parameters"></div>', '\n'.join(fields)).replace('>Rzut<','>Od frontu<' if mounted else '>Z góry<')
+
 sources={}
 for family in groups:
     if family=='druk-3d':
@@ -144,7 +160,10 @@ for family,items in groups.items():
     for index,item in enumerate(items):
         source=template
         if family=='druk-3d' and item[0]!='stl':
-            source=(base/'seo/pokrywy.html').read_text()
+            if item[0] in ('nasuwana','zatrzask','gwint'):
+                source=(base/'seo/pokrywy.html').read_text()
+            else:
+                source=storage_template(item[0])
         render(family,source.replace('</body>',routing(family)+'\n</body>'),item,index)
 
 for slug,title,how,q,a in rows('porady.txt'):

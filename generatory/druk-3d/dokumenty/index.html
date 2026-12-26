@@ -1,0 +1,72 @@
+<!doctype html>
+<html data-model="dokumenty" data-count="" data-family="druk-3d" lang="pl" data-project="ff-generatory">
+<head>
+  <meta charset="utf-8">
+<base href="/generatory/druk-3d/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Stojak na dokumenty, koperty i kartki do druku 3D", "description": "Zaprojektuj stojak z pionowymi przegrodami i niskimi bokami. Ustaw liczbę szczelin oraz ich szerokość przez zmianę głębokości podstawy.", "url": "https://fajnafabryka.pl/generatory/druk-3d/dokumenty/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Stojak na dokumenty, koperty i kartki do druku 3D – generator STL</title>
+  <meta name="description" content="Zaprojektuj stojak z pionowymi przegrodami i niskimi bokami. Ustaw liczbę szczelin oraz ich szerokość przez zmianę głębokości podstawy.">
+  <link rel="canonical" href="https://fajnafabryka.pl/generatory/druk-3d/dokumenty/">
+  <link rel="stylesheet" href="../katalog.css?v=9">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="bryly.js"></script>
+<script defer src="organizacja.js"></script>
+<script defer src="pokrywy.js?v=2"></script>
+<style>
+.paper{align-self:start;position:sticky;top:10px;gap:12px}
+#scene{width:100%}canvas{width:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px;width:auto}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+output{flex-direction:column;gap:5px;line-height:1.45}form p,.paper p{font-size:14px;line-height:1.5;margin:6px 0}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:5px}}
+</style></head>
+<body>
+<header>
+  <nav aria-label="Fajna Fabryka">
+    <a class="brand" href="../"><img src="../logo.svg" alt="" width="34" height="48">Fajna Fabryka</a>
+    <a href="./">Druk 3D <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+  </nav>
+</header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+  <h1>Stojak na dokumenty, koperty i kartki do druku 3D</h1>
+  <p>Zaprojektuj stojak z pionowymi przegrodami i niskimi bokami. Ustaw liczbę szczelin oraz ich szerokość przez zmianę głębokości podstawy.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label>Szerokość (mm)<input type="number" name="width" value="145" min="40" max="350" step="0.1" required></label>
+<label>Głębokość (mm)<input type="number" name="depth" value="108" min="8" max="320" step="0.1" required></label>
+<label>Wysokość (mm)<input type="number" name="height" value="68" min="12" max="180" step="0.1" required></label>
+<label>Liczba rzędów<input type="number" name="rows" value="4" min="1" max="10" step="1" required></label>
+<label>Grubość ścianek i dna (mm)<input type="number" name="wall" value="3" min="2" max="6" step="0.1" required></label>
+<button type="button" class="primary export" data-part="body" disabled>Pobierz STL</button>
+</form>
+<div class="paper">
+<div class="views"><button id="open" aria-pressed="true">Widok 3D</button><button id="closed" aria-pressed="false">Z góry</button></div>
+<div id="scene"><canvas width="1000" height="570" tabindex="0" aria-label="Podgląd 3D. Obróć, przeciągając lub używając strzałek."></canvas></div>
+<p>Przeciągnij model lub użyj strzałek, aby go obrócić.</p>
+<output id="status" aria-live="polite"></output>
+</div></div>
+<section class="guide project-help">
+<h2>Jak przygotować model do druku?</h2>
+<p>Zmierz grubość najgrubszego pakietu i dodaj zapas na swobodne wyjmowanie. Dopasuj szerokość stojaka do dolnej krawędzi kopert. Przy dużych arkuszach zwiększ wysokość przegród i sprawdź stabilność stojaka z dokumentami tylko w skrajnym rzędzie.</p>
+<h3>Jak dobrać głębokość stojaka dla czterech szczelin?</h3>
+<p>Dodaj szerokości czterech szczelin i grubość pięciu ścianek. Dla szczelin 20 mm i ścianek 3 mm potrzebujesz głębokości 95 mm. Niskie boczne listwy ograniczają przesuwanie dolnych krawędzi kartek.</p>
+</section>
+<section class="guide">
+<h2>Przygotowanie pliku do druku</h2>
+<p>Wymiary w podglądzie podajemy jako szerokość × głębokość × wysokość. Pobierz STL i wczytaj go do slicera w milimetrach bez skalowania. Sprawdź obrys stołu, podgląd warstw i miejsca wymagające podpór. Zmierz pierwszy wydruk i w razie potrzeby skoryguj wymiary projektu.</p>
+
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/druk-3d/pudelko/">Otwarte pudełko do druku 3D</a></li><li><a href="/generatory/druk-3d/nasuwana/">Pudełko 3D z nasuwaną pokrywką</a></li><li><a href="/generatory/druk-3d/zatrzask/">Okrągłe pudełko 3D z zatrzaskiem</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script defer src="../visits.js"></script>
+<script type="application/json" id="project-routes">{"stl":"/generatory/druk-3d/pudelko/","nasuwana":"/generatory/druk-3d/nasuwana/","zatrzask":"/generatory/druk-3d/zatrzask/","gwint":"/generatory/druk-3d/gwint/","pilot":"/generatory/druk-3d/pilot/","telefon":"/generatory/druk-3d/telefon/","klucze":"/generatory/druk-3d/klucze/","szuflada":"/generatory/druk-3d/szuflada/","przybornik":"/generatory/druk-3d/przybornik/","dokumenty":"/generatory/druk-3d/dokumenty/"}</script>
+<script defer src="/generatory/projekty.js"></script>
+</body></html>

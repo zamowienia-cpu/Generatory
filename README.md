@@ -205,3 +205,10 @@ Projekty w dziale `druk-3d` wykorzystują `bryly.js` do budowy dwóch zamknięty
 - `node test_bryly.js` sprawdza zamknięcie i orientację siatek oraz wysokości po serializacji do STL.
 - `python test_pokrywy.py` sprawdza podgląd i pobieranie plików w Chromium z Playwright.
 - `python test_pasowanie.py` uruchamia test siatek i kontroluje przenikanie brył, w tym wkręcanie pokrywy. Wymaga numpy, trimesh i manifold3d. Symulacja geometryczna nie uwzględnia odkształcenia tworzywa ani tolerancji drukarki.
+
+## Uchwyty ścienne i organizery 3D
+
+Parametry sześciu modeli są w `seo/organizacja.json`. Po zmianie szablonu lub ustawień uruchom `python make_seo.py`. Silnik `generatory/druk-3d/organizacja.js` generuje zewnętrzne powierzchnie połączonych ścian i wykonuje dwa przelotowe otwory w uchwytach. Do kieszeni podaje się wymiary wewnętrzne, a do wkładów biurkowych wymiary zewnętrzne. Nośność uchwytów wymaga prób fizycznych.
+
+- `node test_organizacja.js` sprawdza zamknięcie siatek STL, wymiary, średnice i rozstaw otworów dla 18 konfiguracji.
+- `python test_organizacja.py` sprawdza podglądy, zmianę wymiarów i eksport w Chromium z Playwright.

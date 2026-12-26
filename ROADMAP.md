@@ -36,7 +36,8 @@ Plan obejmuje 231 projektów laserowych w 15 kategoriach, sześć narzędzi i dz
 
 - [x] [Pudełka z zatrzaskami](https://fajnafabryka.pl/generatory/druk-3d/zatrzask/)
 - [x] [Pudełka z gwintowaną pokrywką](https://fajnafabryka.pl/generatory/druk-3d/gwint/)
-- [ ] Uchwyty ścienne
+- [x] [Uchwyty ścienne](https://fajnafabryka.pl/generatory/druk-3d/#uchwyty) (3)
+- [x] [Organizery do druku 3D](https://fajnafabryka.pl/generatory/druk-3d/#organizery) (3)
 - [ ] Doniczki geometryczne
 - [ ] Breloki z imieniem
 - [ ] Przestrzenne litery i napisy

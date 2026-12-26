@@ -1,0 +1,74 @@
+<!doctype html>
+<html data-model="klucze" data-count="" data-family="druk-3d" lang="pl" data-project="ff-generatory">
+<head>
+  <meta charset="utf-8">
+<base href="/generatory/druk-3d/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wieszak ścienny na klucze z regulowanym rozstawem", "description": "Wygeneruj listwę z 2 do 10 haczykami na klucze. Dobierz odstępy, wysięg i wysokość końcówek, które zatrzymują kółka breloków.", "url": "https://fajnafabryka.pl/generatory/druk-3d/klucze/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Wieszak ścienny na klucze z regulowanym rozstawem – generator STL</title>
+  <meta name="description" content="Wygeneruj listwę z 2 do 10 haczykami na klucze. Dobierz odstępy, wysięg i wysokość końcówek, które zatrzymują kółka breloków.">
+  <link rel="canonical" href="https://fajnafabryka.pl/generatory/druk-3d/klucze/">
+  <link rel="stylesheet" href="../katalog.css?v=9">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="bryly.js"></script>
+<script defer src="organizacja.js"></script>
+<script defer src="pokrywy.js?v=2"></script>
+<style>
+.paper{align-self:start;position:sticky;top:10px;gap:12px}
+#scene{width:100%}canvas{width:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px;width:auto}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+output{flex-direction:column;gap:5px;line-height:1.45}form p,.paper p{font-size:14px;line-height:1.5;margin:6px 0}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:5px}}
+</style></head>
+<body>
+<header>
+  <nav aria-label="Fajna Fabryka">
+    <a class="brand" href="../"><img src="../logo.svg" alt="" width="34" height="48">Fajna Fabryka</a>
+    <a href="./">Druk 3D <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+  </nav>
+</header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+  <h1>Wieszak ścienny na klucze z regulowanym rozstawem</h1>
+  <p>Wygeneruj listwę z 2 do 10 haczykami na klucze. Dobierz odstępy, wysięg i wysokość końcówek, które zatrzymują kółka breloków.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label>Liczba haczyków<input type="number" name="hooks" value="5" min="2" max="10" step="1" required></label>
+<label>Rozstaw haczyków (mm)<input type="number" name="pitch" value="30" min="18" max="50" step="0.5" required></label>
+<label>Wysięg użytkowy (mm)<input type="number" name="reach" value="24" min="10" max="55" step="0.5" required></label>
+<label>Wysokość ogranicznika (mm)<input type="number" name="stop" value="10" min="4" max="25" step="0.5" required></label>
+<label>Grubość ścianek i dna (mm)<input type="number" name="wall" value="4" min="2" max="6" step="0.1" required></label>
+<label>Rozstaw śrub (mm)<input type="number" name="mount" value="110" min="12" max="450" step="0.1" required></label>
+<label>Średnica otworów (mm)<input type="number" name="drill" value="4" min="2" max="8" step="0.1" required></label>
+<button type="button" class="primary export" data-part="body" disabled>Pobierz STL</button>
+</form>
+<div class="paper">
+<div class="views"><button id="open" aria-pressed="true">Widok 3D</button><button id="closed" aria-pressed="false">Od frontu</button></div>
+<div id="scene"><canvas width="1000" height="570" tabindex="0" aria-label="Podgląd 3D. Obróć, przeciągając lub używając strzałek."></canvas></div>
+<p>Przeciągnij model lub użyj strzałek, aby go obrócić.</p>
+<output id="status" aria-live="polite"></output>
+</div></div>
+<section class="guide project-help">
+<h2>Jak przygotować model do druku?</h2>
+<p>Rozłóż pęki kluczy obok siebie i zmierz potrzebną odległość między środkami kółek. Szerokość haczyka odpowiada dwóm grubościom ścianki. Sprawdź, czy kółko przejdzie nad ogranicznikiem oraz czy po obu stronach wieszaka jest miejsce na breloki.</p>
+<h3>Jak obliczyć długość listwy na klucze?</h3>
+<p>Liczbę haczyków pomnóż przez rozstaw. Przy pięciu haczykach co 30 mm listwa ma 150 mm. Pierwszy i ostatni haczyk są odsunięte od końców o połowę rozstawu.</p>
+</section>
+<section class="guide">
+<h2>Przygotowanie pliku do druku</h2>
+<p>Wymiary w podglądzie podajemy jako szerokość × głębokość × wysokość. Pobierz STL i wczytaj go do slicera w milimetrach bez skalowania. Sprawdź obrys stołu, podgląd warstw i miejsca wymagające podpór. Zmierz pierwszy wydruk i w razie potrzeby skoryguj wymiary projektu.</p>
+<div id="montaz"><p>Otwory przelotowe są w górnym pasie, 11 mm od górnej krawędzi. Przed wierceniem zmierz rozstaw na wydruku. Dobierz mocowania do podłoża i upewnij się, że za ścianą nie ma przewodów ani rur. Projekt służy do lekkich przedmiotów. Nośność zależy od wydruku i sposobu montażu.</p></div>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/druk-3d/szuflada/">Organizer do szuflady z przegródkami na wymiar</a></li><li><a href="/generatory/druk-3d/przybornik/">Stopniowany przybornik na biurko do druku 3D</a></li><li><a href="/generatory/druk-3d/dokumenty/">Stojak na dokumenty, koperty i kartki do druku 3D</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><script defer src="../visits.js"></script>
+<script type="application/json" id="project-routes">{"stl":"/generatory/druk-3d/pudelko/","nasuwana":"/generatory/druk-3d/nasuwana/","zatrzask":"/generatory/druk-3d/zatrzask/","gwint":"/generatory/druk-3d/gwint/","pilot":"/generatory/druk-3d/pilot/","telefon":"/generatory/druk-3d/telefon/","klucze":"/generatory/druk-3d/klucze/","szuflada":"/generatory/druk-3d/szuflada/","przybornik":"/generatory/druk-3d/przybornik/","dokumenty":"/generatory/druk-3d/dokumenty/"}</script>
+<script defer src="/generatory/projekty.js"></script>
+</body></html>
