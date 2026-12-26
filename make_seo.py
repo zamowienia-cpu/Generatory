@@ -80,7 +80,7 @@ def related(family,items):
 
 def routing(family):
     config=json.dumps(routes[family],ensure_ascii=False,separators=(',',':'))
-    version={"prezenty":"?v=21","meble":"?v=20","mechanizmy":"?v=19","edukacja":"?v=18","modele":"?v=17","techniczne":"?v=16","kartony":"?v=15","ogrod":"?v=14","planszowe":"?v=13","dekoracje":"?v=12","slub":"?v=11","swieta":"?v=10","organizery":"?v=9","ekspozytory":"?v=8","stojaki":"?v=7","azury":"?v=6","lampy":"?v=5","napisy":"?v=4","regaly":"?v=3","butelki":"?v=3"}.get(family,"")
+    version={"warsztat":"?v=22","prezenty":"?v=21","meble":"?v=20","mechanizmy":"?v=19","edukacja":"?v=18","modele":"?v=17","techniczne":"?v=16","kartony":"?v=15","ogrod":"?v=14","planszowe":"?v=13","dekoracje":"?v=12","slub":"?v=11","swieta":"?v=10","organizery":"?v=9","ekspozytory":"?v=8","stojaki":"?v=7","azury":"?v=6","lampy":"?v=5","napisy":"?v=4","regaly":"?v=3","butelki":"?v=3"}.get(family,"")
     return f'<script type="application/json" id="project-routes">{config}</script>\n<script defer src="/generatory/projekty.js{version}"></script>'
 
 def render(family,template,item,index):
@@ -105,6 +105,7 @@ def render(family,template,item,index):
         if key=='stl':
             doc=doc.replace('href="../?kategoria=boxes"','href="../druk-3d/"').replace('← Pudełka ze sklejki','← Druk 3D')
     title='Jak przygotować układankę do cięcia?' if count else 'Jak przygotować model do druku?' if family=='druk-3d' else 'Przygotowanie i montaż'
+    if family=="warsztat":title="Przygotowanie stanowiska i montaż"
     if family=="prezenty":title="Montaż opakowania"
     if family=="meble":title="Montaż miniatury"
     if family=="mechanizmy":title="Montaż i zasada działania"
@@ -228,12 +229,13 @@ def section(family,title,description,link,category=None):
 <div class="projects">'''+''.join(cards)+'</div></section>'
 
 education=section('edukacja','Zabawki edukacyjne','20 projektów do zajęć z dorosłym. Małe części grożą zadławieniem. Nie dla dzieci poniżej 3 lat.','Wybierz pomoc edukacyjną')
+workshop_tools=section('warsztat','Organizacja warsztatu','25 projektów do przechowywania narzędzi, osprzętu i drobnych części.','Wybierz organizer')
 gifts=section('prezenty','Opakowania prezentowe','20 projektów ze sklejki z opcjonalną dedykacją do grawerowania.','Wybierz opakowanie','opakowania')
 furniture=section('meble','Meble miniaturowe','20 mebli do domku dla lalek w skalach od 1:6 do 1:24.','Wybierz mebel')
 mechanics=section('mechanizmy','Mechanizmy drewniane','15 modeli do ręcznego badania ruchu. Przesuń suwak kąta, aby sprawdzić położenie części.','Wybierz mechanizm')
 anchor='<section class="collection">\n    <h2 id="planszowe">'
 assert anchor in html
-sections={'education':education,'mechanics':mechanics,'furniture':furniture,'gifts':gifts}
+sections={'education':education,'mechanics':mechanics,'furniture':furniture,'gifts':gifts,'workshop-tools':workshop_tools}
 for marker in sections:
     html=update(html,marker)
 html=html.replace(anchor,''.join(marked(key,value) for key,value in sections.items())+anchor,1)
@@ -290,6 +292,8 @@ for path in order:
         title=unescape(re.sub('<[^>]+>','',re.search(r'<h1[^>]*>(.*?)</h1>',clean,re.S)[1])).strip()
         description=unescape(re.search(r'<meta name="description" content="([^"]+)"',clean)[1])
         img,alias=cards.get(url,(url+'mini.svg',''))
+        if path.startswith('warsztat/'):
+            alias+=' organizacja warsztatu sklejka narzędzia'
         if path.startswith('prezenty/'):
             alias+=' opakowania prezentowe prezenty sklejka dedykacja'
         if path.startswith('meble/'):

@@ -1,5 +1,5 @@
 // Orthographic projection. Draw panels behind each other before drawing their visible faces.
-function panelView({p,dims,scene}){
+function panelView({p,dims,scene,light=false}){
  const factor=1+Number(p.explode||0)/100
  const blocks=scene.map(o=>({...o,lo:o.origin.map((v,i)=>(v+o.size[i]/2)*factor-o.size[i]/2)}))
  const corners=blocks.flatMap(o=>seq(8,i=>o.lo.map((v,j)=>v+((i>>j)&1)*o.size[j])))
@@ -33,7 +33,7 @@ function panelView({p,dims,scene}){
    ]
    for(const [i,[name,width,height,map,delta]] of faces.entries()){
      const openings=name===axis?holes.map(q=>q.map(map)):[]
-     for(const q of openings){
+     if(!light)for(const q of openings){
        const rear=q.map(pt=>pt.map((v,j)=>v+delta[j]))
        for(let j=0;j<q.length;j++)content+=face([q.at(j-1),q[j],rear[j],rear.at(j-1)],shades[1])
      }

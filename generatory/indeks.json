@@ -3043,5 +3043,180 @@
   "description": "Rozdziel główny prezent od trzech mniejszych niespodzianek. Ustaw wielkość głównej komory w zestawie z wiekiem.",
   "image": "/generatory/prezenty/duet.svg",
   "alias": "Pudełko na upominek i drobne dodatki opakowania prezentowe prezenty sklejka dedykacja"
+ },
+ {
+  "path": "/generatory/warsztat/bity/",
+  "title": "Kaseta na bity sześciokątne",
+  "description": "Rozmieść końcówki w numerowanych rzędach. Dobierz rozmiar sześciokąta między płaskimi ściankami i liczbę warstw sklejki.",
+  "image": "/generatory/warsztat/bity.svg",
+  "alias": "Kaseta na bity sześciokątne organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/farby/",
+  "title": "Schodkowy stojak na farby modelarskie",
+  "description": "Zbuduj dwa poziomy na buteleczki z farbą. Dopasuj liczbę miejsc, średnicę i wysokość stopnia.",
+  "image": "/generatory/warsztat/farby.svg",
+  "alias": "Schodkowy stojak na farby modelarskie organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/frezy/",
+  "title": "Stojak na frezy i końcówki miniszlifierki",
+  "description": "Wygeneruj niski stojak z dwoma poziomami prowadzenia i przesuniętymi rzędami otworów na jednakowe trzpienie.",
+  "image": "/generatory/warsztat/frezy.svg",
+  "alias": "Stojak na frezy i końcówki miniszlifierki organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/imbusy/",
+  "title": "Stojak na klucze imbusowe z opisami",
+  "description": "Wytnij dwa poziomy sześciokątnych prowadnic do kluczy typu L. Dobierz pierwszy rozmiar, krok i odstęp osi.",
+  "image": "/generatory/warsztat/imbusy.svg",
+  "alias": "Stojak na klucze imbusowe z opisami organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/krazki-scierne/",
+  "title": "Segregator na krążki ścierne",
+  "description": "Dobierz średnicę tarcz i liczbę przegród na gradacje papieru. Niski próg z przodu ułatwia wyjmowanie krążków.",
+  "image": "/generatory/warsztat/krazki.svg",
+  "alias": "Segregator na krążki ścierne organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/markery/",
+  "title": "Poziomy stojak na markery warsztatowe",
+  "description": "Ułóż pisaki w poziomie w dwóch pionowych płytach z dopasowanymi otworami. Ustaw odległość podpór i liczbę poziomów.",
+  "image": "/generatory/warsztat/markery.svg",
+  "alias": "Poziomy stojak na markery warsztatowe organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/nasadki/",
+  "title": "Wkład do szuflady na nasadki",
+  "description": "Zaprojektuj szereg okrągłych gniazd o rosnącej średnicy zewnętrznej. Dobierz głębokość przez liczbę płyt na spodzie.",
+  "image": "/generatory/warsztat/nasadki.svg",
+  "alias": "Wkład do szuflady na nasadki organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/nosidlo/",
+  "title": "Nosidło na przybory warsztatowe",
+  "description": "Przygotuj dwustronny przybornik z wysoką przegrodą i owalnym uchwytem. Dobierz liczbę kieszeni po obu stronach.",
+  "image": "/generatory/warsztat/nosidlo.svg",
+  "alias": "Nosidło na przybory warsztatowe organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/opaski-zaciskowe/",
+  "title": "Stopniowany pojemnik na opaski zaciskowe",
+  "description": "Utwórz szereg kieszeni o rosnącej wysokości. Rozdziel opaski kablowe według długości bez przycinania ich do wspólnego formatu.",
+  "image": "/generatory/warsztat/opaski.svg",
+  "alias": "Stopniowany pojemnik na opaski zaciskowe organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/papier-scierny/",
+  "title": "Poziomy sortownik arkuszy ściernych",
+  "description": "Wybierz format papieru i liczbę poziomych szczelin. Oddziel kolejne gradacje cienkimi półkami ze sklejki.",
+  "image": "/generatory/warsztat/arkusze.svg",
+  "alias": "Poziomy sortownik arkuszy ściernych organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/pedzle/",
+  "title": "Stacja na pędzle i kubeczek",
+  "description": "Połącz rząd gniazd na pędzle z dużym otworem na wyjmowany kubek. Ustal średnicę pojemnika i trzonków.",
+  "image": "/generatory/warsztat/pedzle.svg",
+  "alias": "Stacja na pędzle i kubeczek organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/pilniki/",
+  "title": "Stojak na pilniki płaskie",
+  "description": "Ustaw przekrój prostokątnego gniazda i wysokość dwóch prowadnic utrzymujących pilniki w pionie.",
+  "image": "/generatory/warsztat/pilniki.svg",
+  "alias": "Stojak na pilniki płaskie organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/plytki-pcb/",
+  "title": "Stojak serwisowy na płytki PCB",
+  "description": "Wytnij dwa grzebienie z równoległymi szczelinami do pionowego odkładania niepodłączonych płytek drukowanych.",
+  "image": "/generatory/warsztat/pcb.svg",
+  "alias": "Stojak serwisowy na płytki PCB organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/przewody/",
+  "title": "Panel na zwinięte przewody z rzepami",
+  "description": "Rozmieść pary szczelin na paski rzepowe do przypinania przewodów. Ustaw liczbę kolumn, rzędów i szerokość pasków.",
+  "image": "/generatory/warsztat/kable.svg",
+  "alias": "Panel na zwinięte przewody z rzepami organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/sloiczki/",
+  "title": "Półka ścienna na słoiczki z drobnicą",
+  "description": "Dopasuj średnicę otworów i liczbę lekkich pojemników na wkręty. Dno półki podpiera każdy słoiczek.",
+  "image": "/generatory/warsztat/sloiki.svg",
+  "alias": "Półka ścienna na słoiczki z drobnicą organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/sruby-i-nakretki/",
+  "title": "Tacka na pary śrub i nakrętek",
+  "description": "Zorganizuj dwa rzędy części według gwintów metrycznych. Wygraweruj oznaczenia M na przedniej listwie.",
+  "image": "/generatory/warsztat/nakretki.svg",
+  "alias": "Tacka na pary śrub i nakrętek organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/sruby-wedlug-dlugosci/",
+  "title": "Sortownik śrub według długości",
+  "description": "Wygeneruj schodkowy zestaw przegród z grawerem kolejnych długości śrub w milimetrach. Wybierz pierwszy wymiar i krok.",
+  "image": "/generatory/warsztat/sruby.svg",
+  "alias": "Sortownik śrub według długości organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/szczypce/",
+  "title": "Uchwyt na szczypce z parami szczelin",
+  "description": "Wytnij ścienną listwę z dwiema prostokątnymi szczelinami na każdą parę rękojeści. Dopasuj odległość między ramionami.",
+  "image": "/generatory/warsztat/szczypce.svg",
+  "alias": "Uchwyt na szczypce z parami szczelin organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/szpulki/",
+  "title": "Podwójny stojak na szpulki przewodów",
+  "description": "Rozmieść dwie osie jedna nad drugą i wytnij prowadnik z osobnymi otworami na końcówki przewodów.",
+  "image": "/generatory/warsztat/szpulki.svg",
+  "alias": "Podwójny stojak na szpulki przewodów organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/tablica-otwory/",
+  "title": "Tablica narzędziowa z okrągłymi otworami",
+  "description": "Ustaw średnicę otworów i podziałkę siatki pod własne lekkie zawieszki. Cztery dodatkowe otwory służą do mocowania panelu.",
+  "image": "/generatory/warsztat/pegboard.svg",
+  "alias": "Tablica narzędziowa z okrągłymi otworami organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/tablica-stolowa/",
+  "title": "Dwustronna tablica stołowa na drobiazgi",
+  "description": "Zbuduj wolnostojący perforowany panel z szeroką stopą i dwiema listwami podpierającymi. Ustaw siatkę i głębokość podstawy.",
+  "image": "/generatory/warsztat/panel.svg",
+  "alias": "Dwustronna tablica stołowa na drobiazgi organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/tablica-szczelinowa/",
+  "title": "Tablica warsztatowa z podłużnymi szczelinami",
+  "description": "Przygotuj panel z pionowymi otworami o zaokrąglonych końcach. Dopasuj wysokość szczeliny i rozstaw pod zaczepy.",
+  "image": "/generatory/warsztat/szczeliny.svg",
+  "alias": "Tablica warsztatowa z podłużnymi szczelinami organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/tasmy/",
+  "title": "Stojak na rolki taśmy z osią",
+  "description": "Wytnij podstawę i policzki z otworami pod wyjmowany pręt. Dopasuj szerokość zestawu rolek i ich największą średnicę.",
+  "image": "/generatory/warsztat/tasmy.svg",
+  "alias": "Stojak na rolki taśmy z osią organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/wiertla/",
+  "title": "Stojak na wiertła z podziałką średnic",
+  "description": "Wybierz średnicę pierwszego wiertła, krok i liczbę gniazd. Generator wytnie dwie prowadnice i wygraweruje rozmiary w milimetrach.",
+  "image": "/generatory/warsztat/wiertla.svg",
+  "alias": "Stojak na wiertła z podziałką średnic organizacja warsztatu sklejka narzędzia"
+ },
+ {
+  "path": "/generatory/warsztat/wkretaki/",
+  "title": "Ścienny uchwyt na wkrętaki",
+  "description": "Dobierz rozstaw rękojeści i otwory pod trzpienie. Pobierz półkę, dwa wsporniki i płytę do mocowania na ścianie.",
+  "image": "/generatory/warsztat/wkretaki.svg",
+  "alias": "Ścienny uchwyt na wkrętaki organizacja warsztatu sklejka narzędzia"
  }
 ]

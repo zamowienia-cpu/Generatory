@@ -268,3 +268,9 @@ Po zmianie modeli odśwież miniatury poleceniem `node seo/meble.cjs`. Opisy w s
 Kategoria `?kategoria=opakowania` prowadzi do 20 modeli w `generatory/prezenty/`. Istniejący filtr `?kategoria=prezenty` zachowuje wcześniejszy zestaw ozdób. Wymiary wejściowe opisują wnętrze przed montażem przegród albo format papieru. Luz mechaniczny jest niezależny od kerfu. Napis jest zamieniany na ścieżki bez dodawania tekstu do metadanych. Wspólny rzut paneli mebli i opakowań znajduje się w `generatory/panele.js`.
 
 Miniatury tworzy `node seo/prezenty.cjs`. Po zmianie opisów w sekcji `[prezenty]` uruchom `python make_seo.py`. Test `python test_prezenty.py` wymaga Node.js i Shapely. Sprawdza 80 rozkrojów i kolizje prostokątnych płyt w 1680 położeniach. Nie obejmuje właściwości kleju, grubości wstążek ani wykończenia materiału.
+
+## Organizacja warsztatu
+
+Kategoria `?kategoria=warsztat` zawiera 25 projektów z `generatory/warsztat/narzedzia.js`. Luz powiększa cały wymiar otworu. Kompensacja kerfu przesuwa obrys o połowę szerokości cięcia na stronę. Niebieskie ścieżki oznaczają grawer. Przed montażem sprawdź dopasowanie na próbce. Dobierz osobno pręty, rzepy, mocowania i dystanse.
+
+Po zmianie modeli uruchom `node seo/warsztat.cjs`, a po zmianie opisów w sekcji `[warsztat]` pliku `seo/projekty.txt` uruchom `python make_seo.py`. Test `python test_warsztat_laser.py` wymaga Node.js i Shapely. Sprawdza 100 rozkrojów, położenie graweru, styki płyt i kolizje. Testy geometryczne nie określają nośności.
