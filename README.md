@@ -250,3 +250,9 @@ Test `python test_grafika.py` wymaga Playwright, Chromium, Pillow i trimesh. Spr
 Kategoria `edukacja` zawiera 20 pomocy do zajęć z dorosłym. Plik `generatory/edukacja/edukacja.js` opisuje modele i geometrię w mm. Wykorzystuje wspólne mechanizmy grawerowania, kompensacji kerfu, układania i eksportu. Dane opisowe i wskazówki do ćwiczeń są w sekcji `[edukacja]` pliku `seo/projekty.txt`.
 
 Po zmianach modeli uruchom `node seo/edukacja.cjs` dla miniaturek i `python make_seo.py` dla podstron, indeksu i mapy. Test `python test_edukacja.py` wymaga Node.js i Shapely. Kontroluje obrysy, otwory, położenie grawerów i luz w 60 konfiguracjach. Nie ocenia bezpieczeństwa gotowego przedmiotu ani faktycznego pasowania po cięciu.
+
+## Mechanizmy drewniane
+
+W `generatory/mechanizmy/mechanizmy.js` znajduje się 15 modeli demonstracyjnych do ręcznego obracania. SVG zawiera części ze sklejki. Osie, łączniki, dystanse i pasy są zewnętrzne. Suwak pokazuje rzut ruchu bez symulacji tarcia lub ugięcia. Przerywane okręgi pomocnicze i paski występują tylko w podglądzie. Koła mają ewolwentę 20° z uproszczoną stopą i równym podziałem luzu obwodowego. Model planetarny ma nieruchome słońce i trzy satelity bez wieńca.
+
+Miniatury odświeża `node seo/mechanizmy.cjs`. Po zmianie opisów w sekcji `[mechanizmy]` pliku `seo/projekty.txt` uruchom `python make_seo.py`. Test `python test_mechanizmy.py` wymaga Node.js i Shapely. Obejmuje kontury, grawer, próbki zazębienia oraz wybrane zależności geometryczne w 37 położeniach dla każdej z 45 konfiguracji. Montaż i pasowanie trzeba sprawdzić na fizycznej próbie.

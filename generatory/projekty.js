@@ -43,6 +43,7 @@
       swieta:["ply","kerf","stroke","clearance"],
       slub:["ply","kerf","stroke","font"],
       dekoracje:["ply","kerf","stroke","font"],
+      mechanizmy:['ply','kerf','stroke','bore'],
       edukacja:['ply','kerf','stroke'],
       planszowe:["ply","kerf","stroke"],
       ogrod:["kerf","stroke"],

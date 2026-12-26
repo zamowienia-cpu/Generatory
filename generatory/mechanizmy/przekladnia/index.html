@@ -1,0 +1,93 @@
+<!doctype html>
+<html data-model="para" data-count="" data-family="mechanizmy" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/mechanizmy/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Przekładnia zębata ze sklejki", "description": "Wytnij parę kół o przełożeniu 2 do 1 i listwę z rozstawem osi. Ustaw moduł, liczbę zębów oraz luz obwodowy.", "url": "https://fajnafabryka.pl/generatory/mechanizmy/przekladnia/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Przekładnia zębata ze sklejki – generator SVG</title>
+<meta name="description" content="Wytnij parę kół o przełożeniu 2 do 1 i listwę z rozstawem osi. Ustaw moduł, liczbę zębów oraz luz obwodowy.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/mechanizmy/przekladnia/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../arkusz.js?v=3"></script>
+<script defer src="mechanizmy.js?v=1"></script>
+<script defer src="../rozklad.js?v=2"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{font-size:14px;width:100%}#scene svg{max-height:340px}
+@media(max-width:740px){#scene svg{max-height:205px}}
+textarea{font:inherit;font-weight:400;border:1px solid var(--ff-border);padding:10px;border-radius:8px;resize:vertical;max-width:100%;box-sizing:border-box}form p{font-size:13px;line-height:1.55}</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=mechanizmy">← Mechanizmy drewniane</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Sklejka</small>
+<h1>Przekładnia zębata ze sklejki</h1>
+<p>Wytnij parę kół o przełożeniu 2 do 1 i listwę z rozstawem osi. Ustaw moduł, liczbę zębów oraz luz obwodowy.</p>
+<p style="font-size:14px;color:#754411"><strong>Model demonstracyjny.</strong> Obracaj ręcznie, bez obciążenia i silnika. Chroń palce przed zakleszczeniem.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Wariant<select name="shape"></select></label>
+<label><span>Moduł (mm)</span><input type="number" name="width" min="14" max="90" step="0.1" required></label>
+<label><span>Liczba</span><input type="number" name="qty" required></label>
+<label><span>Otwór Ø (mm)</span><input type="number" name="bore" required min="3" max="8" value="5" step="0.1"></label>
+<label><span>Luz na stronę (mm)</span><input type="number" name="clearance" min="0.1" max="2" step="0.05" value="0.5" required></label>
+<label class="long"><span>Kąt wejścia (°)</span><input style="padding:0;accent-color:#805f00" type="range" name="angle"></label>
+<p>Zmiana kąta przesuwa model na podglądzie. Czerwone linie to cięcie, niebieskie pola to grawer. Osie, mocowania i paski dobierz osobno.</p>
+<label><span>Grubość sklejki (mm)</span><input type="number" name="ply" min="1" max="10" step="0.1" value="3" required></label>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" min="0" max="1" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Podgląd</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Lista części i wymiary (mm)</summary><ul id="list"></ul></details>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Montaż i zasada działania</h2>
+<p>Osadź oba koła na listwie na tej samej wysokości. Skieruj ząb małego koła w środek wrębu dużego i obróć ręcznie o dwa pełne obroty.</p>
+<h3>Jak moduł wpływa na wymiary?</h3>
+<p>Średnica podziałowa to moduł razy liczba zębów. Rozstaw osi odpowiada sumie promieni podziałowych. Zwiększenie modułu powiększy oba koła bez zmiany przełożenia.</p>
+</section>
+<section class="guide">
+<h2>Jak sprawdzić pasowanie części ruchomych?</h2>
+<p>Podaj docelową średnicę otworów, uwzględniając luz na osi. Wytnij próbkę i skompensuj kerf tylko raz. Graweruj przed cięciem. Grubość sklejki służy do kontroli kerfu i obliczania wymiarów stosu warstw.</p>
+<p>Podgląd pokazuje zależności geometryczne w rzucie z góry. Warstwy mogą się zasłaniać. Rozkrój i lista części obejmują wszystkie elementy ze sklejki. Dobierz dystanse i gładkie trzpienie, zabezpiecz mocowania i sprawdź cały zakres ruchu przed pokazem.</p>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/mechanizmy/kolo-posrednie/">Przekładnia z kołem pośrednim</a></li><li><a href="/generatory/mechanizmy/reduktor/">Dwustopniowy reduktor zębaty 4 do 1</a></li><li><a href="/generatory/mechanizmy/planetarna/">Otwarta przekładnia planetarna</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><!-- notice -->
+<footer id="project-notice" style="box-sizing:border-box;display:block;width:min(1060px,94%);margin:0 auto;padding:20px 0 32px;border-top:1px solid #d5c6ae;color:#5e5850;font:14px/1.65 Arial,sans-serif;text-align:left;background:transparent">
+<strong style="color:#2b2a29">Projekty edukacyjne · Fajna Fabryka</strong><br>
+Projekty i wygenerowane pliki służą celom edukacyjnym i mogą zawierać błędy. Przed cięciem, grawerowaniem lub drukiem sprawdź wymiary, geometrię, materiał i ustawienia urządzenia. Wykonaj próbę i przestrzegaj instrukcji producenta. Korzystasz z projektów na własne ryzyko. W zakresie dozwolonym przez prawo nie ponosimy odpowiedzialności za błędy w projektach ani szkody wynikające z ich wykorzystania.
+</footer>
+<!-- /notice -->
+<script type="application/json" id="project-routes">{"para":"/generatory/mechanizmy/przekladnia/","posrednie":"/generatory/mechanizmy/kolo-posrednie/","reduktor":"/generatory/mechanizmy/reduktor/","planety":"/generatory/mechanizmy/planetarna/","pas":"/generatory/mechanizmy/pas-otwarty/","krzyz":"/generatory/mechanizmy/pas-krzyzowy/","stopnie":"/generatory/mechanizmy/kola-stopniowe/","korba":"/generatory/mechanizmy/korba/","beben":"/generatory/mechanizmy/beben/","suwak":"/generatory/mechanizmy/korbowod/","jarzmo":"/generatory/mechanizmy/jarzmo/","wahacz":"/generatory/mechanizmy/wahacz/","rownolegle":"/generatory/mechanizmy/rownoleglobok/","mimosrod":"/generatory/mechanizmy/mimosrod/","elipsa":"/generatory/mechanizmy/krzywka-eliptyczna/"}</script>
+<script defer src="/generatory/projekty.js?v=19"></script>
+<script defer src="/generatory/kalkulator/wycen.js"></script>
+<script defer src="/generatory/warsztat.js?v=2"></script>
+</body></html>

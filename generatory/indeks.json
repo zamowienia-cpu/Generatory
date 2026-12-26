@@ -2658,5 +2658,110 @@
   "description": "Stwórz tarczę z 60 kreskami i dwiema wskazówkami. Dobierz średnicę zegara i otwór pod własną oś.",
   "image": "/generatory/edukacja/zegar.svg",
   "alias": "Zegar do nauki godzin z ruchomymi wskazówkami zabawki edukacyjne pomoce dydaktyczne"
+ },
+ {
+  "path": "/generatory/mechanizmy/beben/",
+  "title": "Bęben z korbką do nawijania linki",
+  "description": "Przygotuj warstwowy bęben, dwa kołnierze i ramię korby. Ustaw promień rdzenia i liczbę warstw sklejki.",
+  "image": "/generatory/mechanizmy/beben.svg",
+  "alias": "Bęben z korbką do nawijania linki mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/jarzmo/",
+  "title": "Jarzmo szkockie z pionową szczeliną",
+  "description": "Wytnij wodzik z podłużnym otworem i ramię korby. Ustaw luz sworznia oraz skok przesuwu.",
+  "image": "/generatory/mechanizmy/jarzmo.svg",
+  "alias": "Jarzmo szkockie z pionową szczeliną mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/kola-stopniowe/",
+  "title": "Stopniowe koła pasowe",
+  "description": "Zbuduj dwubiegową przekładnię pasową. Dwie pary rowków pozwalają zamienić redukcję na przyspieszenie.",
+  "image": "/generatory/mechanizmy/stopnie.svg",
+  "alias": "Stopniowe koła pasowe mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/kolo-posrednie/",
+  "title": "Przekładnia z kołem pośrednim",
+  "description": "Przygotuj trzy koła w jednej linii. Zbadaj, jak koło pośrednie zmienia kierunek obrotu ostatniej osi.",
+  "image": "/generatory/mechanizmy/posrednie.svg",
+  "alias": "Przekładnia z kołem pośrednim mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/korba/",
+  "title": "Korba ręczna z regulowanym ramieniem",
+  "description": "Wytnij korbę z trzema pozycjami uchwytu. Porównaj drogę dłoni przy różnych promieniach obrotu.",
+  "image": "/generatory/mechanizmy/korba.svg",
+  "alias": "Korba ręczna z regulowanym ramieniem mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/korbowod/",
+  "title": "Mechanizm korbowo-suwakowy",
+  "description": "Przekształć obrót w ruch prostoliniowy. Wytnij korbę, korbowód, suwak, prowadnice i podstawę do montażu.",
+  "image": "/generatory/mechanizmy/suwak.svg",
+  "alias": "Mechanizm korbowo-suwakowy mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/krzywka-eliptyczna/",
+  "title": "Krzywka eliptyczna z popychaczem",
+  "description": "Zaprojektuj elipsę o regulowanym stosunku półosi i płaski popychacz. Porównaj dwa cykle ruchu podczas obrotu.",
+  "image": "/generatory/mechanizmy/elipsa.svg",
+  "alias": "Krzywka eliptyczna z popychaczem mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/mimosrod/",
+  "title": "Mimośród z popychaczem płaskim",
+  "description": "Wytnij okrągłą krzywkę z przesuniętym otworem, popychacz i prowadnice. Ustaw promień tarczy i mimośrodowość.",
+  "image": "/generatory/mechanizmy/mimosrod.svg",
+  "alias": "Mimośród z popychaczem płaskim mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/pas-krzyzowy/",
+  "title": "Przekładnia z pasem skrzyżowanym",
+  "description": "Wytnij koła z kołnierzami i listwę do demonstracji przeciwbieżnego ruchu za pomocą paska w kształcie ósemki.",
+  "image": "/generatory/mechanizmy/krzyz.svg",
+  "alias": "Przekładnia z pasem skrzyżowanym mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/pas-otwarty/",
+  "title": "Przekładnia z pasem otwartym",
+  "description": "Dobierz promień kół pasowych i rozstaw osi. Pobierz krążki do sklejenia rowków oraz szacowaną długość paska.",
+  "image": "/generatory/mechanizmy/pas.svg",
+  "alias": "Przekładnia z pasem otwartym mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/planetarna/",
+  "title": "Otwarta przekładnia planetarna",
+  "description": "Zaprojektuj koło słoneczne, trzy satelity i obrotowe jarzmo. Przyjrzyj się ruchowi planet bez zewnętrznego wieńca.",
+  "image": "/generatory/mechanizmy/planety.svg",
+  "alias": "Otwarta przekładnia planetarna mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/przekladnia/",
+  "title": "Przekładnia zębata ze sklejki",
+  "description": "Wytnij parę kół o przełożeniu 2 do 1 i listwę z rozstawem osi. Ustaw moduł, liczbę zębów oraz luz obwodowy.",
+  "image": "/generatory/mechanizmy/para.svg",
+  "alias": "Przekładnia zębata ze sklejki mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/reduktor/",
+  "title": "Dwustopniowy reduktor zębaty 4 do 1",
+  "description": "Wygeneruj cztery koła na trzech osiach. Zbuduj dwie pary zębate pracujące na osobnych poziomach.",
+  "image": "/generatory/mechanizmy/reduktor.svg",
+  "alias": "Dwustopniowy reduktor zębaty 4 do 1 mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/rownoleglobok/",
+  "title": "Równoległobok przegubowy",
+  "description": "Wytnij dwie pary równych ramion do modelu prowadzenia równoległego. Sprawdź, jak przesuwa się górna belka.",
+  "image": "/generatory/mechanizmy/rownolegle.svg",
+  "alias": "Równoległobok przegubowy mechanizmy drewniane sklejka"
+ },
+ {
+  "path": "/generatory/mechanizmy/wahacz/",
+  "title": "Czworobok korbowo-wahaczowy",
+  "description": "Zbuduj mechanizm czteroprętowy z pełnym obrotem korby i wahaniem ramienia wyjściowego. Dobierz skalę modelu.",
+  "image": "/generatory/mechanizmy/wahacz.svg",
+  "alias": "Czworobok korbowo-wahaczowy mechanizmy drewniane sklejka"
  }
 ]
