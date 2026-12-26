@@ -232,3 +232,9 @@ Test `python test_napisy3d.py` korzysta z Chromium, Playwright, trimesh i manifo
 Parametry sześciu generatorów definiuje `seo/technika.json`. Po zmianie wartości uruchom `python make_seo.py`. Plik `generatory/druk-3d/technika.js` generuje modele z kanałem przelotowym. Redukcja ma dwa gniazda, adapter odkurzacza ma gniazdo i króciec. Luz to wartość na stronę. W kole zębatym luz obwodowy jest wartością dla całej pary. Zęby mają profil ewolwentowy 20° z uproszczoną stopą.
 
 Test `python test_technika3d.py` wymaga Playwright, Chromium, trimesh i manifold3d. Weryfikuje wymiary wyeksportowanych STL, drożność otworów, poprawność siatek i brak przenikania kół 20/40 w 25 położeniach. Pasowanie wydruków i ich trwałość trzeba ocenić na fizycznych próbkach.
+
+## Wyszukiwarka i ustawienia
+
+Po zmianie kart lub podstron uruchom `python make_seo.py`, aby odświeżyć również `generatory/indeks.json`. Indeks obejmuje projekty SVG i STL oraz kalkulator i nesting. Filtrowanie odbywa się w przeglądarce.
+
+`warsztat.js` zapisuje w localStorage ulubione oraz maksymalnie 20 ostatnich różnych zestawów parametrów projektów. Po zmianie pola czeka 750 ms. Historia obejmuje liczby, pola wyboru i opcje list, pomija treści tekstowe, dane sieci i pliki. Link przywracania zawiera tylko lokalny identyfikator wpisu. Kalkulator i nesting można dodać do ulubionych, ale nie mają historii. Test przeglądarkowy uruchom poleceniem `python test_warsztat.py`.

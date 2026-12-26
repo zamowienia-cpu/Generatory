@@ -156,3 +156,4 @@ b span {font-size:21px}
  .directory-grid:has(> :nth-child(3n+1):last-child) .category{grid-column:span 4}
  .directory-grid:has(> :nth-child(3n+1):last-child) .category:nth-last-child(-n+4){grid-column:span 3}
 }
+.workshop.active ~ :not(#visit-count) {display:none!important}

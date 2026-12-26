@@ -1,6 +1,7 @@
 """Generate static Polish project pages from the working generators and edited copy."""
 from pathlib import Path
-from html import escape
+from html import escape, unescape
+from urllib.parse import urljoin
 from collections import defaultdict
 import json
 import re
@@ -235,3 +236,33 @@ assert len(order)==len(set(order))==len(files)
 sitemap.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
                    ''.join(f'  <url><loc>{origin}{path}</loc></url>\n' for path in order)+'</urlset>\n')
 print(sum(map(len,groups.values())), 'project variants,', len(order),'URLs')
+
+# Reuse the published titles, thumbnails and copy across both catalogues.
+cards={}
+for listing in (catalog, printing):
+    folder='/generatory/' if listing==catalog else '/generatory/druk-3d/'
+    for block in re.split(r'<(?:a|article) class="tile[^"]*"',listing.read_text())[1:]:
+        image=re.search(r'<img src="([^"]+)"',block)
+        heading=re.search(r'<h[23]>(.*?)</h[23]>',block)
+        if image and heading:
+            alias=unescape(re.sub('<[^>]+>', '', heading[1]))
+            for href in re.findall(r'href="([^"]+)"',block.split('</article>')[0] if 'class="levels"' in block else block.split('</a>')[0]):
+                cards[urljoin(folder,href)]=(urljoin(folder,image[1]),alias)
+
+workshop='<script defer src="/generatory/warsztat.js?v=1"></script>\n'
+projects=[]
+for path in order:
+    page=site/path/'index.html'
+    text=page.read_text()
+    clean=text.replace(workshop,'')
+    if 'class="guide project-help"' in clean or path in ('nesting/','kalkulator/'):
+        url='/generatory/'+path
+        title=unescape(re.sub('<[^>]+>','',re.search(r'<h1[^>]*>(.*?)</h1>',clean,re.S)[1])).strip()
+        description=unescape(re.search(r'<meta name="description" content="([^"]+)"',clean)[1])
+        img,alias=cards.get(url,(url+'mini.svg',''))
+        assert (base/img.lstrip("/")).is_file(), (url,img)
+        projects.append(dict(path=url,title=title,description=description,image=img,alias=alias))
+    elif page not in (catalog,printing):
+        continue
+    page.write_text(clean.replace('</body>',workshop+'</body>'))
+(site/'indeks.json').write_text(json.dumps(projects,ensure_ascii=False,indent=1)+'\n')

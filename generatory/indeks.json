@@ -1,0 +1,2466 @@
+[
+ {
+  "path": "/generatory/brelok/",
+  "title": "Brelok z imieniem",
+  "description": "Dopasuj długość breloka, otwór na kółko i napis. Pobierz bezpłatny projekt SVG do cięcia laserem i podgląd PNG.",
+  "image": "/generatory/brelok/mini.svg",
+  "alias": "Brelok z imieniem"
+ },
+ {
+  "path": "/generatory/podkladka/",
+  "title": "Podkładka pod kubek",
+  "description": "Wybierz średnicę podkładki i dodaj monogram w ozdobnym okręgu. Pobierz bezpłatny projekt SVG do cięcia laserem i podgląd PNG.",
+  "image": "/generatory/podkladka/mini.svg",
+  "alias": "Podkładka pod kubek"
+ },
+ {
+  "path": "/generatory/bombka/",
+  "title": "Bombka z imieniem",
+  "description": "Zaprojektuj ozdobę choinkową z uszkiem i gwiazdkami. Pobierz bezpłatny projekt SVG do cięcia laserem i podgląd PNG.",
+  "image": "/generatory/bombka/mini.svg",
+  "alias": "Bombka z imieniem"
+ },
+ {
+  "path": "/generatory/zakladka/",
+  "title": "Zakładka do książki",
+  "description": "Dodaj cytat i otwór na chwost do zakładki z ozdobnym wcięciem. Pobierz bezpłatny projekt SVG do cięcia laserem i podgląd PNG.",
+  "image": "/generatory/zakladka/mini.svg",
+  "alias": "Zakładka do książki"
+ },
+ {
+  "path": "/generatory/tabliczka/",
+  "title": "Tabliczka na drzwi",
+  "description": "Rozmieść napis między dwoma otworami montażowymi. Pobierz bezpłatny projekt SVG do cięcia laserem i podgląd PNG.",
+  "image": "/generatory/tabliczka/mini.svg",
+  "alias": "Tabliczka na drzwi"
+ },
+ {
+  "path": "/generatory/zawieszka/",
+  "title": "Zawieszka na prezent",
+  "description": "Przygotuj bilecik ze ściętymi narożnikami i osobistą dedykacją. Pobierz bezpłatny projekt SVG do cięcia laserem i podgląd PNG.",
+  "image": "/generatory/zawieszka/mini.svg",
+  "alias": "Zawieszka na prezent"
+ },
+ {
+  "path": "/generatory/ramka/",
+  "title": "Ramka na zdjęcie",
+  "description": "Podaj format zdjęcia, szerokość ramki i podpis pod fotografią. Pobierz bezpłatny projekt SVG do cięcia laserem i podgląd PNG.",
+  "image": "/generatory/ramka/mini.svg",
+  "alias": "Ramka na zdjęcie"
+ },
+ {
+  "path": "/generatory/zegar/",
+  "title": "Tarcza zegara",
+  "description": "Wybierz cyfry lub punkty i dopasuj otwór do mechanizmu. Pobierz bezpłatny projekt SVG do cięcia laserem i podgląd PNG.",
+  "image": "/generatory/zegar/mini.svg",
+  "alias": "Tarcza zegara"
+ },
+ {
+  "path": "/generatory/znacznik/",
+  "title": "Znacznik do roślin",
+  "description": "Zaprojektuj etykietę na zioła z ostrym szpikulcem do doniczki. Pobierz bezpłatny projekt SVG do cięcia laserem i podgląd PNG.",
+  "image": "/generatory/znacznik/mini.svg",
+  "alias": "Znacznik do roślin"
+ },
+ {
+  "path": "/generatory/przegrody/",
+  "title": "Organizer do szuflady",
+  "description": "Zaprojektuj krzyżujące się przegrody z nacięciami do połowy wysokości. Pobierz bezpłatny projekt SVG do cięcia laserem i podgląd PNG.",
+  "image": "/generatory/przegrody/mini.svg",
+  "alias": "Organizer do szuflady"
+ },
+ {
+  "path": "/generatory/druk-3d/pudelko/",
+  "title": "Otwarte pudełko do druku 3D",
+  "description": "Zaprojektuj pojemnik bez pokrywki i pobierz STL. Sprawdź wymiary wnętrza, grubość dna oraz miejsce na stole drukarki.",
+  "image": "/generatory/druk.svg",
+  "alias": "Pudełko do druku 3D"
+ },
+ {
+  "path": "/generatory/flex/chlebak/",
+  "title": "Chlebak ze sklejki z przesuwaną osłoną",
+  "description": "Zaprojektuj chlebak z giętą roletą chowaną pod tylnym dachem. Dobierz promień prowadnic i sprawdź rozkrój boków.",
+  "image": "/generatory/flex/chlebak.svg",
+  "alias": "Chlebak"
+ },
+ {
+  "path": "/generatory/flex/duo/",
+  "title": "Pudełko FLEX z dwiema klapkami",
+  "description": "Zaprojektuj płaskie etui z dwiema połówkami wieka. Dopasuj gięte boki tak, by klapki spotykały się nad środkiem dna.",
+  "image": "/generatory/flex/duo.svg",
+  "alias": "Podwójna klapka"
+ },
+ {
+  "path": "/generatory/flex/flex/",
+  "title": "Pudełko FLEX z czterema łukami",
+  "description": "Wytnij jeden pas na cztery zaokrąglone naroża. Dopasuj promień do płyt bocznych i zaplanuj miejsce na ruchome wieko.",
+  "image": "/generatory/flex/flex.svg",
+  "alias": "Cztery łuki"
+ },
+ {
+  "path": "/generatory/flex/kapsula/",
+  "title": "Pudełko kapsułowe z dwoma łukami",
+  "description": "Wygeneruj etui o przekroju kapsuły. Dwa półokrągłe końce łączą płaski spód i otwierane wieko ze sklejki.",
+  "image": "/generatory/flex/kapsula.svg",
+  "alias": "Kapsuła"
+ },
+ {
+  "path": "/generatory/flex/koszyk/",
+  "title": "Koszyk z uchwytem i czterema komorami",
+  "description": "Zaprojektuj koszyk na sztućce lub przybory z zaokrąglonymi bokami. Połącz uchwyt z poprzeczną przegrodą na półwpust.",
+  "image": "/generatory/flex/koszyk.svg",
+  "alias": "Koszyk z uchwytem"
+ },
+ {
+  "path": "/generatory/flex/luk/",
+  "title": "Szkatułka FLEX z półokrągłym dachem",
+  "description": "Przygotuj wysoką szkatułkę z łukowym dachem i unoszonym frontem. Dobierz szerokość przekroju i wysokość korpusu.",
+  "image": "/generatory/flex/luk.svg",
+  "alias": "Półokrągły dach"
+ },
+ {
+  "path": "/generatory/flex/oble/",
+  "title": "Pudełko z pionowymi zaokrągleniami FLEX",
+  "description": "Zaplanuj pojemnik z czterema giętymi narożnikami wokół dna. Dobierz promień, wysokość pasa i zdejmowane wieko.",
+  "image": "/generatory/flex/oble.svg",
+  "alias": "Zaokrąglone boki"
+ },
+ {
+  "path": "/generatory/flex/okladka/",
+  "title": "Okładka notesu z giętym grzbietem",
+  "description": "Zaprojektuj drewnianą okładkę na notes. Ustaw format jednej strony i grubość bloku, aby rozwinąć grzbiet FLEX.",
+  "image": "/generatory/flex/okladka.svg",
+  "alias": "Okładka notesu"
+ },
+ {
+  "path": "/generatory/flex/piornik/",
+  "title": "Piórnik ze sklejki z giętym bokiem",
+  "description": "Dopasuj długość piórnika do ołówków i pędzli. Wytnij dno oraz klapkę połączone półokrągłym bokiem FLEX.",
+  "image": "/generatory/flex/piornik.svg",
+  "alias": "Piórnik"
+ },
+ {
+  "path": "/generatory/flex/probka/",
+  "title": "Próbka gięcia sklejki do lasera",
+  "description": "Przetestuj zawias FLEX na małym pasku przed cięciem pudełka. Porównaj rozstaw nacięć i szerokość mostków przy zgięciu o 90°.",
+  "image": "/generatory/flex/probka.svg",
+  "alias": "Próbka gięcia"
+ },
+ {
+  "path": "/generatory/flex/roleta/",
+  "title": "Pudełko z roletą prowadzoną po łuku",
+  "description": "Wytnij ruchomą roletę z otworem na palec i dwie prowadnice. Sprawdź szerokość kanału oraz zapas toru przed montażem.",
+  "image": "/generatory/flex/roleta.svg",
+  "alias": "Pudełko z roletą"
+ },
+ {
+  "path": "/generatory/flex/serce/",
+  "title": "Pudełko serce z giętą ścianką FLEX",
+  "description": "Owiń dno w kształcie serca nacinanym pasem sklejki. Zaprojektuj zdejmowaną pokrywkę z dopasowaną wkładką.",
+  "image": "/generatory/flex/serce.svg",
+  "alias": "Serce FLEX"
+ },
+ {
+  "path": "/generatory/flex/u/",
+  "title": "Pudełko U ze zdejmowaną obudową",
+  "description": "Wygeneruj giętą osłonę w kształcie litery U i osobną podstawę. Dobierz wysokość pod eksponat lub prezent.",
+  "image": "/generatory/flex/u.svg",
+  "alias": "Pudełko U"
+ },
+ {
+  "path": "/generatory/flex/zawias/",
+  "title": "Pudełko z elastycznym zawiasem ze sklejki",
+  "description": "Połącz tylną ściankę i wieko jednym giętym narożem. Ustaw promień i rozstaw nacięć zawiasu do cięcia laserem.",
+  "image": "/generatory/flex/zawias.svg",
+  "alias": "Wieko na zawiasie"
+ },
+ {
+  "path": "/generatory/ksztalty/gwiazda/",
+  "title": "Pudełko gwiazda z warstw sklejki",
+  "description": "Przygotuj pięcioramienną szkatułkę na drobny prezent. Dobierz szerokość ścianek, aby zachować miejsce w środku gwiazdy.",
+  "image": "/generatory/ksztalty/gwiazda.svg",
+  "alias": "Pudełko w kształcie gwiazdy"
+ },
+ {
+  "path": "/generatory/ksztalty/kolo/",
+  "title": "Okrągłe pudełko z pierścieni ze sklejki",
+  "description": "Zaprojektuj okrągły pojemnik z pełnym dnem i klejonymi pierścieniami. Wybierz średnicę oraz rodzaj pokrywki.",
+  "image": "/generatory/ksztalty/kolo.svg",
+  "alias": "Pudełko okrągłe"
+ },
+ {
+  "path": "/generatory/ksztalty/osmiokat/",
+  "title": "Ośmiokątna szkatułka z pokrywką",
+  "description": "Zbuduj pudełko z ośmioma płaskimi bokami. Ustaw wysokość warstw i dopasuj wkładkę do wielokątnego otworu.",
+  "image": "/generatory/ksztalty/osmiokat.svg",
+  "alias": "Pudełko ośmiokątne"
+ },
+ {
+  "path": "/generatory/ksztalty/owal/",
+  "title": "Owalne pudełko z prostymi bokami",
+  "description": "Zaprojektuj podłużne etui ze sklejki z półokrągłymi końcami. Ustaw długość i głębokość obrysu pod zawartość.",
+  "image": "/generatory/ksztalty/owal.svg",
+  "alias": "Pudełko owalne"
+ },
+ {
+  "path": "/generatory/ksztalty/serce/",
+  "title": "Szkatułka warstwowa w kształcie serca",
+  "description": "Wytnij serce ze sklejki bez wyginania boków. Dobierz liczbę ramek, grubość ścian i luz zdejmowanego wieka.",
+  "image": "/generatory/ksztalty/serce.svg",
+  "alias": "Pudełko w kształcie serca"
+ },
+ {
+  "path": "/generatory/ksztalty/szesciokat/",
+  "title": "Pudełko sześciokątne ze sklejki",
+  "description": "Wytnij sześciokątną szkatułkę z ramek. Zaplanuj zestaw pojemników, które ustawisz obok siebie jak plaster miodu.",
+  "image": "/generatory/ksztalty/szesciokat.svg",
+  "alias": "Pudełko sześciokątne"
+ },
+ {
+  "path": "/generatory/kuwety/a4-poziomo/",
+  "title": "Pozioma tacka na dokumenty A4",
+  "description": "Ułóż dokumenty długą krawędzią do przodu. Zaprojektuj płytką kuwetę A4 z szerokim dostępem do papieru pod półką.",
+  "image": "/generatory/kuwety/pozioma.svg",
+  "alias": "A4 poziomo"
+ },
+ {
+  "path": "/generatory/kuwety/na-dokumenty-a4/",
+  "title": "Kuweta na dokumenty A4 w pionie",
+  "description": "Wytnij tackę do papieru A4 z wycięciem na krótszym boku. Sprawdź, ile miejsca na biurku zajmie kuweta ze sklejki.",
+  "image": "/generatory/kuwety/a4.svg",
+  "alias": "Dokumenty A4"
+ },
+ {
+  "path": "/generatory/kuwety/na-dokumenty-a5/",
+  "title": "Kuweta na notatki i dokumenty A5",
+  "description": "Przygotuj niewielką tackę z wycięciem na palce do kartek A5, bloczków lub kopert. Dopasuj próg do wysokości stosu.",
+  "image": "/generatory/kuwety/a5.svg",
+  "alias": "Dokumenty A5"
+ },
+ {
+  "path": "/generatory/kuwety/na-srubki/",
+  "title": "Kuweta warsztatowa na śrubki",
+  "description": "Zaprojektuj otwarty pojemnik na wkręty z niskim przodem i skośnymi bokami. Ustaw głębokość pod regał warsztatowy.",
+  "image": "/generatory/kuwety/sruby.svg",
+  "alias": "Kuweta na śrubki"
+ },
+ {
+  "path": "/generatory/kuwety/na-wkrety-z-przegrodami/",
+  "title": "Kuweta na wkręty z podłużnymi przegrodami",
+  "description": "Rozdziel wkręty według długości w równoległych kanałach. Sprawdź szerokość każdej komory i pobierz SVG do sklejki.",
+  "image": "/generatory/kuwety/kanaly.svg",
+  "alias": "Kuweta z przegrodami"
+ },
+ {
+  "path": "/generatory/kuwety/organizer-na-drobiazgi/",
+  "title": "Organizer na śrubki z siatką komór",
+  "description": "Zaplanuj osobne pola na podkładki, śruby i nakrętki. Zmień rzędy i kolumny oraz sprawdź wymiary pojedynczej komory.",
+  "image": "/generatory/kuwety/siatka.svg",
+  "alias": "Organizer na drobiazgi"
+ },
+ {
+  "path": "/generatory/pudelka/azur/",
+  "title": "Skrzynka ażurowa ze sklejki",
+  "description": "Zaprojektuj przewiewną skrzynkę z siedmioma szczelinami na każdym długim boku. Zmień szerokość wycięć i pobierz SVG.",
+  "image": "/generatory/pudelka/azur.svg",
+  "alias": "Skrzynka ażurowa"
+ },
+ {
+  "path": "/generatory/pudelka/chusteczki/",
+  "title": "Pudełko na chusteczki z podłużnym otworem",
+  "description": "Dobierz rozmiar drewnianej osłony na kartonik chusteczek. Ustaw długość szczeliny w wieku i pobierz projekt do lasera.",
+  "image": "/generatory/pudelka/chusteczki.svg",
+  "alias": "Pudełko na chusteczki"
+ },
+ {
+  "path": "/generatory/pudelka/galka/",
+  "title": "Szkatułka z gałką do przykręcenia",
+  "description": "Dopasuj otwór w zdejmowanym wieku szkatułki do śruby gałki. Pobierz rozkrój obu warstw pokrywki i korpusu w SVG.",
+  "image": "/generatory/pudelka/galka.svg",
+  "alias": "Szkatułka z gałką"
+ },
+ {
+  "path": "/generatory/pudelka/kredki/",
+  "title": "Stojak na 12 kredek ze sklejki",
+  "description": "Wygeneruj stojak z dwoma rzędami po sześć otworów. Ustaw średnicę pod kredki lub pisaki i pobierz rozkrój SVG.",
+  "image": "/generatory/pudelka/kredki.svg",
+  "alias": "Pojemnik na kredki"
+ },
+ {
+  "path": "/generatory/pudelka/na-zabki/",
+  "title": "Pudełko ze sklejki na ząbki",
+  "description": "Zaprojektuj prostokątne pudełko na wymiar. Dobierz wieko i szerokość rzazu, a następnie pobierz rozkrój SVG do lasera.",
+  "image": "/generatory/laser.svg",
+  "alias": "Pudełko klasyczne bez uchwytów"
+ },
+ {
+  "path": "/generatory/pudelka/nosidlo/",
+  "title": "Nosidło z drewnianą rączką",
+  "description": "Zaprojektuj nosidło z centralną przegrodą i otworem na dłoń. Sprawdź szerokość komór i pobierz szablon SVG do sklejki.",
+  "image": "/generatory/pudelka/nosidlo.svg",
+  "alias": "Nosidło z rączką"
+ },
+ {
+  "path": "/generatory/pudelka/okienko/",
+  "title": "Pudełko prezentowe z okienkiem",
+  "description": "Ustaw szerokość ramki w pokrywce i sprawdź, ile zawartości będzie widać. Pobierz SVG pudełka z otwartym okienkiem.",
+  "image": "/generatory/pudelka/okienko.svg",
+  "alias": "Pudełko z okienkiem"
+ },
+ {
+  "path": "/generatory/pudelka/organizer/",
+  "title": "Organizer z poprzecznymi przegrodami",
+  "description": "Podziel drewniane pudełko na 2–10 komór. Dobierz liczbę przegród do saszetek, kart lub materiałów biurowych.",
+  "image": "/generatory/pudelka/organizer.svg",
+  "alias": "Organizer z przegródkami"
+ },
+ {
+  "path": "/generatory/pudelka/skarbonka/",
+  "title": "Skarbonka ze sklejki ze zdejmowanym wiekiem",
+  "description": "Dopasuj długość wrzutu skarbonki do monet lub żetonów. Wytnij dwuwarstwowe wieko, które zdejmiesz przy opróżnianiu.",
+  "image": "/generatory/pudelka/skarbonka.svg",
+  "alias": "Skarbonka"
+ },
+ {
+  "path": "/generatory/pudelka/sznurek/",
+  "title": "Koszyk ze sklejki na sznurku",
+  "description": "Przygotuj boki koszyka z otworami na sznurek. Dobierz średnicę pod konkretną linkę i pobierz elementy do cięcia laserem.",
+  "image": "/generatory/pudelka/sznurek.svg",
+  "alias": "Koszyk na sznurku"
+ },
+ {
+  "path": "/generatory/pudelka/uchwyty/",
+  "title": "Skrzynka ze sklejki z uchwytami",
+  "description": "Wytnij skrzynkę z dwoma uchwytami w bocznych ściankach. Ustaw długość otworów na dłonie i pobierz SVG z połączeniami na ząbki.",
+  "image": "/generatory/pudelka/uchwyty.svg",
+  "alias": "Skrzynka z uchwytami"
+ },
+ {
+  "path": "/generatory/puzzle/choinka-30/",
+  "title": "Puzzle w kształcie choinki – 30 elementów",
+  "description": "Przygotuj świąteczną układankę z 30 elementów w kształcie choinki. Sprawdź połączenia przy gałęziach i drobne wzory ozdób.",
+  "image": "/generatory/puzzle/choinka.svg",
+  "alias": "Choinka"
+ },
+ {
+  "path": "/generatory/puzzle/choinka-7/",
+  "title": "Puzzle w kształcie choinki – 7 elementów",
+  "description": "Wytnij choinkę z siedmiu części na świąteczny upominek. Przygotuj duże ozdoby i sprawdź położenie pieńka.",
+  "image": "/generatory/puzzle/choinka.svg",
+  "alias": "Choinka"
+ },
+ {
+  "path": "/generatory/puzzle/choinka/",
+  "title": "Puzzle w kształcie choinki – 16 elementów",
+  "description": "Stwórz choinkę z 16 puzzli i grawerowanym łańcuchem. Użyj przebiegu girlandy jako wskazówki przy składaniu.",
+  "image": "/generatory/puzzle/choinka.svg",
+  "alias": "Choinka"
+ },
+ {
+  "path": "/generatory/puzzle/domek-24/",
+  "title": "Puzzle w kształcie domku – 24 elementy",
+  "description": "Zaprojektuj domek z 24 puzzli do grudniowego odliczania. Rozplanuj kolejność elementów i pobierz SVG z pełnym obrysem.",
+  "image": "/generatory/puzzle/domek.svg",
+  "alias": "Domek"
+ },
+ {
+  "path": "/generatory/puzzle/domek-5/",
+  "title": "Puzzle w kształcie domku – 5 elementów",
+  "description": "Wygeneruj prosty domek z pięciu puzzli. Ustaw szerokość i przygotuj rysunek drzwi, okna oraz dachu na sklejce.",
+  "image": "/generatory/puzzle/domek.svg",
+  "alias": "Domek"
+ },
+ {
+  "path": "/generatory/puzzle/domek/",
+  "title": "Puzzle w kształcie domku – 12 elementów",
+  "description": "Przygotuj 12-elementowy domek jako upominek na nowe mieszkanie. Zaplanuj numer domu i podpis pod dachem.",
+  "image": "/generatory/puzzle/domek.svg",
+  "alias": "Domek"
+ },
+ {
+  "path": "/generatory/puzzle/gwiazda-25/",
+  "title": "Puzzle w kształcie gwiazdy – 25 elementów",
+  "description": "Zaprojektuj gwiazdę z 25 elementów do kalendarza z zadaniami. Dobierz szerokość, aby zmieścić numer na każdym polu.",
+  "image": "/generatory/puzzle/gwiazda.svg",
+  "alias": "Gwiazda"
+ },
+ {
+  "path": "/generatory/puzzle/gwiazda-5/",
+  "title": "Puzzle w kształcie gwiazdy – 5 elementów",
+  "description": "Wytnij pięcioelementowe puzzle w kształcie gwiazdy. Wykorzystaj pięć ramion do rozmieszczenia symboli lub krótkich haseł.",
+  "image": "/generatory/puzzle/gwiazda.svg",
+  "alias": "Gwiazda"
+ },
+ {
+  "path": "/generatory/puzzle/gwiazda/",
+  "title": "Puzzle w kształcie gwiazdy – 15 elementów",
+  "description": "Przygotuj świąteczną gwiazdę z 15 puzzli. Zaplanuj kompozycję z centralnym motywem i ozdobnymi końcówkami.",
+  "image": "/generatory/puzzle/gwiazda.svg",
+  "alias": "Gwiazda"
+ },
+ {
+  "path": "/generatory/puzzle/klasyczne-100/",
+  "title": "Puzzle prostokątne – 100 elementów",
+  "description": "Zaprojektuj 100-elementową układankę do lasera z mapą, panoramą miasta lub reprodukcją własnego rysunku.",
+  "image": "/generatory/puzzle/klasyczne.svg",
+  "alias": "Klasyczne"
+ },
+ {
+  "path": "/generatory/puzzle/klasyczne-6/",
+  "title": "Puzzle prostokątne – 6 elementów",
+  "description": "Podziel pocztówkę na sześć dużych puzzli ze sklejki. Dwa rzędy po trzy części ułatwiają rozplanowanie ilustracji.",
+  "image": "/generatory/puzzle/klasyczne.svg",
+  "alias": "Klasyczne"
+ },
+ {
+  "path": "/generatory/puzzle/klasyczne/",
+  "title": "Puzzle prostokątne – 24 elementy",
+  "description": "Przygotuj prostokątne puzzle ze zdjęcia rodzinnego. Ustaw podział na 24 części i porównaj przebieg wypustek z kadrem.",
+  "image": "/generatory/puzzle/klasyczne.svg",
+  "alias": "Klasyczne"
+ },
+ {
+  "path": "/generatory/puzzle/kolo-48/",
+  "title": "Puzzle okrągłe – 48 elementów",
+  "description": "Przygotuj 48-elementowe puzzle z okrągłym kadrem. Sprawdź skalę detali i położenie napisu na łuku przed cięciem.",
+  "image": "/generatory/puzzle/kolo.svg",
+  "alias": "Koło"
+ },
+ {
+  "path": "/generatory/puzzle/kolo-8/",
+  "title": "Puzzle okrągłe – 8 elementów",
+  "description": "Wytnij okrągłe puzzle z ośmiu części. Wykorzystaj obrys koła do stworzenia kolorowej planety lub tarczy.",
+  "image": "/generatory/puzzle/kolo.svg",
+  "alias": "Koło"
+ },
+ {
+  "path": "/generatory/puzzle/kolo/",
+  "title": "Puzzle okrągłe – 20 elementów",
+  "description": "Zaprojektuj okrągłą układankę z 20 puzzli i własnym wzorem mandali. Dobierz kierunek wypustek na obwodzie.",
+  "image": "/generatory/puzzle/kolo.svg",
+  "alias": "Koło"
+ },
+ {
+  "path": "/generatory/puzzle/kot-32/",
+  "title": "Puzzle z głową kota – 32 elementy",
+  "description": "Wygeneruj 32 puzzle z sylwetką kota do szczegółowego portretu. Przygotuj skalę graweru i sprawdź końcówki uszu.",
+  "image": "/generatory/puzzle/kot.svg",
+  "alias": "Kotek"
+ },
+ {
+  "path": "/generatory/puzzle/kot-6/",
+  "title": "Puzzle z głową kota – 6 elementów",
+  "description": "Zaprojektuj koci pyszczek z sześciu puzzli. Ustaw szerokość sylwetki i dodaj własny rysunek nosa, oczu oraz wąsów w edytorze.",
+  "image": "/generatory/puzzle/kot.svg",
+  "alias": "Kotek"
+ },
+ {
+  "path": "/generatory/puzzle/kot/",
+  "title": "Puzzle z głową kota – 15 elementów",
+  "description": "Zmień portret kota w 15-elementową układankę. Przygotuj obrys głowy i dopasuj charakterystyczne łatki do elementów.",
+  "image": "/generatory/puzzle/kot.svg",
+  "alias": "Kotek"
+ },
+ {
+  "path": "/generatory/puzzle/kwiat-37/",
+  "title": "Puzzle w kształcie kwiatu – 37 elementów",
+  "description": "Wytnij 37 puzzli w obrysie kwiatu. Przygotuj botaniczny rysunek z żyłkami i sprawdź skalę najdrobniejszych pól.",
+  "image": "/generatory/puzzle/kwiat.svg",
+  "alias": "Kwiatek"
+ },
+ {
+  "path": "/generatory/puzzle/kwiat-7/",
+  "title": "Puzzle w kształcie kwiatu – 7 elementów",
+  "description": "Zaprojektuj kwiat z siedmiu puzzli do ozdobienia farbą. Dopasuj średnicę środka i rozmieszczenie dekoracji w edytorze.",
+  "image": "/generatory/puzzle/kwiat.svg",
+  "alias": "Kwiatek"
+ },
+ {
+  "path": "/generatory/puzzle/kwiat/",
+  "title": "Puzzle w kształcie kwiatu – 19 elementów",
+  "description": "Stwórz kwiatową układankę z 19 części. Zaplanuj dedykację na środku i rozprowadź delikatny motyw wzdłuż płatków.",
+  "image": "/generatory/puzzle/kwiat.svg",
+  "alias": "Kwiatek"
+ },
+ {
+  "path": "/generatory/puzzle/motyl-36/",
+  "title": "Puzzle w kształcie motyla – 36 elementów",
+  "description": "Przygotuj szczegółową układankę w kształcie motyla z 36 elementów. Porównaj drobne połączenia przy tułowiu i końcach skrzydeł.",
+  "image": "/generatory/puzzle/motyl.svg",
+  "alias": "Motyl"
+ },
+ {
+  "path": "/generatory/puzzle/motyl-8/",
+  "title": "Puzzle w kształcie motyla – 8 elementów",
+  "description": "Ułóż motyla z ośmiu drewnianych części. Zaprojektuj dwa kolory skrzydeł i wytnij sylwetkę z arkusza sklejki.",
+  "image": "/generatory/puzzle/motyl.svg",
+  "alias": "Motyl"
+ },
+ {
+  "path": "/generatory/puzzle/motyl/",
+  "title": "Puzzle w kształcie motyla – 18 elementów",
+  "description": "Stwórz motyla z 18 puzzli z wzorem skrzydeł do grawerowania. Dopasuj ornament do nieregularnych granic elementów.",
+  "image": "/generatory/puzzle/motyl.svg",
+  "alias": "Motyl"
+ },
+ {
+  "path": "/generatory/puzzle/ryba-28/",
+  "title": "Puzzle w kształcie ryby – 28 elementów",
+  "description": "Przygotuj 28-elementową rybę z ilustracją podwodnego świata. Sprawdź smukłe części przy ogonie i granice wzoru.",
+  "image": "/generatory/puzzle/ryba.svg",
+  "alias": "Rybka"
+ },
+ {
+  "path": "/generatory/puzzle/ryba-6/",
+  "title": "Puzzle w kształcie ryby – 6 elementów",
+  "description": "Wytnij rybkę z sześciu części. Rozmieść oko, płetwy i wyróżniający się ogon na dużych polach układanki.",
+  "image": "/generatory/puzzle/ryba.svg",
+  "alias": "Rybka"
+ },
+ {
+  "path": "/generatory/puzzle/ryba/",
+  "title": "Puzzle w kształcie ryby – 14 elementów",
+  "description": "Wygeneruj rybkę z 14 puzzli z własnym wzorem łusek. Sprawdź przebieg falistych połączeń wzdłuż tułowia.",
+  "image": "/generatory/puzzle/ryba.svg",
+  "alias": "Rybka"
+ },
+ {
+  "path": "/generatory/puzzle/serce-30/",
+  "title": "Puzzle w kształcie serca – 30 elementów",
+  "description": "Przygotuj prezent z 30 części w obrysie serca. Rozmieść kolaż wspomnień i sprawdź drobne elementy przy wcięciu.",
+  "image": "/generatory/puzzle/serce.svg",
+  "alias": "Serce"
+ },
+ {
+  "path": "/generatory/puzzle/serce-4/",
+  "title": "Puzzle w kształcie serca – 4 elementy",
+  "description": "Zaprojektuj serce z czterech puzzli jako zaproszenie z ukrytą wiadomością. Pobierz czerwone linie cięcia SVG.",
+  "image": "/generatory/puzzle/serce.svg",
+  "alias": "Serce"
+ },
+ {
+  "path": "/generatory/puzzle/serce/",
+  "title": "Puzzle w kształcie serca – 12 elementów",
+  "description": "Wygeneruj 12 puzzli w kształcie serca na rocznicę. Dopasuj wspólne zdjęcie do dwóch łuków i dolnego czubka.",
+  "image": "/generatory/puzzle/serce.svg",
+  "alias": "Serce"
+ },
+ {
+  "path": "/generatory/puzzle/prostokatne/",
+  "title": "Uniwersalny generator puzzli prostokątnych",
+  "description": "Podaj szerokość, wysokość, kolumny i rzędy. Zaprojektuj od 2 do 2500 puzzli w prostokącie i pobierz SVG do cięcia laserem oraz podgląd PNG.",
+  "image": "/generatory/puzzle/klasyczne.svg",
+  "alias": "Uniwersalny generator puzzli prostokątnych"
+ },
+ {
+  "path": "/generatory/regaly/farby/",
+  "title": "Regał na farby z listwami ochronnymi",
+  "description": "Ustaw wysokość poziomów pod buteleczki i słoiczki z farbą. Wytnij półki z osobnymi listwami przy przedniej krawędzi.",
+  "image": "/generatory/regaly/farby.svg",
+  "alias": "Regał na farby"
+ },
+ {
+  "path": "/generatory/regaly/komoda/",
+  "title": "Komódka ze sklejki z szufladami",
+  "description": "Zaprojektuj małą komodę na biurko z wycięciami na palce. Ustaw luz szuflady i pobierz osobny szablon do próbnego montażu.",
+  "image": "/generatory/regaly/komoda.svg",
+  "alias": "Komódka z szufladami"
+ },
+ {
+  "path": "/generatory/regaly/kostki/",
+  "title": "Regał modułowy z kwadratowymi skrytkami",
+  "description": "Zaplanuj siatkę otwartych przegródek do pracowni. Ustaw kolumny i poziomy pod pojemniki lub kolekcję drobiazgów.",
+  "image": "/generatory/regaly/kostki.svg",
+  "alias": "Regał modułowy"
+ },
+ {
+  "path": "/generatory/regaly/mieszany/",
+  "title": "Regał z otwartą półką i szufladkami",
+  "description": "Połącz szeroką półkę u góry z rzędami szufladek poniżej. Ustaw wysokość komór i rozplanuj miejsce na akcesoria.",
+  "image": "/generatory/regaly/mieszany.svg",
+  "alias": "Regał z otwartą półką"
+ },
+ {
+  "path": "/generatory/regaly/narzedzia/",
+  "title": "Organizer na narzędzia z otworami w blacie",
+  "description": "Zaprojektuj stację na wkrętaki i pędzle. Ustaw średnicę otworów górnej płyty i dobierz wysokość pod wystające trzpienie.",
+  "image": "/generatory/regaly/narzedzia.svg",
+  "alias": "Stacja na narzędzia"
+ },
+ {
+  "path": "/generatory/regaly/otwory/",
+  "title": "Szufladki warsztatowe z otworem na palec",
+  "description": "Wygeneruj szafkę z okrągłymi uchwytami we frontach szuflad. Dopasuj układ do półki i wytnij otwory w tym samym rozkroju.",
+  "image": "/generatory/regaly/otwory.svg",
+  "alias": "Szufladki z otworem"
+ },
+ {
+  "path": "/generatory/regaly/papier/",
+  "title": "Regał na papier A4 z poziomymi półkami",
+  "description": "Podziel ryzy i dokumenty według kolorów lub tematów. Dobierz prześwit na plik kartek i pobierz SVG do cięcia laserem.",
+  "image": "/generatory/regaly/papier.svg",
+  "alias": "Półki na papier A4"
+ },
+ {
+  "path": "/generatory/regaly/podzial/",
+  "title": "Szuflady z wewnętrznymi przegródkami",
+  "description": "Zaplanuj komodę na materiały modelarskie. Wybierz liczbę kanałów w każdej szufladzie oraz pobierz SVG przegród i korpusu.",
+  "image": "/generatory/regaly/podzial.svg",
+  "alias": "Szuflady z przegródkami"
+ },
+ {
+  "path": "/generatory/regaly/polki/",
+  "title": "Regał półkowy ze sklejki na wymiar",
+  "description": "Zaprojektuj otwarty regał na biurko. Wybierz prześwit między półkami i liczbę poziomów, a potem pobierz rozkrój SVG z czopami.",
+  "image": "/generatory/regaly/polki.svg",
+  "alias": "Regał półkowy"
+ },
+ {
+  "path": "/generatory/regaly/srubki/",
+  "title": "Regał na śrubki z wyjmowanymi kasetkami",
+  "description": "Zaprojektuj warsztatowy regał na drobne części z niskimi frontami. Wybierz liczbę kasetek na śruby, nakrętki i podkładki.",
+  "image": "/generatory/regaly/srubki.svg",
+  "alias": "Kasetki na śrubki"
+ },
+ {
+  "path": "/generatory/regaly/tacki/",
+  "title": "Szafka z wysuwanymi tackami A5",
+  "description": "Dopasuj płytkie szuflady do notatek A5, kart i kopert. Wytnij szerokie wybrania na palce i sprawdź luz na papier.",
+  "image": "/generatory/regaly/tacki.svg",
+  "alias": "Wysuwane tacki A5"
+ },
+ {
+  "path": "/generatory/regaly/teczki/",
+  "title": "Pionowy sorter na teczki i katalogi",
+  "description": "Wytnij biurkowy segregator ze skośnymi przegrodami. Dobierz szerokość kieszeni do grzbietów teczek i wzorników.",
+  "image": "/generatory/regaly/teczki.svg",
+  "alias": "Sorter na teczki"
+ },
+ {
+  "path": "/generatory/butelki/dwa-wina/",
+  "title": "Pudełko na dwa wina z okienkami",
+  "description": "Wytnij dwa podłużne okna na etykiety i przegrodę oddzielającą szkło. Ustaw wymiary według większej z dwóch butelek.",
+  "image": "/generatory/butelki/duet.svg",
+  "alias": "Duet z oknami"
+ },
+ {
+  "path": "/generatory/butelki/dwie-ze-sznurkiem/",
+  "title": "Skrzynka na dwie butelki ze sznurkiem",
+  "description": "Przygotuj dwukomorową skrzynkę otwartą od góry. Boczne otwory pozwolą przewlec ozdobne pętle.",
+  "image": "/generatory/butelki/para.svg",
+  "alias": "Dwie butelki ze sznurkiem"
+ },
+ {
+  "path": "/generatory/butelki/nosidlo-4/",
+  "title": "Nosidło na cztery butelki z oknami",
+  "description": "Zbuduj układ 2 × 2 z wysoką przegrodą i wycięciem na dłoń. Dwa okrągłe okna rozjaśnią front nosidła.",
+  "image": "/generatory/butelki/cztery.svg",
+  "alias": "Nosidło na 4 butelki"
+ },
+ {
+  "path": "/generatory/butelki/nosidlo-6/",
+  "title": "Nosidło na sześć piw z rączką",
+  "description": "Dopasuj dwa rzędy po trzy butelki do zestawu piw. Generator wyliczy długość środkowej rączki i cztery poprzeczki.",
+  "image": "/generatory/butelki/szesc.svg",
+  "alias": "Nosidło na 6 butelek"
+ },
+ {
+  "path": "/generatory/butelki/skrzynka-12/",
+  "title": "Skrzynka z przegrodami na dwanaście butelek",
+  "description": "Zaprojektuj skrzynkę ekspozycyjną na trzy rzędy po cztery małe butelki. Sprawdź gabaryty dna i rozstaw dziewięciu przekładek.",
+  "image": "/generatory/butelki/dwanascie.svg",
+  "alias": "Skrzynka na 12 butelek"
+ },
+ {
+  "path": "/generatory/butelki/skrzynka-6/",
+  "title": "Ażurowa skrzynka na sześć butelek piwa",
+  "description": "Przygotuj niską skrzynkę 3 × 2 z bocznymi chwytami i dziewięcioma szczelinami na froncie. Ustaw zapas na obwodzie butelki.",
+  "image": "/generatory/butelki/piwo.svg",
+  "alias": "Skrzynka na 6 piw"
+ },
+ {
+  "path": "/generatory/butelki/trzy-wina/",
+  "title": "Skrzynka prezentowa na trzy wina",
+  "description": "Rozplanuj trzy butelki w jednym rzędzie pod wspólnym wiekiem. Pełny panel z przodu daje miejsce na szeroki grawer.",
+  "image": "/generatory/butelki/trio.svg",
+  "alias": "Trzy wina"
+ },
+ {
+  "path": "/generatory/butelki/whisky/",
+  "title": "Pudełko na whisky z okrągłym oknem",
+  "description": "Przygotuj prostokątne opakowanie na karafkę lub whisky. Okrągłe wycięcie w przedniej ściance odsłoni fragment etykiety.",
+  "image": "/generatory/butelki/whisky.svg",
+  "alias": "Whisky z medalionem"
+ },
+ {
+  "path": "/generatory/butelki/wino-sznurek/",
+  "title": "Opakowanie na wino z oknem i sznurkiem",
+  "description": "Wytnij wysoką osłonę z oknem i otworami na sznurek. Dobierz luz na papier ozdobny wokół butelki.",
+  "image": "/generatory/butelki/sznur.svg",
+  "alias": "Wino ze sznurkiem"
+ },
+ {
+  "path": "/generatory/butelki/wino/",
+  "title": "Skrzynka na wino z nakładanym wiekiem",
+  "description": "Zaprojektuj pełną skrzynkę na jedną butelkę wina. Dopasuj wysokość do korka i zostaw gładki front na dedykację.",
+  "image": "/generatory/butelki/wino.svg",
+  "alias": "Wino z wiekiem"
+ },
+ {
+  "path": "/generatory/napisy/napis-na-drzwi/",
+  "title": "Połączony napis na drzwi lub ścianę",
+  "description": "Zaprojektuj drewniane imię do pokoju albo napis na ścianę bez listwy i szpikulca. Automatyczne mostki łączą litery i polskie znaki.",
+  "image": "/generatory/napisy/sciana.svg",
+  "alias": "Połączony napis na drzwi lub ścianę"
+ },
+ {
+  "path": "/generatory/napisy/napis-z-podstawka/",
+  "title": "Stojący napis z podstawką ze sklejki",
+  "description": "Stwórz dekorację na stół z imieniem lub nazwą firmy. Ustaw głębokość podstawki, grubość sklejki i luz gniazda w SVG.",
+  "image": "/generatory/napisy/podstawka.svg",
+  "alias": "Stojący napis z podstawką ze sklejki"
+ },
+ {
+  "path": "/generatory/napisy/osobne-litery/",
+  "title": "Osobne litery do wycinania laserem",
+  "description": "Przygotuj zestaw luźnych liter bez łączników na szyld, witrynę lub tablicę. Ustaw szerokość całego napisu i odstępy między literami.",
+  "image": "/generatory/napisy/litery.svg",
+  "alias": "Osobne litery do wycinania laserem"
+ },
+ {
+  "path": "/generatory/napisy/szablon-do-malowania/",
+  "title": "Szablon liter do malowania z mostkami",
+  "description": "Wytnij napis w prostokątnej płytce. Mostki podtrzymają wnętrza znaków takich jak A, O i 8, a margines osłoni malowaną powierzchnię.",
+  "image": "/generatory/napisy/szablon.svg",
+  "alias": "Szablon liter do malowania z mostkami"
+ },
+ {
+  "path": "/generatory/napisy/topper-na-tort/",
+  "title": "Topper na tort z własnym napisem",
+  "description": "Wpisz imię lub życzenia, dobierz czcionkę i ustaw długość szpikulca. Pobierz połączony napis na tort jako SVG do cięcia laserem.",
+  "image": "/generatory/napisy/topper.svg",
+  "alias": "Topper na tort z własnym napisem"
+ },
+ {
+  "path": "/generatory/napisy/topper-podwojny/",
+  "title": "Topper ślubny na dwóch szpikulcach",
+  "description": "Połącz imiona pary młodej w jeden topper. Dwa szpikulce pod szerokim napisem pozwalają rozłożyć ciężar dekoracji.",
+  "image": "/generatory/napisy/podwojny.svg",
+  "alias": "Topper ślubny na dwóch szpikulcach"
+ },
+ {
+  "path": "/generatory/lampy/arkady/",
+  "title": "Latarenka LED z arkadami",
+  "description": "Zaprojektuj drewnianą latarenkę z wysokimi oknami zakończonymi łukiem. Dobierz liczbę arkad do szerokości każdego boku.",
+  "image": "/generatory/lampy/okna.svg",
+  "alias": "Lampion z arkadami"
+ },
+ {
+  "path": "/generatory/lampy/diament/",
+  "title": "Wielokątny klosz LED Diament",
+  "description": "Zaprojektuj niski klosz ze spiczastym załamaniem profilu. Dobierz liczbę płaskich żeber i średnicę dekoracji na komodę.",
+  "image": "/generatory/lampy/diament.svg",
+  "alias": "Klosz Diament"
+ },
+ {
+  "path": "/generatory/lampy/dzwon/",
+  "title": "Abażur LED w kształcie dzwonu",
+  "description": "Dopasuj rozkloszowaną osłonę na lampkę stołową. Profil każdego żebra rozszerza się płynnie od wąskiej korony do szerokiego dołu.",
+  "image": "/generatory/lampy/dzwon.svg",
+  "alias": "Abażur Dzwon"
+ },
+ {
+  "path": "/generatory/lampy/fala/",
+  "title": "Abażur z podwójną falą",
+  "description": "Utwórz klosz LED z dwoma wypukłymi pasami i przewężeniem pośrodku. Zmieniaj wysokość fali oraz liczbę żeber ze sklejki.",
+  "image": "/generatory/lampy/fala.svg",
+  "alias": "Abażur Fala"
+ },
+ {
+  "path": "/generatory/lampy/gruszka/",
+  "title": "Lampa LED Gruszka z profilowanych listew",
+  "description": "Zaprojektuj klosz o smukłej szyjce i zaokrąglonej dolnej części. Wytnij komplet identycznych profili z czopami na obu końcach.",
+  "image": "/generatory/lampy/gruszka.svg",
+  "alias": "Lampa Gruszka"
+ },
+ {
+  "path": "/generatory/lampy/gwiazdy/",
+  "title": "Lampion LED z gwiazdkami",
+  "description": "Zaprojektuj nocny lampion ze sklejki. Ustaw liczbę kolumn pięcioramiennych gwiazd i dopasuj otwór do wyjmowanej lampki LED.",
+  "image": "/generatory/lampy/gwiazdy.svg",
+  "alias": "Gwiaździsty lampion"
+ },
+ {
+  "path": "/generatory/lampy/klepsydra/",
+  "title": "Lampa stołowa LED Klepsydra",
+  "description": "Wytnij wklęsłe żebra tworzące symetryczną talię. Dopasuj wysoką dekorację do blatu i średnicy bateryjnego wkładu LED.",
+  "image": "/generatory/lampy/talia.svg",
+  "alias": "Lampa Klepsydra"
+ },
+ {
+  "path": "/generatory/lampy/kolumna/",
+  "title": "Cylindryczna lampa LED Kolumna",
+  "description": "Rozplanuj proste lamele wokół okrągłej podstawy. Ustaw wysokość kolumny i wybierz liczbę prześwitów pomiędzy listwami.",
+  "image": "/generatory/lampy/walec.svg",
+  "alias": "Lampa Kolumna"
+ },
+ {
+  "path": "/generatory/lampy/krople/",
+  "title": "Lampion ze sklejki w krople deszczu",
+  "description": "Rozmieść krople na wysokim lampionie LED. Zaokrąglone otwory ze szpicem tworzą pionowy wzór na każdym panelu.",
+  "image": "/generatory/lampy/krople.svg",
+  "alias": "Lampion krople deszczu"
+ },
+ {
+  "path": "/generatory/lampy/kula/",
+  "title": "Kulisty abażur z drewnianych żeber",
+  "description": "Przygotuj zaokrąglony klosz stołowy z łukowych żeber. Ustaw średnicę na równiku i dobierz rozstaw listew wokół lampki LED.",
+  "image": "/generatory/lampy/kula.svg",
+  "alias": "Abażur Kula"
+ },
+ {
+  "path": "/generatory/lampy/kwiaty/",
+  "title": "Ażurowy lampion w kwiaty",
+  "description": "Wytnij zespół drobnych otworów układających się w ośmiopłatkowe kwiaty. Dopasuj kwadratowy lampion do dekoracji półki.",
+  "image": "/generatory/lampy/kwiat.svg",
+  "alias": "Lampion w kwiaty"
+ },
+ {
+  "path": "/generatory/lampy/pagoda/",
+  "title": "Schodkowy klosz LED Pagoda",
+  "description": "Przygotuj dekoracyjną lampę z dwiema półkami w profilu żeber. Dobierz średnicę dolnego okapu i wysokość pięter.",
+  "image": "/generatory/lampy/pagoda.svg",
+  "alias": "Klosz Pagoda"
+ },
+ {
+  "path": "/generatory/lampy/pasy/",
+  "title": "Lampion z pionowymi szczelinami",
+  "description": "Zbuduj wysoką osłonę z dwoma pasami podłużnych otworów. Naprzemienne długości szczelin nadają każdej ściance regularny rytm.",
+  "image": "/generatory/lampy/zen.svg",
+  "alias": "Lampion w pasy"
+ },
+ {
+  "path": "/generatory/lampy/plaster-miodu/",
+  "title": "Lampion ze wzorem plastra miodu",
+  "description": "Stwórz osłonę LED z przesuniętymi rzędami sześciokątów. Wybierz liczbę komórek w pełnym rzędzie i pobierz SVG do lasera.",
+  "image": "/generatory/lampy/plaster.svg",
+  "alias": "Lampion plaster miodu"
+ },
+ {
+  "path": "/generatory/lampy/romby/",
+  "title": "Geometryczny lampion w romby",
+  "description": "Wytnij rytmiczną kratkę z rombów na czterech bokach lampionu. Dopasuj szerokość bryły i gęstość wzoru do dekoracji stołu.",
+  "image": "/generatory/lampy/romby.svg",
+  "alias": "Lampion w romby"
+ },
+ {
+  "path": "/generatory/azury/cegielki/",
+  "title": "Dekoracyjny panel w cegiełki",
+  "description": "Rozmieść prostokątne otwory z przesunięciem o pół długości. Dopasuj proporcje ramki i skalę wzoru do wypełnienia drzwiczek.",
+  "image": "/generatory/azury/cegly.svg",
+  "alias": "Cegiełki"
+ },
+ {
+  "path": "/generatory/azury/fale/",
+  "title": "Panel ażurowy w fale do cięcia laserem",
+  "description": "Zaprojektuj pasy o sinusoidalnym przebiegu na front szafki lub osłonę. Zmień rozstaw fal i kierunek długich szczelin.",
+  "image": "/generatory/azury/fale.svg",
+  "alias": "Fale"
+ },
+ {
+  "path": "/generatory/azury/gwiazdy/",
+  "title": "Panel z pięcioramiennymi gwiazdami",
+  "description": "Zaprojektuj gwiaździstą przesłonę ze sklejki. Ustaw przesunięte rzędy gwiazd, szerokość ramy i odstępy między otworami.",
+  "image": "/generatory/azury/gwiazdy.svg",
+  "alias": "Gwiazdy"
+ },
+ {
+  "path": "/generatory/azury/koniczyna/",
+  "title": "Ażur z czterolistną koniczyną",
+  "description": "Wytnij powtarzalne czterolistne otwory w ozdobnej płytce. Ustaw szerokość połączeń i promień zaokrąglenia narożników.",
+  "image": "/generatory/azury/koniczyna.svg",
+  "alias": "Koniczyna"
+ },
+ {
+  "path": "/generatory/azury/kratka/",
+  "title": "Prosta kratka z kwadratowymi oczkami",
+  "description": "Zaprojektuj regularną kratkę do cięcia laserem. Ustaw bok oczka, szerokość pełnej ramy i kąt obrotu kwadratowej siatki.",
+  "image": "/generatory/azury/kratka.svg",
+  "alias": "Kratka"
+ },
+ {
+  "path": "/generatory/azury/lamele/",
+  "title": "Panel z podłużnymi szczelinami",
+  "description": "Twórz rzędy wąskich otworów o półokrągłych końcach. Dobierz rytm lameli i ich kierunek na maskownicy ze sklejki.",
+  "image": "/generatory/azury/lamele.svg",
+  "alias": "Lamele"
+ },
+ {
+  "path": "/generatory/azury/liscie/",
+  "title": "Botaniczny ażur z liśćmi",
+  "description": "Przygotuj lekki ornament roślinny z liści nachylonych w przeciwnych kierunkach. Wybierz format i gęstość rytmicznego wzoru.",
+  "image": "/generatory/azury/liscie.svg",
+  "alias": "Liście"
+ },
+ {
+  "path": "/generatory/azury/mandala/",
+  "title": "Geometryczna mandala w pierścieniach",
+  "description": "Rozplanuj koncentryczne pasy ornamentu z przesuniętymi podziałami. Wybierz gęstość pierścieni i liczbę sektorów mandali.",
+  "image": "/generatory/azury/mandala.svg",
+  "alias": "Mandala"
+ },
+ {
+  "path": "/generatory/azury/pajeczyna/",
+  "title": "Generator pajęczyny z wielokątnych obręczy",
+  "description": "Wytnij dekoracyjną sieć z prostych odcinków i promienistych mostków. Dobierz liczbę narożników i odstęp między obręczami.",
+  "image": "/generatory/azury/siec.svg",
+  "alias": "Pajęczyna"
+ },
+ {
+  "path": "/generatory/azury/perforacja/",
+  "title": "Generator perforacji z okrągłymi otworami",
+  "description": "Rozmieść regularne otwory w przesuniętych rzędach. Sprawdź udział wyciętej powierzchni oraz długość linii cięcia przed eksportem.",
+  "image": "/generatory/azury/kolka.svg",
+  "alias": "Okrągła perforacja"
+ },
+ {
+  "path": "/generatory/azury/plaster-miodu/",
+  "title": "Generator plastra miodu do lasera",
+  "description": "Rozmieść sześciokątne otwory w panelu ze sklejki. Ustaw rozstaw komórek, obróć siatkę i pobierz ażurowy panel w SVG.",
+  "image": "/generatory/azury/plaster.svg",
+  "alias": "Plaster miodu"
+ },
+ {
+  "path": "/generatory/azury/promienie-slonca/",
+  "title": "Ażurowe słońce z promieniami",
+  "description": "Zbuduj promienisty panel z centralną tarczą. Ustaw liczbę prostych promieni i dopasuj ich kierunek do krawędzi dekoracji.",
+  "image": "/generatory/azury/slonce.svg",
+  "alias": "Promienie słońca"
+ },
+ {
+  "path": "/generatory/azury/romby/",
+  "title": "Kratownica z rombów na wymiar",
+  "description": "Wytnij skośną kratownicę o wydłużonych oczkach. Ustaw szerokość rombów oraz mostki między sąsiednimi rzędami.",
+  "image": "/generatory/azury/romby.svg",
+  "alias": "Romby"
+ },
+ {
+  "path": "/generatory/azury/rozeta/",
+  "title": "Rozeta z płatków do wycięcia w sklejce",
+  "description": "Utwórz symetryczny ornament z płatkami wokół pełnego środka. Dobierz liczbę płatków i kształt zewnętrzny dekoracji.",
+  "image": "/generatory/azury/rozeta.svg",
+  "alias": "Rozeta"
+ },
+ {
+  "path": "/generatory/azury/rybie-luski/",
+  "title": "Ażurowy panel z motywem rybich łusek",
+  "description": "Zaprojektuj powtarzalne łuki w zamkniętych polach. Ustaw rozmiar łusek na dekoracyjnej osłonie lub froncie mebla.",
+  "image": "/generatory/azury/luski.svg",
+  "alias": "Rybie łuski"
+ },
+ {
+  "path": "/generatory/azury/spirala/",
+  "title": "Spiralny ażur z zakrzywionymi ramionami",
+  "description": "Wytnij spiralną przesłonę z promieniście skręconymi szczelinami. Dopasuj liczbę ramion i szerokość połączeń do średnicy panelu.",
+  "image": "/generatory/azury/spirala.svg",
+  "alias": "Spirala"
+ },
+ {
+  "path": "/generatory/azury/trojkaty/",
+  "title": "Trójkątny ażur geometryczny",
+  "description": "Zbuduj siatkę z trójkątów równobocznych na formatce do lasera. Zmieniaj długość boku komórki oraz grubość połączeń.",
+  "image": "/generatory/azury/trojkaty.svg",
+  "alias": "Trójkąty"
+ },
+ {
+  "path": "/generatory/azury/voronoi/",
+  "title": "Generator mozaiki Voronoi na wymiar",
+  "description": "Wygeneruj nieregularny ażur z wielokątów Voronoi. Przeglądaj różne układy komórek i zapisz numer wybranego wzoru do kolejnego cięcia.",
+  "image": "/generatory/azury/voronoi.svg",
+  "alias": "Mozaika Voronoi"
+ },
+ {
+  "path": "/generatory/azury/wachlarz/",
+  "title": "Panel dekoracyjny z motywem wachlarza",
+  "description": "Ułóż promieniste pola rozchodzące się od dolnej krawędzi. Przygotuj dekoracyjne wypełnienie z łukami i liniami podziału.",
+  "image": "/generatory/azury/wachlarz.svg",
+  "alias": "Wachlarz"
+ },
+ {
+  "path": "/generatory/azury/zygzak/",
+  "title": "Ażurowe pasy w zygzak",
+  "description": "Przygotuj panel z łamanymi pasami i powtarzalnymi wierzchołkami. Zmień skalę zygzaka i obróć wzór względem ramki.",
+  "image": "/generatory/azury/zygzak.svg",
+  "alias": "Zygzak"
+ },
+ {
+  "path": "/generatory/kalkulator/",
+  "title": "Kalkulator kosztów cięcia laserem",
+  "description": "Oblicz koszt cięcia laserem na podstawie długości linii SVG. Uwzględnij materiał, czas pracy, liczbę sztuk, marżę i VAT. Pobierz wycenę w CSV lub wydrukuj.",
+  "image": "/generatory/kalkulator/mini.svg",
+  "alias": ""
+ },
+ {
+  "path": "/generatory/nesting/",
+  "title": "Nesting SVG na arkuszach",
+  "description": "Rozmieść części z wielu SVG na arkuszach sklejki. Ustaw format, marginesy, odstępy i obrót. Sprawdź wykorzystanie materiału i pobierz rozkrój SVG lub ZIP.",
+  "image": "/generatory/nesting/mini.svg",
+  "alias": ""
+ },
+ {
+  "path": "/generatory/stojaki/figurki/",
+  "title": "Podest do gabloty na figurki kolekcjonerskie",
+  "description": "Rozmieść kolekcję na stopniach z pełnymi blatami. Dopasuj szerokość podestu do gabloty i podział głębokości do podstawek figurek.",
+  "image": "/generatory/stojaki/figurki.svg",
+  "alias": "Podest na figurki"
+ },
+ {
+  "path": "/generatory/stojaki/gry/",
+  "title": "Stojak schodkowy na pudełka gier karcianych",
+  "description": "Pokaż fronty pudełek w kilku rzędach. Dopasuj szerokość oparcia i głębokość stopni do małych gier oraz talii w etui.",
+  "image": "/generatory/stojaki/gry.svg",
+  "alias": "Stojak na pudełka gier"
+ },
+ {
+  "path": "/generatory/stojaki/ksiazka/",
+  "title": "Pulpit na otwartą książkę kucharską",
+  "description": "Przygotuj pulpit do czytania przepisów. Dwie pochylone podpory mieszczą grube okładki i zostawiają przestrzeń na grzbiet.",
+  "image": "/generatory/stojaki/ksiazka.svg",
+  "alias": "Podpórka do czytania"
+ },
+ {
+  "path": "/generatory/stojaki/laptop/",
+  "title": "Podstawka chłodząca pod laptopa ze sklejki",
+  "description": "Unieś tył laptopa na dwóch pochyłych płozach. Dobierz długość najazdu i wysokość tylnej krawędzi, pobierz SVG do lasera.",
+  "image": "/generatory/stojaki/laptop.svg",
+  "alias": "Podstawka pod laptop"
+ },
+ {
+  "path": "/generatory/stojaki/perfumy/",
+  "title": "Schodki ekspozycyjne na flakony perfum",
+  "description": "Zaprojektuj schodki na miniatury perfum z pełnymi półkami ze sklejki. Wybierz liczbę stopni i szerokość ekspozycji.",
+  "image": "/generatory/stojaki/perfumy.svg",
+  "alias": "Schodki na perfumy"
+ },
+ {
+  "path": "/generatory/stojaki/pocztowki/",
+  "title": "Wielopoziomowy ekspozytor na pocztówki",
+  "description": "Ułóż widokówki w kilku rzędach na jednym stojaku. Ustaw liczbę poziomów, pochylenie kart i głębokość każdego rzędu.",
+  "image": "/generatory/stojaki/pocztowki.svg",
+  "alias": "Ekspozytor na pocztówki"
+ },
+ {
+  "path": "/generatory/stojaki/sluchawki/",
+  "title": "Wieszak biurkowy na słuchawki nauszne",
+  "description": "Stwórz wolnostojący wieszak na słuchawki z szeroką podporą pałąka, dwiema kolumnami i długimi stopami.",
+  "image": "/generatory/stojaki/sluchawki.svg",
+  "alias": "Stojak na słuchawki"
+ },
+ {
+  "path": "/generatory/stojaki/tablet/",
+  "title": "Stojak na tablet do wycięcia laserem",
+  "description": "Zaprojektuj szeroką podpórkę pod tablet do rozmów i oglądania filmów. Ustaw kąt oparcia oraz rozstaw dwóch płóz.",
+  "image": "/generatory/stojaki/tablet.svg",
+  "alias": "Stojak na tablet"
+ },
+ {
+  "path": "/generatory/stojaki/talerz/",
+  "title": "Podstawka ekspozycyjna na talerz dekoracyjny",
+  "description": "Zaprojektuj podpórkę z dwoma przednimi zaczepami do ekspozycji lekkich talerzy i okrągłych pamiątek.",
+  "image": "/generatory/stojaki/talerz.svg",
+  "alias": "Stojak na talerz"
+ },
+ {
+  "path": "/generatory/stojaki/telefon/",
+  "title": "Podstawka pod telefon ze sklejki",
+  "description": "Wytnij podstawkę pod smartfon z miejscem na przewód między bokami. Dopasuj nachylenie ekranu i miejsce na etui.",
+  "image": "/generatory/stojaki/telefon.svg",
+  "alias": "Podstawka pod telefon"
+ },
+ {
+  "path": "/generatory/stojaki/winyl/",
+  "title": "Stojak na okładkę płyty winylowej",
+  "description": "Wyeksponuj aktualnie odtwarzaną płytę LP. Dobierz płytką półkę do pojedynczej koperty lub rozkładanej okładki.",
+  "image": "/generatory/stojaki/winyl.svg",
+  "alias": "Stojak na okładkę winylu"
+ },
+ {
+  "path": "/generatory/stojaki/wizytowki/",
+  "title": "Stojaczek na wizytówki na ladę",
+  "description": "Wytnij mały wizytownik z otwartym środkiem. Dobierz pojemność do grubości stosu kart i wysokość oparcia do formatu wizytówki.",
+  "image": "/generatory/stojaki/wizytowki.svg",
+  "alias": "Stojak na wizytówki"
+ },
+ {
+  "path": "/generatory/ekspozytory/breloki/",
+  "title": "Ekspozytor na breloki z haczykami",
+  "description": "Wytnij tablicę z osobnymi haczykami na kółka breloków. Ustaw wysięg i liczbę rzędów pod własną kolekcję.",
+  "image": "/generatory/ekspozytory/breloki.svg",
+  "alias": "Haczyki na breloki"
+ },
+ {
+  "path": "/generatory/ekspozytory/broszury/",
+  "title": "Ekspozytor na broszury A5 z podziałem",
+  "description": "Umieść kilka wersji broszur A5 obok siebie. Generator wylicza równe przegródki i wymiary skośnych boków.",
+  "image": "/generatory/ekspozytory/broszury.svg",
+  "alias": "Podwójna kieszeń A5"
+ },
+ {
+  "path": "/generatory/ekspozytory/dlugopisy/",
+  "title": "Ekspozytor na długopisy reklamowe",
+  "description": "Zaprojektuj wysoki wkład na długopisy z okrągłymi otworami. Rozmieść serie kolorystyczne w oddzielnych rzędach.",
+  "image": "/generatory/ekspozytory/dlugopisy.svg",
+  "alias": "Stacja na długopisy"
+ },
+ {
+  "path": "/generatory/ekspozytory/katalogi/",
+  "title": "Ekspozytor na katalogi A4",
+  "description": "Przygotuj szeroką kieszeń na pionowe katalogi A4. Dopasuj plecy, wysokość frontu i pojemność na grzbiety.",
+  "image": "/generatory/ekspozytory/katalogi.svg",
+  "alias": "Teczka na katalogi A4"
+ },
+ {
+  "path": "/generatory/ekspozytory/kolczyki/",
+  "title": "Ekspozytor na kolczyki ze sklejki",
+  "description": "Zaprojektuj panel z parami otworów na kolczyki. Dobierz rozstaw sztyftów, średnicę i liczbę par na stoisko.",
+  "image": "/generatory/ekspozytory/kolczyki.svg",
+  "alias": "Panel na kolczyki"
+ },
+ {
+  "path": "/generatory/ekspozytory/mydla/",
+  "title": "Taca ekspozycyjna na mydełka",
+  "description": "Rozłóż kostki mydła w prostokątnych otworach niskiej tacy. Ustaw niezależnie długość i szerokość wycięcia.",
+  "image": "/generatory/ekspozytory/mydla.svg",
+  "alias": "Taca na mydełka"
+ },
+ {
+  "path": "/generatory/ekspozytory/naszyjniki/",
+  "title": "Wieszak na naszyjniki do cięcia laserem",
+  "description": "Rozmieść łańcuszki w otwartych nacięciach panelu. Ustaw szerokość i głębokość wycięć oraz wysokość ekspozycji.",
+  "image": "/generatory/ekspozytory/naszyjniki.svg",
+  "alias": "Wieszak na naszyjniki"
+ },
+ {
+  "path": "/generatory/ekspozytory/okulary/",
+  "title": "Panel wystawowy na okulary",
+  "description": "Ułóż oprawki w rzędach na pionowym panelu z parami otworów na zauszniki. Dopasuj odległość między otworami do okularów.",
+  "image": "/generatory/ekspozytory/okulary.svg",
+  "alias": "Panel na okulary"
+ },
+ {
+  "path": "/generatory/ekspozytory/olejki/",
+  "title": "Taca na buteleczki olejków",
+  "description": "Zaprojektuj niski ekspozytor na olejki z okrągłymi otworami i pełnym dnem. Dopasuj średnicę do szklanych buteleczek.",
+  "image": "/generatory/ekspozytory/olejki.svg",
+  "alias": "Ekspozytor na olejki"
+ },
+ {
+  "path": "/generatory/ekspozytory/probki/",
+  "title": "Statyw na próbki perfum",
+  "description": "Wytnij statyw z gęstą siatką okrągłych otworów na fiolki zapachowe. Ustaw wysokość pod krótkie atomizery.",
+  "image": "/generatory/ekspozytory/probki.svg",
+  "alias": "Statyw na próbki"
+ },
+ {
+  "path": "/generatory/ekspozytory/przypinki/",
+  "title": "Tablica na przypinki i piny",
+  "description": "Zaprojektuj regularną siatkę pojedynczych otworów do prezentacji kolekcji pinów na targach lub ladzie.",
+  "image": "/generatory/ekspozytory/przypinki.svg",
+  "alias": "Panel na przypinki"
+ },
+ {
+  "path": "/generatory/ekspozytory/spinki/",
+  "title": "Stojak na spinki do włosów",
+  "description": "Przygotuj tablicę z poziomymi szczelinami na klipsy i ozdoby do włosów. Dobierz długość otworów do zapięcia.",
+  "image": "/generatory/ekspozytory/spinki.svg",
+  "alias": "Wystawka na spinki"
+ },
+ {
+  "path": "/generatory/ekspozytory/szminki/",
+  "title": "Ekspozytor na pomadki z kwadratowymi otworami",
+  "description": "Ułóż pomadki w kwadratowych gniazdach i wyeksponuj oznaczenia kolorów. Dobierz bok otworu i wysokość wkładu.",
+  "image": "/generatory/ekspozytory/szminki.svg",
+  "alias": "Wkład na pomadki"
+ },
+ {
+  "path": "/generatory/ekspozytory/ulotki/",
+  "title": "Kieszeń na ulotki DL na ladę",
+  "description": "Wytnij stojącą kieszeń na ulotki DL z niskim progiem i skośnymi bokami. Dopasuj głębokość do nakładu.",
+  "image": "/generatory/ekspozytory/ulotki.svg",
+  "alias": "Kieszeń na ulotki DL"
+ },
+ {
+  "path": "/generatory/ekspozytory/wizytownik/",
+  "title": "Wizytownik wielokomorowy na recepcję",
+  "description": "Rozdziel wizytówki kilku osób na jednej podstawie. Ustaw liczbę komór i niski front ułatwiający wybieranie kart.",
+  "image": "/generatory/ekspozytory/wizytownik.svg",
+  "alias": "Wizytownik z przegrodami"
+ },
+ {
+  "path": "/generatory/organizery/dlugopisy/",
+  "title": "Schodkowy przybornik na długopisy i ołówki",
+  "description": "Zaprojektuj kubki na przybory do pisania na wspólnym dnie. Ustaw liczbę rzędów i wysokość najniższej ścianki.",
+  "image": "/generatory/organizery/dlugopisy.svg",
+  "alias": "Schodkowy przybornik"
+ },
+ {
+  "path": "/generatory/organizery/dokumenty/",
+  "title": "Schodkowy sorter na dokumenty A4",
+  "description": "Podziel dokumenty A4 na pionowe sekcje z rosnącą wysokością przegród. Ustal miejsce na stosy papieru i teczki.",
+  "image": "/generatory/organizery/dokumenty.svg",
+  "alias": "Sorter dokumentów A4"
+ },
+ {
+  "path": "/generatory/organizery/kable/",
+  "title": "Organizer kabli z otwartymi prowadnicami",
+  "description": "Rozdziel przewody USB na biurku. Każdy kanał ma dwa otwarte nacięcia, przez które ułożysz kabel bez przewlekania wtyczki.",
+  "image": "/generatory/organizery/kable.svg",
+  "alias": "Organizer przewodów"
+ },
+ {
+  "path": "/generatory/organizery/karteczki/",
+  "title": "Pojemnik na karteczki z wycięciem na palec",
+  "description": "Wytnij podajnik do kwadratowego bloczka lub luźnych karteczek. Dopasuj wymiary wnętrza i szerokość zagłębienia we froncie.",
+  "image": "/generatory/organizery/karteczki.svg",
+  "alias": "Podajnik karteczek"
+ },
+ {
+  "path": "/generatory/organizery/ladowanie/",
+  "title": "Organizer na telefony z przepustami do ładowania",
+  "description": "Zaprojektuj otwarte przegródki na telefony z wycięciami na przewody z przodu i z tyłu. Dopasuj liczbę stanowisk i prześwit.",
+  "image": "/generatory/organizery/ladowanie.svg",
+  "alias": "Stacja ładowania"
+ },
+ {
+  "path": "/generatory/organizery/listy/",
+  "title": "Segregator na listy i koperty DL",
+  "description": "Ustaw korespondencję w kilku rzędach z łukowymi wycięciami na środku. Wybierz szerokość pod koperty i wysokość przedniego progu.",
+  "image": "/generatory/organizery/listy.svg",
+  "alias": "Sortownik korespondencji"
+ },
+ {
+  "path": "/generatory/organizery/pieczatki/",
+  "title": "Przybornik na pieczątki biurowe",
+  "description": "Rozdziel automaty i datowniki na komory z wybraniami na uchwyt. Ustaw rozstaw według najszerszej podstawy stempla.",
+  "image": "/generatory/organizery/pieczatki.svg",
+  "alias": "Stojak na pieczątki"
+ },
+ {
+  "path": "/generatory/organizery/piornik/",
+  "title": "Otwarty piórnik na przybory kreślarskie",
+  "description": "Przygotuj podłużne przegródki na ołówki, cienkopisy i pędzle. Środkowe wybrania w ściankach ułatwiają chwytanie narzędzi.",
+  "image": "/generatory/organizery/piornik.svg",
+  "alias": "Piórnik na biurko"
+ },
+ {
+  "path": "/generatory/organizery/spinacze/",
+  "title": "Organizer na spinacze i gumki ze skośnymi bokami",
+  "description": "Zbuduj niski przybornik z osobnymi komorami na spinacze, klipsy i gumki. Dopasuj wysokość przedniej krawędzi boczków.",
+  "image": "/generatory/organizery/spinacze.svg",
+  "alias": "Pojemnik na spinacze"
+ },
+ {
+  "path": "/generatory/organizery/zestaw/",
+  "title": "Organizer biurkowy na notes i akcesoria",
+  "description": "Połącz dwie szerokie kieszenie z przodu z rzędem wysokich komór na nożyczki, markery i przybory biurowe.",
+  "image": "/generatory/organizery/zestaw.svg",
+  "alias": "Organizer wielofunkcyjny"
+ },
+ {
+  "path": "/generatory/swieta/adwent/",
+  "title": "Kalendarz adwentowy w kształcie domku",
+  "description": "Przygotuj planszę na 24 lekkie paczuszki w czterech rzędach. Dobierz szerokość domku i średnicę otworów na sznurki.",
+  "image": "/generatory/swieta/adwent.svg",
+  "alias": "Kalendarz z daszkiem"
+ },
+ {
+  "path": "/generatory/swieta/aniol/",
+  "title": "Stojący anioł ze skrzydłami i gwiazdą",
+  "description": "Dobierz rozpiętość skrzydeł anioła na wigilijny stół. Pobierz sylwetkę z ażurową suknią i osobną podstawką.",
+  "image": "/generatory/swieta/aniol.svg",
+  "alias": "Anioł ze skrzydłami"
+ },
+ {
+  "path": "/generatory/swieta/balwan/",
+  "title": "Bałwan w kapeluszu na parapet",
+  "description": "Wytnij bałwana z marchewkowym nosem i trzema guzikami. Wybierz szerokość dolnej kuli i pobierz figurkę wraz ze stopą.",
+  "image": "/generatory/swieta/balwan.svg",
+  "alias": "Bałwan w kapeluszu"
+ },
+ {
+  "path": "/generatory/swieta/bory/",
+  "title": "Świecznik LED z trzema choinkami",
+  "description": "Wytnij osłonę na lampkę LED z motywem wysokiego drzewa i dwóch małych choinek. Ustaw wysokość ścianek i szerokość dna.",
+  "image": "/generatory/swieta/bory.svg",
+  "alias": "Świecznik LED z lasem"
+ },
+ {
+  "path": "/generatory/swieta/domek/",
+  "title": "Zimowy domek ze sklejki do makiety",
+  "description": "Utwórz fasadę z kominem, dwoma oknami i gwiazdą pod dachem. Dopasuj szerokość do świątecznego miasteczka.",
+  "image": "/generatory/swieta/domek.svg",
+  "alias": "Domek zimowy"
+ },
+ {
+  "path": "/generatory/swieta/drzewko/",
+  "title": "Płaska choinka na wstążce",
+  "description": "Wytnij małą choinkę z trzema okrągłymi ozdobami i gwiazdą nad pniem. Dobierz wielkość pod stroik lub paczkę.",
+  "image": "/generatory/swieta/drzewko.svg",
+  "alias": "Choinka na wstążce"
+ },
+ {
+  "path": "/generatory/swieta/dzwonek/",
+  "title": "Dzwonek choinkowy z gwiazdą",
+  "description": "Przygotuj płaską zawieszkę w kształcie dzwonka z wyciętym ornamentem i dolną szczeliną.",
+  "image": "/generatory/swieta/dzwonek.svg",
+  "alias": "Dzwoneczek"
+ },
+ {
+  "path": "/generatory/swieta/grudzien/",
+  "title": "Choinkowy kalendarz adwentowy na 24 dni",
+  "description": "Wytnij choinkę z pięcioma rzędami na adwentowe wiadomości. Pobierz szablon planszy i wydrukuj osobne numery od 1 do 24.",
+  "image": "/generatory/swieta/grudzien.svg",
+  "alias": "Kalendarz w kształcie świerka"
+ },
+ {
+  "path": "/generatory/swieta/gwiazda/",
+  "title": "Ośmioramienna gwiazda betlejemska SVG",
+  "description": "Zaprojektuj gwiazdę do okna z mniejszą gwiazdą wyciętą w środku. Dopasuj otwór na żyłkę w górnym ramieniu.",
+  "image": "/generatory/swieta/gwiazda.svg",
+  "alias": "Gwiazda betlejemska"
+ },
+ {
+  "path": "/generatory/swieta/gwiazdki/",
+  "title": "Bombka z pięcioma gwiazdami do lasera",
+  "description": "Przygotuj okrągłą bombkę z gwiazdami różnej wielkości. Ustaw średnicę zawieszki i otwór na sznurek.",
+  "image": "/generatory/swieta/gwiazdki.svg",
+  "alias": "Bombka w gwiazdy"
+ },
+ {
+  "path": "/generatory/swieta/jodla/",
+  "title": "Jodła 3D ze sklejki na świąteczny stół",
+  "description": "Wytnij przestrzenną jodłę o trzech piętrach gałęzi. Ustaw wysokość, szerokość korony i luz na skrzyżowaniu płyt.",
+  "image": "/generatory/swieta/jodla.svg",
+  "alias": "Jodła 3D"
+ },
+ {
+  "path": "/generatory/swieta/las/",
+  "title": "Bombka z wyciętą choinką",
+  "description": "Wytnij bombkę z leśnym motywem w środku. Ustal szerokość koła i średnicę otworu pod tasiemkę.",
+  "image": "/generatory/swieta/las.svg",
+  "alias": "Bombka z choinką"
+ },
+ {
+  "path": "/generatory/swieta/niebo/",
+  "title": "Świecznik LED z pięcioma gwiazdami",
+  "description": "Zbuduj kwadratową osłonę z gwiazdą pośrodku każdej ścianki i czterema mniejszymi otworami w narożnikach.",
+  "image": "/generatory/swieta/niebo.svg",
+  "alias": "Świecznik LED w gwiazdy"
+ },
+ {
+  "path": "/generatory/swieta/okna/",
+  "title": "Świąteczny lampion LED z okienkami",
+  "description": "Stwórz lampion przypominający rozświetlone zimowe okna. Każda ścianka ma cztery prostokątne otwory i gwiazdę.",
+  "image": "/generatory/swieta/okna.svg",
+  "alias": "Lampion LED z okienkami"
+ },
+ {
+  "path": "/generatory/swieta/piernik/",
+  "title": "Piernikowy ludzik ze sklejki na choinkę",
+  "description": "Zaprojektuj zawieszkę z oczami i guzikami w kształcie świątecznego pierniczka. Dobierz rozstaw rąk przez zmianę szerokości.",
+  "image": "/generatory/swieta/piernik.svg",
+  "alias": "Piernikowy ludzik"
+ },
+ {
+  "path": "/generatory/swieta/platek/",
+  "title": "Śnieżynka z sześcioma otworami",
+  "description": "Wygeneruj symetryczny płatek śniegu z gwiaździstym środkiem i dwunastoma promieniami na brzegu.",
+  "image": "/generatory/swieta/platek.svg",
+  "alias": "Śnieżynka"
+ },
+ {
+  "path": "/generatory/swieta/prezent/",
+  "title": "Zawieszka prezent z kokardą",
+  "description": "Wytnij paczkę z ażurową kokardą i skrzyżowanymi pasami wstążki. Ustaw szerokość pudełka do ozdobienia upominku.",
+  "image": "/generatory/swieta/prezent.svg",
+  "alias": "Paczka z kokardą"
+ },
+ {
+  "path": "/generatory/swieta/rekawica/",
+  "title": "Świąteczna rękawiczka z ażurową gwiazdą",
+  "description": "Wytnij rękawiczkę z mankietem i sześcioramienną gwiazdą. Dobierz rozmiar na zimową girlandę.",
+  "image": "/generatory/swieta/rekawica.svg",
+  "alias": "Rękawiczka"
+ },
+ {
+  "path": "/generatory/swieta/renifer/",
+  "title": "Renifer z porożem na drewnianej stopie",
+  "description": "Zaprojektuj sylwetkę głowy renifera z wyciętymi oczami i nosem. Generator dopasuje podstawę do rozpiętości poroża.",
+  "image": "/generatory/swieta/renifer.svg",
+  "alias": "Renifer na podstawce"
+ },
+ {
+  "path": "/generatory/swieta/serce/",
+  "title": "Serce na choinkę z gwiazdką",
+  "description": "Stwórz drewniane serce do prezentu lub na gałązkę. Dobierz rozmiar otworu poniżej wcięcia serca.",
+  "image": "/generatory/swieta/serce.svg",
+  "alias": "Serce z gwiazdką"
+ },
+ {
+  "path": "/generatory/swieta/skarpeta/",
+  "title": "Mikołajkowa skarpeta z dwiema gwiazdami",
+  "description": "Wytnij zawieszkę z szerokim mankietem i gwiazdami na cholewce oraz stopie. Ustaw wielkość dekoracji na paczkę.",
+  "image": "/generatory/swieta/skarpeta.svg",
+  "alias": "Skarpeta na prezenty"
+ },
+ {
+  "path": "/generatory/swieta/snieg/",
+  "title": "Bombka w śnieżki z koncentrycznym wzorem",
+  "description": "Zaprojektuj ażurową bombkę z dwoma kręgami śnieżek. Wybierz wielkość dekoracji na gałązkę lub do okna.",
+  "image": "/generatory/swieta/snieg.svg",
+  "alias": "Bombka w śnieżki"
+ },
+ {
+  "path": "/generatory/swieta/sosna/",
+  "title": "Smukła sosna 3D do wycięcia laserem",
+  "description": "Zaprojektuj wysoką sosnę z pięcioma poziomami gałęzi. Pobierz dwa przecinające się profile na zimową makietę.",
+  "image": "/generatory/swieta/sosna.svg",
+  "alias": "Sosna 3D"
+ },
+ {
+  "path": "/generatory/swieta/swierk/",
+  "title": "Świerk 3D z głębokimi wcięciami",
+  "description": "Dobierz rozmiar czteropiętrowego świerka na parapet. Dopasuj szczelinę krzyżową do zmierzonej grubości sklejki.",
+  "image": "/generatory/swieta/swierk.svg",
+  "alias": "Świerk 3D"
+ },
+ {
+  "path": "/generatory/swieta/zamiec/",
+  "title": "Lampion LED z zimową rozetą",
+  "description": "Dobierz wymiary ażurowego lampionu z dwoma pierścieniami otworów i gwiazdą w centrum każdej ścianki.",
+  "image": "/generatory/swieta/zamiec.svg",
+  "alias": "Lampion LED w śniegu"
+ },
+ {
+  "path": "/generatory/slub/butelka/",
+  "title": "Zawieszka na butelkę weselną z własnym napisem",
+  "description": "Wytnij pionowy bilecik do przewiązania na szyjce butelki. Ustaw otwór pod tasiemkę i treść graweru poniżej łuku.",
+  "image": "/generatory/slub/butelka.svg",
+  "alias": "Bilecik na butelkę"
+ },
+ {
+  "path": "/generatory/slub/ciasto/",
+  "title": "Topper weselny na dwóch nóżkach z napisem",
+  "description": "Wytnij prostokątną tabliczkę z dwoma szpikulcami na tort. Wybierz szerokość napisu przez zmianę rozmiaru dekoracji.",
+  "image": "/generatory/slub/ciasto.svg",
+  "alias": "Topper na dwóch nóżkach"
+ },
+ {
+  "path": "/generatory/slub/dwie/",
+  "title": "Szkatułka ślubna na obrączki z dwiema komorami",
+  "description": "Rozdziel obrączki środkową przegrodą i dodaj imiona na zdejmowanym wieczku. Dopasuj szerokość obu komór do wkładów.",
+  "image": "/generatory/slub/dwie.svg",
+  "alias": "Szkatułka z przegrodą"
+ },
+ {
+  "path": "/generatory/slub/dziekujemy/",
+  "title": "Zawieszki z podziękowaniem dla gości weselnych",
+  "description": "Zaprojektuj bileciki ze ściętymi narożnikami do woreczków i pudełek. Dodaj imiona gości albo krótki napis z podziękowaniem.",
+  "image": "/generatory/slub/dziekujemy.svg",
+  "alias": "Zawieszka na upominek"
+ },
+ {
+  "path": "/generatory/slub/listek/",
+  "title": "Winietka listek na wesele w stylu rustykalnym",
+  "description": "Zaprojektuj podłużne listki na talerze. Przygotuj kilka imion w jednym pliku z osobnymi kolorami do cięcia i graweru.",
+  "image": "/generatory/slub/listek.svg",
+  "alias": "Winietka listek"
+ },
+ {
+  "path": "/generatory/slub/luk/",
+  "title": "Winietka ślubna z łukiem i imieniem",
+  "description": "Wklej listę gości i przygotuj serię drewnianych winietek z półokrągłą górą. Imiona zamienią się w krzywe do grawerowania.",
+  "image": "/generatory/slub/luk.svg",
+  "alias": "Winietka z łukiem"
+ },
+ {
+  "path": "/generatory/slub/menu/",
+  "title": "Tabliczki na słodki stół i bufet weselny",
+  "description": "Przygotuj stojące etykiety z nazwami deserów i potraw. Każda pozycja listy otrzyma osobną tabliczkę ze ściętymi rogami.",
+  "image": "/generatory/slub/menu.svg",
+  "alias": "Tabliczka na bufet"
+ },
+ {
+  "path": "/generatory/slub/obraczki/",
+  "title": "Pudełko na obrączki z grawerowanym wiekiem",
+  "description": "Przygotuj szkatułkę na dwie obrączki ułożone na jednej poduszce. Ustaw zewnętrzne wymiary, luz wkładki i inicjały na wieczku.",
+  "image": "/generatory/slub/obraczki.svg",
+  "alias": "Pudełko na obrączki"
+ },
+ {
+  "path": "/generatory/slub/romb/",
+  "title": "Numer stołu Art Déco ze schodkowym zwieńczeniem",
+  "description": "Zaprojektuj stojący numer na przyjęcie w stylu Art Déco. Dobierz szerokość stopniowanej tabliczki, wysokość i głębokość stopy.",
+  "image": "/generatory/slub/romb.svg",
+  "alias": "Numer stołu Art Déco"
+ },
+ {
+  "path": "/generatory/slub/serce/",
+  "title": "Winietki w kształcie serca na wesele",
+  "description": "Wytnij serca z imionami gości na stół weselny. Dopasuj proporcje serca i wybierz krój napisu do grawerowania.",
+  "image": "/generatory/slub/serce.svg",
+  "alias": "Winietka serce"
+ },
+ {
+  "path": "/generatory/slub/serwetka/",
+  "title": "Drewniany pierścień na serwetkę z imieniem",
+  "description": "Połącz winietkę i obrączkę na serwetkę. Dopasuj średnicę okrągłego wycięcia do zwiniętej tkaniny i dodaj imię nad otworem.",
+  "image": "/generatory/slub/serwetka.svg",
+  "alias": "Pierścień na serwetkę"
+ },
+ {
+  "path": "/generatory/slub/stol/",
+  "title": "Łukowy numer stołu weselnego na podstawce",
+  "description": "Wygeneruj numerki stołów z osobnymi podstawami na czop. Wpisz numery w kolejnych wierszach i pobierz wspólny rozkrój.",
+  "image": "/generatory/slub/stol.svg",
+  "alias": "Numer stołu na podstawce"
+ },
+ {
+  "path": "/generatory/slub/szesciokat/",
+  "title": "Sześciokątny numer stołu ze sklejki",
+  "description": "Wybierz proporcje sześciokątnej tabliczki z numerem lub krótką nazwą stołu. Pobierz kontur, podstawę i napis w SVG.",
+  "image": "/generatory/slub/szesciokat.svg",
+  "alias": "Numer stołu w sześciokącie"
+ },
+ {
+  "path": "/generatory/slub/tort/",
+  "title": "Ślubny topper serce z imionami pary młodej",
+  "description": "Zaprojektuj pełne serce z grawerem i pojedynczą nóżką. Ustaw szerokość dekoracji oraz długość części pod sercem.",
+  "image": "/generatory/slub/tort.svg",
+  "alias": "Topper z sercem"
+ },
+ {
+  "path": "/generatory/slub/witamy/",
+  "title": "Ślubna tablica powitalna do zawieszenia",
+  "description": "Stwórz tablicę z imionami pary młodej i dwoma otworami na linki. Dopasuj łukowatą górę do szerokości stelaża.",
+  "image": "/generatory/slub/witamy.svg",
+  "alias": "Tablica powitalna"
+ },
+ {
+  "path": "/generatory/dekoracje/adres/",
+  "title": "Numer domu z nazwą ulicy i daszkiem",
+  "description": "Zaprojektuj tablicę w kształcie domu z czterema otworami. Umieść numer budynku nad nazwą ulicy i pobierz SVG z osobnym grawerem.",
+  "image": "/generatory/dekoracje/adres.svg",
+  "alias": "Numer domu z ulicą"
+ },
+ {
+  "path": "/generatory/dekoracje/chmurka/",
+  "title": "Chmurka z imieniem na drzwi pokoju",
+  "description": "Wytnij chmurkę z imieniem dziecka, dwoma otworami i falistą krawędzią. Zmień proporcje ozdoby i zaplanuj grawer.",
+  "image": "/generatory/dekoracje/chmurka.svg",
+  "alias": "Chmurka z imieniem"
+ },
+ {
+  "path": "/generatory/dekoracje/doniczka/",
+  "title": "Kwietnik stołowy na jedną doniczkę",
+  "description": "Dopasuj drewnianą osłonę z okrągłym otworem do jednej doniczki. Dodaj nazwę rośliny z przodu i pobierz sześć części SVG.",
+  "image": "/generatory/dekoracje/doniczka.svg",
+  "alias": "Kwietnik pojedynczy"
+ },
+ {
+  "path": "/generatory/dekoracje/drzwi/",
+  "title": "Owalna tabliczka na drzwi z nazwą pomieszczenia",
+  "description": "Wykonaj spójny zestaw owalnych oznaczeń do łazienki, kuchni i pracowni. Wpisz po jednej nazwie w każdym wierszu.",
+  "image": "/generatory/dekoracje/drzwi.svg",
+  "alias": "Owalna tabliczka na drzwi"
+ },
+ {
+  "path": "/generatory/dekoracje/duet/",
+  "title": "Podwójna ramka na dwa zdjęcia obok siebie",
+  "description": "Zaprojektuj dyptyk z dwoma oknami i wspólnym podpisem. Generator wyliczy szerokość oprawy z wymiarów jednej fotografii.",
+  "image": "/generatory/dekoracje/duet.svg",
+  "alias": "Ramka na dwa zdjęcia"
+ },
+ {
+  "path": "/generatory/dekoracje/gory/",
+  "title": "Panorama gór z nazwą wyprawy",
+  "description": "Wytnij ścienną dekorację z trzema szczytami. Dodaj nazwę pasma, datę wycieczki albo imiona uczestników wyprawy.",
+  "image": "/generatory/dekoracje/gory.svg",
+  "alias": "Panorama gór"
+ },
+ {
+  "path": "/generatory/dekoracje/klamka/",
+  "title": "Zawieszka na klamkę z własnym komunikatem",
+  "description": "Zaprojektuj zawieszkę do gabinetu, sypialni lub pokoju gościnnego. Dobierz otwór do uchwytu i dodaj własny komunikat.",
+  "image": "/generatory/dekoracje/klamka.svg",
+  "alias": "Zawieszka na klamkę"
+ },
+ {
+  "path": "/generatory/dekoracje/luk/",
+  "title": "Ramka z łukowym oknem na wymienne zdjęcie",
+  "description": "Podaj wymiary odbitki i wytnij ramkę z łukiem, pełnymi plecami i prowadnicami. Dodaj podpis na dolnym pasie.",
+  "image": "/generatory/dekoracje/luk.svg",
+  "alias": "Ramka z łukiem"
+ },
+ {
+  "path": "/generatory/dekoracje/mieszkanie/",
+  "title": "Ośmiokątny numer mieszkania na drzwi",
+  "description": "Przygotuj serię numerów lokali na jednakowych ośmiokątnych tabliczkach. Wklej numery z literami i dobierz krój cyfr.",
+  "image": "/generatory/dekoracje/mieszkanie.svg",
+  "alias": "Numer mieszkania"
+ },
+ {
+  "path": "/generatory/dekoracje/owal/",
+  "title": "Owalna ramka portretowa z podpisem",
+  "description": "Przygotuj prostokątną oprawę z owalnym oknem na portret. Dopasuj odbitkę, margines i napis pod fotografią.",
+  "image": "/generatory/dekoracje/owal.svg",
+  "alias": "Ramka owalna"
+ },
+ {
+  "path": "/generatory/dekoracje/para/",
+  "title": "Podwójny kwietnik na dwie doniczki",
+  "description": "Ustaw dwie rośliny na wspólnej podstawie z grawerowanym frontem. Dobierz średnicę obu otworów i wymiary korpusu.",
+  "image": "/generatory/dekoracje/para.svg",
+  "alias": "Kwietnik podwójny"
+ },
+ {
+  "path": "/generatory/dekoracje/rodzina/",
+  "title": "Domek z nazwiskiem rodziny na ścianę",
+  "description": "Wykonaj dekorację do przedpokoju w kształcie domku z kominem. Wpisz rodzinne hasło i nazwisko w dwóch liniach.",
+  "image": "/generatory/dekoracje/rodzina.svg",
+  "alias": "Domek rodzinny"
+ },
+ {
+  "path": "/generatory/dekoracje/slonce/",
+  "title": "Słońce z napisem do pokoju dziecięcego",
+  "description": "Zaprojektuj słońce o szesnastu promieniach z imieniem lub powitaniem w środku. Ustaw wymiary i średnicę otworów do zawieszenia.",
+  "image": "/generatory/dekoracje/slonce.svg",
+  "alias": "Słońce na ścianę"
+ },
+ {
+  "path": "/generatory/dekoracje/ulica/",
+  "title": "Szyld uliczny ze ściętymi narożnikami",
+  "description": "Ułóż nazwę ulicy i numer w jednym długim wierszu. Ustaw proporcje szyldu i średnicę bocznych otworów montażowych.",
+  "image": "/generatory/dekoracje/ulica.svg",
+  "alias": "Szyld uliczny"
+ },
+ {
+  "path": "/generatory/dekoracje/ziola/",
+  "title": "Zielnik kuchenny na trzy doniczki z ziołami",
+  "description": "Zbuduj niski kwietnik na parapet z trzema miejscami na zioła. Dopasuj głębokość do parapetu i wygraweruj podpis na froncie.",
+  "image": "/generatory/dekoracje/ziola.svg",
+  "alias": "Zielnik na parapet"
+ },
+ {
+  "path": "/generatory/planszowe/domino/",
+  "title": "Domino ze sklejki z grawerowanymi oczkami",
+  "description": "Zaprojektuj drewniane domino od podwójnej trójki do podwójnej szóstki. Wybierz krótszy bok kamienia i zakres oczek.",
+  "image": "/generatory/planszowe/domino.svg",
+  "alias": "Domino"
+ },
+ {
+  "path": "/generatory/planszowe/kolko/",
+  "title": "Kółko i krzyżyk na drewnianej planszy",
+  "description": "Zaprojektuj podróżną grę z dziewięcioma polami, pięcioma krzyżykami i czterema kółkami. Zmień rozmiar planszy przez szerokość pola.",
+  "image": "/generatory/planszowe/kolko.svg",
+  "alias": "Kółko i krzyżyk"
+ },
+ {
+  "path": "/generatory/planszowe/mlyn/",
+  "title": "Młynek na 24 punktach z pionkami",
+  "description": "Wygeneruj planszę do młynka z trzema kwadratami, łącznikami i dziewięcioma krążkami dla każdej strony. Dobierz rozstaw punktów.",
+  "image": "/generatory/planszowe/mlyn.svg",
+  "alias": "Młynek"
+ },
+ {
+  "path": "/generatory/planszowe/nim/",
+  "title": "Gra Nim z drewnianymi żetonami",
+  "description": "Przygotuj zestaw do strategicznej gry Nim. Wybierz od trzech do siedmiu rzędów i rozmiar żetonów wycinanych ze sklejki.",
+  "image": "/generatory/planszowe/nim.svg",
+  "alias": "Nim"
+ },
+ {
+  "path": "/generatory/planszowe/pary/",
+  "title": "Gra w pary z symbolami geometrycznymi",
+  "description": "Wytnij od 4 do 12 par kwadratowych kartoników ze sklejki. Wybierz wielkość kafelków i przygotuj grawer na jednej stronie.",
+  "image": "/generatory/planszowe/pary.svg",
+  "alias": "Gra w pary"
+ },
+ {
+  "path": "/generatory/planszowe/pentomino/",
+  "title": "Pentomino – 12 figur z pięciu kwadratów",
+  "description": "Wygeneruj dwanaście różnych pentomin do wycięcia laserem. Jeden wymiar określa bok modułu i wielkość prostokąta końcowego.",
+  "image": "/generatory/planszowe/pentomino.svg",
+  "alias": "Pentomino"
+ },
+ {
+  "path": "/generatory/planszowe/piatka/",
+  "title": "Pięć w rzędzie na planszy z żetonami",
+  "description": "Zaprojektuj planszę z 9, 11 lub 13 polami na boku i pełnym zapasem dwóch rodzajów żetonów. Wybierz wymiar pola pod własny stół.",
+  "image": "/generatory/planszowe/piatka.svg",
+  "alias": "Pięć w rzędzie"
+ },
+ {
+  "path": "/generatory/planszowe/pietnastka/",
+  "title": "Przesuwanka liczbowa z ramką i dnem",
+  "description": "Zaprojektuj przesuwankę 3 × 3, 4 × 4 lub 5 × 5. Ustaw bok kafelka i luz pomiędzy pełnym układem a ramką.",
+  "image": "/generatory/planszowe/pietnastka.svg",
+  "alias": "Przesuwanka"
+ },
+ {
+  "path": "/generatory/planszowe/samotnik/",
+  "title": "Samotnik angielski na 33 polach",
+  "description": "Wytnij planszę z krzyżowym układem 33 punktów i 32 pionkami. Ustaw odległość między punktami, by wygodnie chwytać krążki.",
+  "image": "/generatory/planszowe/samotnik.svg",
+  "alias": "Samotnik krzyżowy"
+ },
+ {
+  "path": "/generatory/planszowe/sudoku/",
+  "title": "Sudoku 4 × 4 z ruchomymi cyframi",
+  "description": "Wytnij małe sudoku na szesnaście pól z wyraźnym podziałem na cztery bloki. Każda cyfra od 1 do 4 występuje na czterech płytkach.",
+  "image": "/generatory/planszowe/sudoku.svg",
+  "alias": "Sudoku 4 × 4"
+ },
+ {
+  "path": "/generatory/planszowe/suma/",
+  "title": "Kwadrat magiczny 3 × 3 z liczbami od 1 do 9",
+  "description": "Wykonaj drewnianą układankę matematyczną z dziewięcioma różnymi liczbami. Dobierz rozmiar pól planszy oraz pasujących kafelków.",
+  "image": "/generatory/planszowe/suma.svg",
+  "alias": "Kwadrat magiczny"
+ },
+ {
+  "path": "/generatory/planszowe/tangram/",
+  "title": "Tangram z siedmiu figur do lasera",
+  "description": "Wytnij klasyczny tangram z pięciu trójkątów, kwadratu i równoległoboku. Ustaw moduł, który stanowi ćwierć boku złożonego kwadratu.",
+  "image": "/generatory/planszowe/tangram.svg",
+  "alias": "Tangram"
+ },
+ {
+  "path": "/generatory/planszowe/trojkat/",
+  "title": "Trójkątny samotnik z 15 punktami",
+  "description": "Zbuduj trójkątną łamigłówkę z pięcioma rzędami punktów i czternastoma pionkami. Wybierz rozstaw w siatce trójkątnej.",
+  "image": "/generatory/planszowe/trojkat.svg",
+  "alias": "Samotnik trójkątny"
+ },
+ {
+  "path": "/generatory/planszowe/warcaby/",
+  "title": "Warcaby 8 × 8 i 10 × 10 do wycięcia laserem",
+  "description": "Dopasuj rozmiar pola i wybierz planszę z 24 lub 40 pionkami. SVG zawiera szachownicę i dwa zestawy krążków.",
+  "image": "/generatory/planszowe/warcaby.svg",
+  "alias": "Warcaby"
+ },
+ {
+  "path": "/generatory/planszowe/zaby/",
+  "title": "Skaczące żabki – łamigłówka z zamianą stron",
+  "description": "Wytnij jednorzędową planszę i dwie grupy krążków. Ustaw od dwóch do sześciu pionków na stronę i zostaw wolny środek.",
+  "image": "/generatory/planszowe/zaby.svg",
+  "alias": "Skaczące żabki"
+ },
+ {
+  "path": "/generatory/ogrod/budka/",
+  "title": "Budka lęgowa z okrągłym otworem wlotowym",
+  "description": "Przygotuj szablon budki z wentylacją, odpływami i zdejmowanym dachem. Dopasuj średnicę wlotu i głębokość wnętrza do wybranego gatunku.",
+  "image": "/generatory/ogrod/budka.svg",
+  "alias": "Budka z okrągłym wlotem"
+ },
+ {
+  "path": "/generatory/ogrod/karmnik/",
+  "title": "Karmnik dla ptaków z dachem i oknami",
+  "description": "Wytnij karmnik z szerokim dostępem od przodu i tyłu, bocznymi oknami i czterema odpływami. Ustaw wymiary tacy i okapu.",
+  "image": "/generatory/ogrod/karmnik.svg",
+  "alias": "Karmnik z daszkiem"
+ },
+ {
+  "path": "/generatory/ogrod/kratka/",
+  "title": "Kratka do pnączy z dwiema nóżkami",
+  "description": "Wytnij podporę do roślin doniczkowych z prostokątnymi oczkami. Ustaw szerokość, wysokość nad ziemią i długość części wsuwanej w podłoże.",
+  "image": "/generatory/ogrod/kratka.svg",
+  "alias": "Kratka do pnączy"
+ },
+ {
+  "path": "/generatory/ogrod/murarki/",
+  "title": "Domek dla murarek z półkami na trzcinę",
+  "description": "Zaprojektuj otwartą obudowę na wymienne pęczki trzciny. Wybierz liczbę poziomów, długość miejsca na rurki i osłonę przed deszczem.",
+  "image": "/generatory/ogrod/murarki.svg",
+  "alias": "Domek dla murarek"
+ },
+ {
+  "path": "/generatory/ogrod/narzedzia/",
+  "title": "Ścienny wieszak na lekkie narzędzia ogrodowe",
+  "description": "Przygotuj półkę z otwartymi szczelinami, tylną listwą i dwoma wspornikami. Ustaw liczbę uchwytów i szerokość nacięć.",
+  "image": "/generatory/ogrod/narzedzia.svg",
+  "alias": "Wieszak na narzędzia"
+ },
+ {
+  "path": "/generatory/ogrod/nasiona/",
+  "title": "Sorter na torebki nasion z rosnącymi przegrodami",
+  "description": "Podziel nasiona na rzędy i kolumny w otwartym organizerze do suchego pomieszczenia. Dobierz rozmiar kieszeni do saszetek.",
+  "image": "/generatory/ogrod/nasiona.svg",
+  "alias": "Sorter nasion"
+ },
+ {
+  "path": "/generatory/ogrod/owady/",
+  "title": "Hotel dla owadów z osobnymi komorami",
+  "description": "Ustaw liczbę rzędów i kolumn w drewnianym domku dla owadów. Generator oblicza półki, prostokątne przegrody i skośne wkłady pod dachem.",
+  "image": "/generatory/ogrod/owady.svg",
+  "alias": "Hotel z komorami"
+ },
+ {
+  "path": "/generatory/ogrod/polotwarta/",
+  "title": "Budka półotwarta z niską ścianką przednią",
+  "description": "Zaprojektuj półotwartą budkę dla ptaków gniazdujących we wnękach. Dobierz głębokość, wysokość ścian i wysunięcie dachu.",
+  "image": "/generatory/ogrod/polotwarta.svg",
+  "alias": "Budka półotwarta"
+ },
+ {
+  "path": "/generatory/ogrod/rozsada/",
+  "title": "Stojak na doniczki do rozsady z odpływami",
+  "description": "Wygeneruj skrzynkę z okrągłymi miejscami na doniczki. Dopasuj średnicę otworów, liczbę sadzonek i odstęp między osiami.",
+  "image": "/generatory/ogrod/rozsada.svg",
+  "alias": "Stojak na rozsadę"
+ },
+ {
+  "path": "/generatory/ogrod/taca/",
+  "title": "Wisząca taca do karmienia ptaków",
+  "description": "Przygotuj otwarty karmnik z niskim obrzeżem i czterema punktami zawieszenia. Dobierz powierzchnię dna oraz wysokość rantu.",
+  "image": "/generatory/ogrod/taca.svg",
+  "alias": "Taca do karmienia"
+ },
+ {
+  "path": "/generatory/kartony/fasonowe/",
+  "title": "Pudełko fasonowe z bocznymi skrzydełkami wieka",
+  "description": "Zaprojektuj karton na wysyłkę lekkich przedmiotów. Pokrywa ma przednią wsuwkę oraz dwa boczne skrzydełka chowane w podstawie.",
+  "image": "/generatory/kartony/fasonowe.svg",
+  "alias": "Pudełko z bocznymi skrzydełkami"
+ },
+ {
+  "path": "/generatory/kartony/klapowy/",
+  "title": "Karton klapowy do wysyłki na wymiar",
+  "description": "Wygeneruj siatkę kartonu z czterema klapami u góry i na dole. Dobierz długość boków, wysokość i zakładkę do klejenia.",
+  "image": "/generatory/kartony/klapowy.svg",
+  "alias": "Karton klapowy"
+ },
+ {
+  "path": "/generatory/kartony/koperta/",
+  "title": "Koperta na zaproszenie z zakładkami do klejenia",
+  "description": "Zaprojektuj poziomą kopertę z trapezową klapą. Podaj szerokość i wysokość kieszeni oraz szerokość bocznych zakładek.",
+  "image": "/generatory/kartony/koperta.svg",
+  "alias": "Koperta na zaproszenie"
+ },
+ {
+  "path": "/generatory/kartony/obwoluta/",
+  "title": "Kartonowa obwoluta na gotowe pudełko",
+  "description": "Przygotuj nasuwany rękaw z czterema panelami i językiem klejowym. Dopasuj przekrój do wymiarów opakowania zewnętrznego.",
+  "image": "/generatory/kartony/obwoluta.svg",
+  "alias": "Obwoluta na pudełko"
+ },
+ {
+  "path": "/generatory/kartony/odwrotne/",
+  "title": "Pudełko z naprzemiennymi klapkami wsuwanymi",
+  "description": "Przygotuj wysoki kartonik z zamknięciami skierowanymi w przeciwne strony. Ustaw wymiary między bigami i długość języka.",
+  "image": "/generatory/kartony/odwrotne.svg",
+  "alias": "Pudełko z klapkami naprzemiennymi"
+ },
+ {
+  "path": "/generatory/kartony/okienko/",
+  "title": "Karton ekspozycyjny z prostokątnym okienkiem",
+  "description": "Utwórz pudełko z wycięciem na froncie i zamknięciami wsuwanymi. Dobierz wielkość opakowania do widocznego fragmentu produktu.",
+  "image": "/generatory/kartony/okienko.svg",
+  "alias": "Pudełko z okienkiem"
+ },
+ {
+  "path": "/generatory/kartony/otwarty/",
+  "title": "Otwarty karton z klapowym dnem",
+  "description": "Przygotuj wysoki pojemnik bez pokrywy do sortowania i ekspozycji produktów. Ustaw przekrój, wysokość ścian i szerokość spoiny.",
+  "image": "/generatory/kartony/otwarty.svg",
+  "alias": "Karton bez górnych klap"
+ },
+ {
+  "path": "/generatory/kartony/pas/",
+  "title": "Papierowa opaska na zestaw prezentowy",
+  "description": "Wygeneruj wąski pas na złożone kartki, notes lub komplet upominków. Dopasuj szerokość nadruku i grubość owiniętego zestawu.",
+  "image": "/generatory/kartony/pas.svg",
+  "alias": "Opaska na zestaw"
+ },
+ {
+  "path": "/generatory/kartony/piramida/",
+  "title": "Piramidka prezentowa do wiązania wstążką",
+  "description": "Wytnij kwadratowe dno z czterema trójkątnymi ściankami i otworami na tasiemkę. Ustaw bok podstawy i wysokość trójkątów.",
+  "image": "/generatory/kartony/piramida.svg",
+  "alias": "Piramidka ze wstążką"
+ },
+ {
+  "path": "/generatory/kartony/poduszka/",
+  "title": "Pudełko poduszka z łukowym bigowaniem",
+  "description": "Wygeneruj opakowanie na drobny upominek z dwoma wygiętymi końcami. SVG zawiera łukowe bigi i prosty szew boczny.",
+  "image": "/generatory/kartony/poduszka.svg",
+  "alias": "Pudełko poduszka"
+ },
+ {
+  "path": "/generatory/kartony/proste/",
+  "title": "Pudełko produktowe z prostym zamknięciem wsuwanym",
+  "description": "Wygeneruj pudełko z górną i dolną klapką przy tej samej ściance. Dopasuj je do lekkiego produktu i sprawdź siatkę do plotera.",
+  "image": "/generatory/kartony/proste.svg",
+  "alias": "Pudełko z klapkami z jednej strony"
+ },
+ {
+  "path": "/generatory/kartony/szuflada/",
+  "title": "Pudełko szufladkowe z wysuwaną tacką",
+  "description": "Przygotuj dwuczęściowy kartonik z otwartą szufladką i dopasowaną obwolutą. Ustaw luz ułatwiający przesuwanie.",
+  "image": "/generatory/kartony/szuflada.svg",
+  "alias": "Pudełko szufladkowe"
+ },
+ {
+  "path": "/generatory/kartony/tacka/",
+  "title": "Tacka kartonowa z narożnymi zakładkami",
+  "description": "Wytnij otwartą tackę z jednego arkusza. Zmień powierzchnię dna, wysokość brzegów i szerokość zakładek w narożnikach.",
+  "image": "/generatory/kartony/tacka.svg",
+  "alias": "Tacka klejona"
+ },
+ {
+  "path": "/generatory/kartony/trojkat/",
+  "title": "Pudełko w kształcie graniastosłupa trójkątnego",
+  "description": "Przygotuj długie opakowanie z trzema jednakowymi panelami i trójkątnymi zakończeniami. Dopasuj bok przekroju i długość korpusu.",
+  "image": "/generatory/kartony/trojkat.svg",
+  "alias": "Pudełko trójkątne"
+ },
+ {
+  "path": "/generatory/kartony/uchwyty/",
+  "title": "Pudło kartonowe z bocznymi uchwytami",
+  "description": "Wytnij karton z dwoma podłużnymi otworami na dłonie w węższych ścianach. Sprawdź położenie uchwytów przed złożeniem.",
+  "image": "/generatory/kartony/uchwyty.svg",
+  "alias": "Pudło z uchwytami"
+ },
+ {
+  "path": "/generatory/kartony/uchylne/",
+  "title": "Pudełko z uchylnym wiekiem i przednim językiem",
+  "description": "Przygotuj jednoczęściową siatkę tacki z pokrywą połączoną z tylną ścianką. Dobierz rozmiar dna oraz długość wsuwki.",
+  "image": "/generatory/kartony/uchylne.svg",
+  "alias": "Pudełko z uchylnym wiekiem"
+ },
+ {
+  "path": "/generatory/kartony/wentylacja/",
+  "title": "Karton z otworami wentylacyjnymi w ścianach",
+  "description": "Zaprojektuj zamykany karton z dwoma rzędami otworów w przeciwległych ścianach. Zmień wymiary korpusu i sprawdź rozstaw wycięć.",
+  "image": "/generatory/kartony/wentylacja.svg",
+  "alias": "Pudło wentylowane"
+ },
+ {
+  "path": "/generatory/kartony/wieko/",
+  "title": "Pudełko prezentowe z osobnym wiekiem",
+  "description": "Wygeneruj dwie siatki na podstawę i zdejmowane wieko. Ustaw grubość kartonu i luz na stronę, aby dopasować obie części.",
+  "image": "/generatory/kartony/wieko.svg",
+  "alias": "Pudełko z osobnym wiekiem"
+ },
+ {
+  "path": "/generatory/kartony/witryna/",
+  "title": "Pudełko prezentowe z oknem w pokrywie",
+  "description": "Wytnij podstawę i oddzielną pokrywę z dużym okienkiem. Dobierz luz wieka oraz format ekspozycji produktu od góry.",
+  "image": "/generatory/kartony/witryna.svg",
+  "alias": "Wieko z oknem ekspozycyjnym"
+ },
+ {
+  "path": "/generatory/kartony/zakladka/",
+  "title": "Karton wysyłkowy z pełną zakładką klap",
+  "description": "Zaprojektuj pudło, w którym dwie główne klapy zachodzą na siebie na całej głębokości opakowania. Pobierz SVG z rozdzielonym bigowaniem.",
+  "image": "/generatory/kartony/zakladka.svg",
+  "alias": "Karton z pełną zakładką"
+ },
+ {
+  "path": "/generatory/techniczne/dystans/",
+  "title": "Dystans warstwowy z krążków do sklejenia",
+  "description": "Zaprojektuj pierścienie pod wspólną oś i wylicz wysokość dystansu z liczby warstw oraz rzeczywistej grubości materiału.",
+  "image": "/generatory/techniczne/dystans.svg",
+  "alias": "Dystans warstwowy"
+ },
+ {
+  "path": "/generatory/techniczne/fasolki/",
+  "title": "Płyta regulacyjna z podłużnymi otworami",
+  "description": "Zaprojektuj rzędy poziomych fasolek o półokrągłych końcach. Dobierz długość całkowitą, szerokość i odstępy między osiami.",
+  "image": "/generatory/techniczne/fasolki.svg",
+  "alias": "Płyta z fasolkami"
+ },
+ {
+  "path": "/generatory/techniczne/grzebien/",
+  "title": "Grzebień do testowania luzu połączeń laserowych",
+  "description": "Wytnij próbnik ze stopniowanymi szczelinami i grawerowanymi wartościami w milimetrach. Dobierz krok do grubości swojej sklejki.",
+  "image": "/generatory/techniczne/grzebien.svg",
+  "alias": "Grzebień do prób pasowania"
+ },
+ {
+  "path": "/generatory/techniczne/kolnierz/",
+  "title": "Kołnierz płaski z otworami na śruby",
+  "description": "Ustal średnicę zewnętrzną kołnierza, prześwit centralny i średnicę okręgu śrub. Obróć cały układ o zadany kąt.",
+  "image": "/generatory/techniczne/kolnierz.svg",
+  "alias": "Kołnierz okrągły"
+ },
+ {
+  "path": "/generatory/techniczne/kolo/",
+  "title": "Koło zębate ewolwentowe do wycięcia laserem",
+  "description": "Wygeneruj płaskie koło z uzębieniem prostym o kącie przyporu 20°. Dobierz moduł, liczbę zębów i otwór pod oś modelu.",
+  "image": "/generatory/techniczne/kolo.svg",
+  "alias": "Koło zębate"
+ },
+ {
+  "path": "/generatory/techniczne/listwa/",
+  "title": "Listwa zębata do modelu mechanizmu liniowego",
+  "description": "Zaprojektuj listwę z zębami o prostych bokach i kącie przyporu 20°. Sprawdź podziałkę oraz długość wynikającą z liczby zębów.",
+  "image": "/generatory/techniczne/listwa.svg",
+  "alias": "Listwa zębata"
+ },
+ {
+  "path": "/generatory/techniczne/okrag/",
+  "title": "Szablon wiercenia otworów na okręgu",
+  "description": "Rozmieść jednakowe otwory wokół punktu centralnego. Wybierz średnicę podziałową, liczbę pozycji i kąt początkowy szablonu.",
+  "image": "/generatory/techniczne/okrag.svg",
+  "alias": "Szablon otworów na okręgu"
+ },
+ {
+  "path": "/generatory/techniczne/para/",
+  "title": "Para kół zębatych z obliczeniem rozstawu osi",
+  "description": "Ustaw dwie liczby zębów, wspólny moduł i osobne otwory pod osie. Zobacz zazębienie oraz pobierz dwa oddzielne obrysy SVG.",
+  "image": "/generatory/techniczne/para.svg",
+  "alias": "Para kół zębatych"
+ },
+ {
+  "path": "/generatory/techniczne/podkladka/",
+  "title": "Podkładki okrągłe na wymiar z otworem",
+  "description": "Dobierz średnicę zewnętrzną i wewnętrzną podkładki. Wygeneruj serię pierścieni z osobną kompensacją rzazu dla obu krawędzi.",
+  "image": "/generatory/techniczne/podkladka.svg",
+  "alias": "Podkładka okrągła"
+ },
+ {
+  "path": "/generatory/techniczne/siatka/",
+  "title": "Prostokątna siatka otworów na wymiar",
+  "description": "Wygeneruj płytę z równymi rzędami otworów. Oddzielnie ustaw rozstaw poziomy i pionowy, liczbę rzędów, kolumn oraz margines.",
+  "image": "/generatory/techniczne/siatka.svg",
+  "alias": "Siatka otworów"
+ },
+ {
+  "path": "/generatory/techniczne/silnik/",
+  "title": "Płyta montażowa pod silnik z czterema otworami",
+  "description": "Przygotuj szablon mocowania silnika do makiety. Ustaw wymiary płytki, centralny prześwit i niezależne rozstawy czterech śrub.",
+  "image": "/generatory/techniczne/silnik.svg",
+  "alias": "Płyta pod silnik"
+ },
+ {
+  "path": "/generatory/techniczne/szesciokat/",
+  "title": "Podkładka sześciokątna z centralnym otworem",
+  "description": "Wytnij sześciokątne przekładki o zadanym wymiarze między płaskimi bokami. Ustal średnicę osi i liczbę sztuk w serii.",
+  "image": "/generatory/techniczne/szesciokat.svg",
+  "alias": "Podkładka sześciokątna"
+ },
+ {
+  "path": "/generatory/modele/ankylo/",
+  "title": "Ankylozaur ze sklejki do składania",
+  "description": "Wytnij pancernego dinozaura z kolcami i maczugą na końcu ogona. Zmieniaj długość bez zmiany grubości połączeń.",
+  "image": "/generatory/modele/ankylo.svg",
+  "alias": "Ankylozaur"
+ },
+ {
+  "path": "/generatory/modele/auto/",
+  "title": "Samochód osobowy ze sklejki do składania",
+  "description": "Wytnij dwa profile auta z bocznymi szybami i kołami. Dwie poprzeczki utrzymają równoległy rozstaw boków.",
+  "image": "/generatory/modele/auto.svg",
+  "alias": "Samochód osobowy"
+ },
+ {
+  "path": "/generatory/modele/brachio/",
+  "title": "Brachiozaur ze sklejki do składania",
+  "description": "Zbuduj wysokiego dinozaura z długą szyją. Sprawdź wysokość gotowego brachiozaura przed wycięciem zestawu na półkę.",
+  "image": "/generatory/modele/brachio.svg",
+  "alias": "Brachiozaur"
+ },
+ {
+  "path": "/generatory/modele/bus/",
+  "title": "Autobus ze sklejki do składania",
+  "description": "Przygotuj autobus z sześcioma oknami na każdym boku do miniaturowego miasta. Wybierz długość pojazdu i grubość płyty.",
+  "image": "/generatory/modele/bus.svg",
+  "alias": "Autobus"
+ },
+ {
+  "path": "/generatory/modele/diplo/",
+  "title": "Diplodok ze sklejki do składania",
+  "description": "Zaprojektuj diplodoka z uniesioną końcówką ogona i łagodnym łukiem szyi. Pobierz rozkrój trzech części w SVG.",
+  "image": "/generatory/modele/diplo.svg",
+  "alias": "Diplodok"
+ },
+ {
+  "path": "/generatory/modele/jez/",
+  "title": "Jeż ze sklejki do składania",
+  "description": "Wygeneruj niską sylwetkę jeża z zygzakowatymi kolcami. Krótkie podpory pozwalają ustawić ją na płaskiej podstawie.",
+  "image": "/generatory/modele/jez.svg",
+  "alias": "Jeż"
+ },
+ {
+  "path": "/generatory/modele/kamper/",
+  "title": "Kamper ze sklejki do składania",
+  "description": "Wygeneruj kamper z nadbudową nad kabiną i oknami części mieszkalnej. Przygotuj model na miniaturowy kemping.",
+  "image": "/generatory/modele/kamper.svg",
+  "alias": "Kamper"
+ },
+ {
+  "path": "/generatory/modele/kon/",
+  "title": "Koń ze sklejki do składania",
+  "description": "Zaprojektuj konia z opadającym ogonem do makiety stajni. Sprawdź szerokość poprzecznych nóg przed cięciem.",
+  "image": "/generatory/modele/kon.svg",
+  "alias": "Koń"
+ },
+ {
+  "path": "/generatory/modele/kot/",
+  "title": "Kot ze sklejki do składania",
+  "description": "Wytnij kota z postawionym ogonem i spiczastymi uszami. Ustaw wielkość drewnianej dekoracji na parapet.",
+  "image": "/generatory/modele/kot.svg",
+  "alias": "Kot"
+ },
+ {
+  "path": "/generatory/modele/krolik/",
+  "title": "Królik ze sklejki do składania",
+  "description": "Wytnij królika z długimi uszami ustawionymi pod różnymi kątami. Dobierz rozmiar do wielkanocnej dekoracji.",
+  "image": "/generatory/modele/krolik.svg",
+  "alias": "Królik"
+ },
+ {
+  "path": "/generatory/modele/lis/",
+  "title": "Lis ze sklejki do składania",
+  "description": "Przygotuj lisa z puszystą kitą do leśnej scenki. Wygeneruj trzy części i podgląd rozkroju na sklejce.",
+  "image": "/generatory/modele/lis.svg",
+  "alias": "Lis"
+ },
+ {
+  "path": "/generatory/modele/lokomotywa/",
+  "title": "Lokomotywa ze sklejki do składania",
+  "description": "Zaprojektuj parowóz z kominem i oknem maszynisty. Dobierz długość statycznej lokomotywy do kolejowej makiety.",
+  "image": "/generatory/modele/lokomotywa.svg",
+  "alias": "Lokomotywa"
+ },
+ {
+  "path": "/generatory/modele/nosorozec/",
+  "title": "Nosorożec ze sklejki do składania",
+  "description": "Wytnij nosorożca z dwoma rogami i masywnym tułowiem. Wybierz długość od ogona po skraj pyska.",
+  "image": "/generatory/modele/nosorozec.svg",
+  "alias": "Nosorożec"
+ },
+ {
+  "path": "/generatory/modele/para/",
+  "title": "Parazaurolof ze sklejki do składania",
+  "description": "Dodaj do kolekcji parazaurolofa z grzebieniem skierowanym do tyłu. Wygeneruj profil i dwie poprzeczne podpory.",
+  "image": "/generatory/modele/para.svg",
+  "alias": "Parazaurolof"
+ },
+ {
+  "path": "/generatory/modele/pickup/",
+  "title": "Pickup ze sklejki do składania",
+  "description": "Zbuduj pickupa z niską skrzynią i pojedynczą kabiną. Wygeneruj cztery części do złożenia na wcisk.",
+  "image": "/generatory/modele/pickup.svg",
+  "alias": "Pickup"
+ },
+ {
+  "path": "/generatory/modele/pies/",
+  "title": "Pies ze sklejki do składania",
+  "description": "Stwórz stojącą sylwetkę psa z uniesionym ogonem i wydłużonym pyskiem. Ustaw luz obu połączeń krzyżowych.",
+  "image": "/generatory/modele/pies.svg",
+  "alias": "Pies"
+ },
+ {
+  "path": "/generatory/modele/rex/",
+  "title": "Tyranozaur ze sklejki do składania",
+  "description": "Wytnij sylwetkę tyranozaura z otwartą paszczą, krótkimi łapami i długim ogonem. Dwie podpory pozwolą postawić go na półce.",
+  "image": "/generatory/modele/rex.svg",
+  "alias": "Tyranozaur"
+ },
+ {
+  "path": "/generatory/modele/slon/",
+  "title": "Słoń ze sklejki do składania",
+  "description": "Przygotuj figurkę słonia z podwiniętą trąbą. Dopasuj rozstaw nóg przez zmianę długości korpusu.",
+  "image": "/generatory/modele/slon.svg",
+  "alias": "Słoń"
+ },
+ {
+  "path": "/generatory/modele/spino/",
+  "title": "Spinozaur ze sklejki do składania",
+  "description": "Pobierz projekt spinozaura z wysokim żaglem i wąskim pyskiem. Dostosuj go do wymiarów sceny nad wodą.",
+  "image": "/generatory/modele/spino.svg",
+  "alias": "Spinozaur"
+ },
+ {
+  "path": "/generatory/modele/stego/",
+  "title": "Stegozaur ze sklejki do składania",
+  "description": "Płyty na grzbiecie i niski pysk wyróżniają tego dinozaura. Ustaw długość figurki i dopasuj szczeliny do sklejki.",
+  "image": "/generatory/modele/stego.svg",
+  "alias": "Stegozaur"
+ },
+ {
+  "path": "/generatory/modele/tir/",
+  "title": "Ciężarówka ze sklejki do składania",
+  "description": "Wytnij ciężarówkę z prostokątną zabudową i osobnym obrysem kabiny. Płaskie boki zostawiają miejsce na własne oznaczenia.",
+  "image": "/generatory/modele/tir.svg",
+  "alias": "Ciężarówka"
+ },
+ {
+  "path": "/generatory/modele/tricera/",
+  "title": "Triceratops ze sklejki do składania",
+  "description": "Przygotuj triceratopsa z kryzą i rogami do makiety prehistorycznego krajobrazu. Dobierz rozmiar do pozostałych figurek.",
+  "image": "/generatory/modele/tricera.svg",
+  "alias": "Triceratops"
+ },
+ {
+  "path": "/generatory/modele/woz/",
+  "title": "Wóz strażacki ze sklejki do składania",
+  "description": "Pobierz wykrój wozu strażackiego z drabiną na dachu i bocznymi otworami. Sprawdź układ elementów przed cięciem.",
+  "image": "/generatory/modele/woz.svg",
+  "alias": "Wóz strażacki"
+ },
+ {
+  "path": "/generatory/modele/zubr/",
+  "title": "Żubr ze sklejki do składania",
+  "description": "Zbuduj żubra z wysokim kłębem i nisko osadzoną głową. Przygotuj komplet elementów do leśnej dioramy.",
+  "image": "/generatory/modele/zubr.svg",
+  "alias": "Żubr"
+ },
+ {
+  "path": "/generatory/modele/zyrafa/",
+  "title": "Żyrafa ze sklejki do składania",
+  "description": "Zbuduj żyrafę na wysokich nogach do drewnianej makiety sawanny. Podgląd poda gabaryty po złożeniu.",
+  "image": "/generatory/modele/zyrafa.svg",
+  "alias": "Żyrafa"
+ },
+ {
+  "path": "/generatory/qr/kontakt/",
+  "title": "Wizytówka QR vCard do graweru",
+  "description": "Zapisz imię, nazwisko i telefon w kodzie vCard. Dodaj firmę i e-mail, aby klient mógł zapisać kontakt po zeskanowaniu wizytówki.",
+  "image": "/generatory/qr/kontakt.svg",
+  "alias": "Wizytówka vCard"
+ },
+ {
+  "path": "/generatory/qr/link/",
+  "title": "Kod QR z adresem strony do grawerowania",
+  "description": "Zamień adres strony, menu lub instrukcji w kod QR. Dobierz rozmiar w milimetrach i pobierz wektorowy wzór do graweru.",
+  "image": "/generatory/qr/link.svg",
+  "alias": "Adres strony"
+ },
+ {
+  "path": "/generatory/qr/logo/",
+  "title": "Tabliczka QR z własnym logo i napisem",
+  "description": "Dodaj znak firmy obok kodu prowadzącego do strony. Zamień logo PNG lub JPG na czarno-biały grawer i pobierz całą tabliczkę w SVG.",
+  "image": "/generatory/qr/logo.svg",
+  "alias": "Tabliczka z logo"
+ },
+ {
+  "path": "/generatory/qr/tabliczka/",
+  "title": "Tabliczka QR z podpisem do cięcia laserem",
+  "description": "Połącz adres strony z krótkim napisem pod kodem. Wygeneruj czarny grawer i opcjonalny czerwony obrys tabliczki z zaokrąglonymi rogami.",
+  "image": "/generatory/qr/tabliczka.svg",
+  "alias": "Tabliczka z podpisem"
+ },
+ {
+  "path": "/generatory/qr/telefon/",
+  "title": "Kod QR z numerem telefonu",
+  "description": "Przygotuj skrót do wybierania numeru na tabliczce serwisowej, przy bramie lub na stoisku. Pobierz czarny wzór do grawerowania.",
+  "image": "/generatory/qr/telefon.svg",
+  "alias": "Numer telefonu"
+ },
+ {
+  "path": "/generatory/qr/wifi/",
+  "title": "Kod QR do sieci Wi-Fi dla gości",
+  "description": "Przygotuj kod logowania do Wi-Fi na stojak w recepcji lub w apartamencie. Wpisz nazwę sieci i wybierz rodzaj zabezpieczeń.",
+  "image": "/generatory/qr/wifi.svg",
+  "alias": "Wi-Fi dla gości"
+ },
+ {
+  "path": "/generatory/kalibracja/giecie/",
+  "title": "Próbki gięcia sklejki z nacięciami laserowymi",
+  "description": "Porównaj elastyczne zawiasy na paskach z różnym rozstawem nacięć. Reguluj długość szczelin i szerokość mostka między nimi.",
+  "image": "/generatory/kalibracja/giecie.svg",
+  "alias": "Gięcie sklejki"
+ },
+ {
+  "path": "/generatory/kalibracja/grawer/",
+  "title": "Matryca mocy i prędkości grawerowania laserem",
+  "description": "Przygotuj siatkę od 4 do 100 pól z opisem mocy i prędkości. Porównaj kontrast graweru na jednym materiale przy zmianie dwóch parametrów.",
+  "image": "/generatory/kalibracja/grawer.svg",
+  "alias": "Matryca grawerowania"
+ },
+ {
+  "path": "/generatory/kalibracja/kerf/",
+  "title": "Pomiar kerfu lasera i kalkulator szerokości rzazu",
+  "description": "Wytnij ramkę z kwadratową wkładką. Wpisz wymiary z suwmiarki, aby obliczyć rzeczywistą szerokość cięcia w sklejce lub innym materiale.",
+  "image": "/generatory/kalibracja/kerf.svg",
+  "alias": "Pomiar kerfu"
+ },
+ {
+  "path": "/generatory/kalibracja/otwory/",
+  "title": "Próbnik średnic otworów pod kołki i osie",
+  "description": "Wygeneruj płytkę z szeregiem opisanych otworów. Wybierz średnicę środkową, krok i nieparzystą liczbę prób do sprawdzania pasowania.",
+  "image": "/generatory/kalibracja/otwory.svg",
+  "alias": "Średnice otworów"
+ },
+ {
+  "path": "/generatory/kalibracja/zabki/",
+  "title": "Test pasowania ząbków do pudełek ze sklejki",
+  "description": "Wytnij pary próbek A i B z różnym luzem połączenia. Sprawdź, jak ciasno zazębiają się ścianki przy zmierzonym kerfie i grubości sklejki.",
+  "image": "/generatory/kalibracja/zabki.svg",
+  "alias": "Pasowanie ząbków"
+ },
+ {
+  "path": "/generatory/druk-3d/gwint/",
+  "title": "Pojemnik 3D z zakrętką i gwintem",
+  "description": "Przygotuj walcowy pojemnik z prawym gwintem i dopasowaną zakrętką. Wybierz skok gwintu i luz promieniowy obu modeli STL.",
+  "image": "/generatory/druk-3d/gwint.png",
+  "alias": "Pojemnik 3D z zakrętką i gwintem"
+ },
+ {
+  "path": "/generatory/druk-3d/nasuwana/",
+  "title": "Pudełko 3D z nasuwaną pokrywką",
+  "description": "Zaprojektuj prostokątne pudełko z zaokrąglonymi narożnikami. Dobierz luz i głębokość nasunięcia wieczka, a następnie pobierz dwa pliki STL.",
+  "image": "/generatory/druk-3d/nasuwana.png",
+  "alias": "Pudełko 3D z nasuwaną pokrywką"
+ },
+ {
+  "path": "/generatory/druk-3d/zatrzask/",
+  "title": "Okrągłe pudełko 3D z zatrzaskiem",
+  "description": "Wygeneruj pojemnik z pierścieniem zatrzaskowym i pokrywką z rowkiem. Ustaw średnicę pojemnika, luz promieniowy i wielkość wcisku.",
+  "image": "/generatory/druk-3d/zatrzask.png",
+  "alias": "Okrągłe pudełko 3D z zatrzaskiem"
+ },
+ {
+  "path": "/generatory/druk-3d/dokumenty/",
+  "title": "Stojak na dokumenty, koperty i kartki do druku 3D",
+  "description": "Zaprojektuj stojak z pionowymi przegrodami i niskimi bokami. Ustaw liczbę szczelin oraz ich szerokość przez zmianę głębokości podstawy.",
+  "image": "/generatory/druk-3d/dokumenty.png",
+  "alias": "Stojak na dokumenty, koperty i kartki do druku 3D"
+ },
+ {
+  "path": "/generatory/druk-3d/klucze/",
+  "title": "Wieszak ścienny na klucze z regulowanym rozstawem",
+  "description": "Wygeneruj listwę z 2 do 10 haczykami na klucze. Dobierz odstępy, wysięg i wysokość końcówek, które zatrzymują kółka breloków.",
+  "image": "/generatory/druk-3d/klucze.png",
+  "alias": "Wieszak ścienny na klucze z regulowanym rozstawem"
+ },
+ {
+  "path": "/generatory/druk-3d/pilot/",
+  "title": "Ścienny uchwyt na pilota do druku 3D",
+  "description": "Zaprojektuj kieszeń na pilota do telewizora, projektora lub klimatyzacji. Ustaw wymiary wewnętrzne, wysokość frontu i rozstaw śrub.",
+  "image": "/generatory/druk-3d/pilot.png",
+  "alias": "Ścienny uchwyt na pilota do druku 3D"
+ },
+ {
+  "path": "/generatory/druk-3d/przybornik/",
+  "title": "Stopniowany przybornik na biurko do druku 3D",
+  "description": "Ułóż pisaki, nożyczki i krótkie akcesoria w rzędach o rosnącej wysokości. Dobierz wielkość komór i różnicę poziomów między rzędami.",
+  "image": "/generatory/druk-3d/przybornik.png",
+  "alias": "Stopniowany przybornik na biurko do druku 3D"
+ },
+ {
+  "path": "/generatory/druk-3d/szuflada/",
+  "title": "Organizer do szuflady z przegródkami na wymiar",
+  "description": "Podziel wkład do szuflady na równe komory na śrubki, akcesoria lub drobiazgi. Ustaw zewnętrzne wymiary, liczbę rzędów i kolumn.",
+  "image": "/generatory/druk-3d/szuflada.png",
+  "alias": "Organizer do szuflady z przegródkami na wymiar"
+ },
+ {
+  "path": "/generatory/druk-3d/telefon/",
+  "title": "Uchwyt ścienny na telefon z wycięciem na kabel",
+  "description": "Dopasuj szerokość i głębokość kieszeni do telefonu w etui. Ustaw wycięcie we froncie i dnie, aby przeprowadzić kabel ładowarki.",
+  "image": "/generatory/druk-3d/telefon.png",
+  "alias": "Uchwyt ścienny na telefon z wycięciem na kabel"
+ },
+ {
+  "path": "/generatory/druk-3d/okragla/",
+  "title": "Okrągła doniczka 3D z podstawką",
+  "description": "Ustaw średnicę górnej krawędzi, dna i odpływu. Wygeneruj gładką doniczkę do druku 3D i osobny plik STL dopasowanej podstawki.",
+  "image": "/generatory/druk-3d/okragla.png",
+  "alias": "Okrągła doniczka 3D z podstawką"
+ },
+ {
+  "path": "/generatory/druk-3d/ryflowana/",
+  "title": "Ryflowana doniczka 3D z pionowymi żebrami",
+  "description": "Zaprojektuj doniczkę z pionowymi ryflami na zewnątrz i gładkim wnętrzem. Dobierz rytm żeber, grubość ścianek i wielkość podstawki.",
+  "image": "/generatory/druk-3d/ryflowana.png",
+  "alias": "Ryflowana doniczka 3D z pionowymi żebrami"
+ },
+ {
+  "path": "/generatory/druk-3d/spiralna/",
+  "title": "Spiralna doniczka 3D ze skręconymi żebrami",
+  "description": "Nadaj doniczce spiralny wzór. Ustaw liczbę żeber, ich wypukłość i kierunek skrętu, a następnie pobierz doniczkę oraz podstawkę w STL.",
+  "image": "/generatory/druk-3d/spiralna.png",
+  "alias": "Spiralna doniczka 3D ze skręconymi żebrami"
+ },
+ {
+  "path": "/generatory/druk-3d/wielokatna/",
+  "title": "Wielokątna doniczka 3D z geometryczną podstawką",
+  "description": "Wybierz od 4 do 16 boków i przygotuj doniczkę z płaskimi ściankami. Podstawka ma tę samą liczbę boków i regulowany luz.",
+  "image": "/generatory/druk-3d/wielokatna.png",
+  "alias": "Wielokątna doniczka 3D z geometryczną podstawką"
+ },
+ {
+  "path": "/generatory/druk-3d/brelok/",
+  "title": "Brelok 3D z imieniem i otworem na kółko",
+  "description": "Wpisz imię, wybierz czcionkę i ustaw średnicę otworu. Pobierz brelok STL z wypukłym lub wklęsłym napisem i zaokrąglonymi narożnikami.",
+  "image": "/generatory/druk-3d/brelok.png",
+  "alias": "Brelok 3D z imieniem i otworem na kółko"
+ },
+ {
+  "path": "/generatory/druk-3d/litery/",
+  "title": "Osobne litery i cyfry 3D do druku",
+  "description": "Wygeneruj przestrzenne litery, inicjały lub numer domu bez wspólnej podstawy. Wybierz grubość znaków oraz wysokość górnej warstwy w drugim kolorze.",
+  "image": "/generatory/druk-3d/litery.png",
+  "alias": "Osobne litery i cyfry 3D do druku"
+ },
+ {
+  "path": "/generatory/druk-3d/obrys/",
+  "title": "Napis 3D na podstawie w kształcie liter",
+  "description": "Stwórz dekorację z imieniem lub krótkim hasłem. Podstawa podąża za konturem liter i łączy osobne fragmenty napisu w jeden element.",
+  "image": "/generatory/druk-3d/obrys.png",
+  "alias": "Napis 3D na podstawie w kształcie liter"
+ },
+ {
+  "path": "/generatory/druk-3d/tabliczka/",
+  "title": "Tabliczka 3D z własnym napisem",
+  "description": "Przygotuj etykietę na drzwi, szufladę lub pojemnik. Ustaw margines, odstępy znaków oraz wysokość liter albo głębokość wgłębienia.",
+  "image": "/generatory/druk-3d/tabliczka.png",
+  "alias": "Tabliczka 3D z własnym napisem"
+ },
+ {
+  "path": "/generatory/druk-3d/dystans/",
+  "title": "Dystans sześciokątny z otworem przelotowym STL",
+  "description": "Wygeneruj słupek dystansowy do obudowy lub makiety. Wybierz wysokość, wymiar między płaskimi bokami oraz średnicę otworu pod śrubę.",
+  "image": "/generatory/druk-3d/dystans.png",
+  "alias": "Dystans sześciokątny z otworem przelotowym STL"
+ },
+ {
+  "path": "/generatory/druk-3d/kolo-zebate/",
+  "title": "Koło zębate ewolwentowe 20° do druku 3D",
+  "description": "Przygotuj proste koło zębate do modelu. Ustaw moduł, liczbę zębów, szerokość wieńca, otwór osi i luz obwodowy pary.",
+  "image": "/generatory/druk-3d/kolo-zebate.png",
+  "alias": "Koło zębate ewolwentowe 20° do druku 3D"
+ },
+ {
+  "path": "/generatory/druk-3d/odkurzacz/",
+  "title": "Adapter do odkurzacza z króćcem stożkowym 3D",
+  "description": "Połącz rurę odkurzacza ze ssawką o innej średnicy. Dopasuj gniazdo, zewnętrzną średnicę króćca i zwężenie przy jego końcu.",
+  "image": "/generatory/druk-3d/odkurzacz.png",
+  "alias": "Adapter do odkurzacza z króćcem stożkowym 3D"
+ },
+ {
+  "path": "/generatory/druk-3d/pokretlo/",
+  "title": "Pokrętło gwiazdowe z gniazdem nakrętki 3D",
+  "description": "Dobierz średnicę pokrętła, liczbę wypustów i głębokość wyżłobień. Przygotuj sześciokątne gniazdo nakrętki z otworem na śrubę.",
+  "image": "/generatory/druk-3d/pokretlo.png",
+  "alias": "Pokrętło gwiazdowe z gniazdem nakrętki 3D"
+ },
+ {
+  "path": "/generatory/druk-3d/redukcja/",
+  "title": "Redukcja rur do druku 3D z dwoma gniazdami",
+  "description": "Zaprojektuj redukcję nasuwaną na końce dwóch rur. Wpisz ich średnice zewnętrzne, dobierz luz i określ długość prostych odcinków oraz stożka.",
+  "image": "/generatory/druk-3d/redukcja.png",
+  "alias": "Redukcja rur do druku 3D z dwoma gniazdami"
+ },
+ {
+  "path": "/generatory/druk-3d/tulejka/",
+  "title": "Tulejka z kołnierzem do druku 3D",
+  "description": "Zaprojektuj tulejkę prowadzącą do makiety. Ustaw średnice otworu, korpusu i kołnierza oraz długość całkowitą i grubość oporu.",
+  "image": "/generatory/druk-3d/tulejka.png",
+  "alias": "Tulejka z kołnierzem do druku 3D"
+ }
+]
