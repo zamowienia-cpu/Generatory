@@ -266,3 +266,14 @@ for path in order:
         continue
     page.write_text(clean.replace('</body>',workshop+'</body>'))
 (site/'indeks.json').write_text(json.dumps(projects,ensure_ascii=False,indent=1)+'\n')
+
+# Static notice remains readable without JavaScript, including on family pages.
+notice = '''<footer id="project-notice" style="box-sizing:border-box;display:block;width:min(1060px,94%);margin:0 auto;padding:20px 0 32px;border-top:1px solid #d5c6ae;color:#5e5850;font:14px/1.65 Arial,sans-serif;text-align:left;background:transparent">
+<strong style="color:#2b2a29">Projekty edukacyjne · Fajna Fabryka</strong><br>
+Projekty i wygenerowane pliki służą celom edukacyjnym i mogą zawierać błędy. Przed cięciem, grawerowaniem lub drukiem sprawdź wymiary, geometrię, materiał i ustawienia urządzenia. Wykonaj próbę i przestrzegaj instrukcji producenta. Korzystasz z projektów na własne ryzyko. W zakresie dozwolonym przez prawo nie ponosimy odpowiedzialności za błędy w projektach ani szkody wynikające z ich wykorzystania.
+</footer>'''
+for path in order:
+    page=site/path/'index.html'
+    clean=update(page.read_text(),'notice')
+    assert clean.count('</main>')==1, path
+    page.write_text(clean.replace('</main>','</main>'+marked('notice',notice)))
