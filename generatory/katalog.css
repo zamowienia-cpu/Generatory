@@ -157,3 +157,4 @@ b span {font-size:21px}
  .directory-grid:has(> :nth-child(3n+1):last-child) .category:nth-last-child(-n+4){grid-column:span 3}
 }
 .workshop.active ~ :not(#visit-count) {display:none!important}
+.graphic-tools .art img {object-fit:contain;transform:rotate(-4deg);filter:drop-shadow(0 5px 5px #54381026);border-radius:8px}

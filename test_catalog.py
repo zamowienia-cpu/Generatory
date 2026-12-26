@@ -17,13 +17,13 @@ with sync_playwright() as pw:
     for width in [320,375,700,980,1280]:
         page.set_viewport_size(dict(width=width,height=820))
         page.goto(base)
-        assert page.locator('.category:visible').count()==30
+        assert page.locator('.category:visible').count()==31
         assert page.locator('.tile:visible').count()==0
         assert page.evaluate('document.documentElement.scrollWidth')<=width
         assert page.evaluate('Array.from(document.images).every(i=>i.naturalWidth)')
         page.click('.methods a:last-child')
         assert page.url==base+'druk-3d/'
-        assert page.locator('.tile').count()==24
+        assert page.locator('.tile').count()==25
         assert page.evaluate('document.documentElement.scrollWidth')<=width
         page.click('.printing a[href="pudelko/"]')
         assert page.inner_text('#save')=='Pobierz STL'
@@ -33,7 +33,7 @@ with sync_playwright() as pw:
         assert page.url==base
     page.goto(base+'?kategoria=druk')
     page.wait_for_url(base+'druk-3d/')
-    for anchor,count in [('kalibracja',5),('qr',6),('modele',25),('techniczne',12),('kartony',20),('ogrod',10),('planszowe',15),('dekoracje',15),('slub',15),('swieta',25),('organizery',10),('ekspozytory',15),('stojaki',12),('puzzle',11),('flex',14),('ksztalty',6),('pudelka',29),('top10',10)]:
+    for anchor,count in [('grafika',7),('kalibracja',5),('qr',6),('modele',25),('techniczne',12),('kartony',20),('ogrod',10),('planszowe',15),('dekoracje',15),('slub',15),('swieta',25),('organizery',10),('ekspozytory',15),('stojaki',12),('puzzle',11),('flex',14),('ksztalty',6),('pudelka',29),('top10',10)]:
         page.goto(base+('?kategoria=' if anchor in ('stojaki','ekspozytory','organizery','swieta','slub','dekoracje','planszowe','ogrod','kartony','techniczne','modele','qr','kalibracja') else '#')+anchor)
         page.wait_for_function('n=>document.querySelectorAll(".tile:not([hidden])").length===n',arg=count)
         assert not page.locator('a[href*="tryb=druk"]').count()

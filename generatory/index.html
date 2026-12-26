@@ -6,7 +6,7 @@
   <title>Fabryka Generatorów – cięcie laserem i druk 3D | Fajna Fabryka</title>
   <meta name="description" content="Darmowe generatory bez reklam. Twórz ażury, lampiony, napisy, toppery, puzzle, pudełka i organizery na wymiar. Pobierz SVG do cięcia laserem lub STL pudełka do druku 3D.">
   <link rel="canonical" href="https://fajnafabryka.pl/generatory/">
-  <link rel="stylesheet" href="katalog.css?v=19">
+  <link rel="stylesheet" href="katalog.css?v=20">
 </head>
 <body>
 <header>
@@ -28,9 +28,12 @@
   <section id="directory">
     <div class="directory-head">
       <h2 class="directory-title">Kategorie laserowe</h2>
-      <a data-filter="all" href="?kategoria=all">Wszystkie projekty SVG →</a>
+      <a data-filter="all" href="?kategoria=all">Wszystkie projekty →</a>
     </div>
-    <div class="directory-grid">
+    <div class="directory-grid"><!-- graphic-category -->
+<a class="category mint" data-filter="grafika" href="?kategoria=grafika"><span>Narzędzia graficzne</span><img src="grafika/poltony.png" alt=""><i aria-hidden="true">→</i></a>
+<!-- /graphic-category -->
+
       <a class="category sand" href="nesting/">
         <span>Nesting SVG</span><img src="nesting/mini.svg" alt=""><i aria-hidden="true">→</i>
       </a>
@@ -127,7 +130,33 @@
     <a href="./">← Kategorie laserowe</a>
     <h2 class="directory-title" id="selection"></h2>
   </div>
-  <section class="collection">
+  <!-- graphic-tools -->
+<section class="collection"><h2 id="grafika">Narzędzia graficzne</h2>
+<p>Zdjęcia są przetwarzane w przeglądarce. Chcesz wydrukować obraz w 3D? <a href="druk-3d/litofan/">Utwórz litofan STL →</a></p>
+<div class="projects graphic-tools"><a class="tile" data-category="grafika" href="grafika/grawer/">
+<div class="art"><img src="/generatory/grafika/grawer.png" alt=""><span>PNG</span></div>
+<div class="content"><small>Narzędzia graficzne</small><h3>Zdjęcie do grawerowania laserowego</h3>
+<p>Przekształć fotografię w obraz do grawerowania. Wybierz skalę szarości, próg czerni albo raster Floyda–Steinberga.</p><b>Otwórz narzędzie <span aria-hidden="true">→</span></b></div></a><a class="tile" data-category="grafika" href="grafika/wektor/">
+<div class="art"><img src="/generatory/grafika/wektor.png" alt=""><span>SVG</span></div>
+<div class="content"><small>Narzędzia graficzne</small><h3>Wektoryzacja PNG i JPG do SVG</h3>
+<p>Zamień ciemne pola znaku lub rysunku w zamknięte ścieżki SVG. Ustaw próg odcięcia i dokładność obrysu.</p><b>Otwórz narzędzie <span aria-hidden="true">→</span></b></div></a><a class="tile" data-category="grafika" href="grafika/kontur/">
+<div class="art"><img src="/generatory/grafika/kontur.png" alt=""><span>SVG</span></div>
+<div class="content"><small>Narzędzia graficzne</small><h3>Kontur do wycinania wokół grafiki</h3>
+<p>Dodaj margines wokół ciemnej sylwetki lub nieprzezroczystej części PNG i pobierz zewnętrzny obrys do cięcia.</p><b>Otwórz narzędzie <span aria-hidden="true">→</span></b></div></a><a class="tile" data-category="grafika" href="grafika/warstwy/">
+<div class="art"><img src="/generatory/grafika/warstwy.png" alt=""><span>SVG</span></div>
+<div class="content"><small>Narzędzia graficzne</small><h3>Obraz wielowarstwowy ze sklejki</h3>
+<p>Rozdziel zdjęcie na podstawę i kolejne warstwy cieni. Pobierz rozłożone obrysy SVG do cięcia z arkusza.</p><b>Otwórz narzędzie <span aria-hidden="true">→</span></b></div></a><a class="tile" data-category="grafika" href="grafika/poltony/">
+<div class="art"><img src="/generatory/grafika/poltony.png" alt=""><span>SVG</span></div>
+<div class="content"><small>Narzędzia graficzne</small><h3>Półtony z kropek i linii</h3>
+<p>Odtwórz jasność zdjęcia za pomocą kół lub odcinków o zmiennej długości. Dobierz gęstość rastra SVG.</p><b>Otwórz narzędzie <span aria-hidden="true">→</span></b></div></a><a class="tile" data-category="grafika" href="grafika/portret/">
+<div class="art"><img src="/generatory/grafika/portret.png" alt=""><span>SVG</span></div>
+<div class="content"><small>Narzędzia graficzne</small><h3>Portret jedną linią spiralną</h3>
+<p>Zamień zdjęcie twarzy w jedną ciągłą spiralę SVG o zmiennej amplitudzie do rysowania lub grawerowania.</p><b>Otwórz narzędzie <span aria-hidden="true">→</span></b></div></a><a class="tile" data-category="grafika" href="grafika/foto-puzzle/">
+<div class="art"><img src="/generatory/grafika/foto-puzzle.png" alt=""><span>SVG + PNG</span></div>
+<div class="content"><small>Narzędzia graficzne</small><h3>Puzzle ze zdjęcia</h3>
+<p>Utwórz puzzle z własnej fotografii. Pobierz obraz do druku i dopasowaną siatkę cięcia SVG z wypustkami.</p><b>Otwórz narzędzie <span aria-hidden="true">→</span></b></div></a></div></section>
+<!-- /graphic-tools -->
+<section class="collection">
   <div class="grid">
     <a class="tile" data-category="boxes wieka" href="pudelka/na-zabki/">
       <div class="art"><img src="laser.svg" alt=""><span>SVG</span></div>
@@ -3026,14 +3055,14 @@ Projekty i wygenerowane pliki służą celom edukacyjnym i mogą zawierać błę
 <script defer src="/generatory/visits.js"></script>
 <script>
 function showCategory(){
-  const oldLinks={puzzle:'puzzle',flex:'flex',ksztalty:'ksztalty',pudelka:'boxes',top10:'top10'}
+  const oldLinks={grafika:'grafika',puzzle:'puzzle',flex:'flex',ksztalty:'ksztalty',pudelka:'boxes',top10:'top10'}
   const key=new URLSearchParams(location.search).get('kategoria') || oldLinks[location.hash.slice(1)]
   if(key==='druk'){ location.replace('druk-3d/'); return }
   const link=Array.from(document.querySelectorAll('[data-filter]')).find(a=>a.dataset.filter===key)
   const active=!!link || key==='top10'
   document.querySelector('#directory').hidden=active
   document.querySelector('#results').hidden=!active
-  const label=link?.querySelector('span')?.textContent || (key==='top10'?'Top 10 projektów na laser':'Wszystkie projekty SVG')
+  const label=link?.querySelector('span')?.textContent || (key==='top10'?'Top 10 projektów na laser':'Wszystkie projekty')
   document.querySelector('#selection').textContent=label
   document.title=(active?label+' – cięcie laserem':'Fabryka Generatorów – cięcie laserem i druk 3D')+' | Fajna Fabryka'
   for(const tile of document.querySelectorAll('.tile')){
@@ -3052,6 +3081,6 @@ function showCategory(){
 showCategory()
 window.addEventListener('hashchange',showCategory)
 </script>
-<script defer src="/generatory/warsztat.js?v=1"></script>
+<script defer src="/generatory/warsztat.js?v=2"></script>
 </body>
 </html>

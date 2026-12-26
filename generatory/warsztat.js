@@ -208,7 +208,7 @@
     img.alt=''
     img.loading='lazy'
     const body=el('div','')
-    body.append(el('small',item.type),el('strong',item.title))
+    body.append(el('small',item.format),el('strong',item.title))
     a.append(img,body)
     box.append(a,heart(item.path,item.title,true))
     if (row) box.append(record(row,link('Przywróć',item.path+'#ustawienia-'+row.id)))
@@ -248,7 +248,7 @@
       results.sort((a,b)=>score(b.item)-score(a.item))
     }
     const tabs=el('div','','filters')
-    for (const type of ['', 'Laser · SVG','Druk 3D · STL']) {
+    for (const type of ['', 'Laser','Druk 3D · STL']) {
       const tab=button(type || 'Wszystkie',()=>{filter=type;limit=18;refresh()})
       tab.setAttribute('aria-pressed',filter===type)
       tabs.append(tab)
@@ -266,9 +266,12 @@
   fetch('/generatory/indeks.json').then(res=>res.json()).then(data=>{
     index=new Map()
     for (const item of data) {
-      item.type=item.path.startsWith('/generatory/druk-3d/')?'Druk 3D · STL':'Laser · SVG'
+      item.type=item.path.startsWith('/generatory/druk-3d/')?'Druk 3D · STL':'Laser'
+      item.format=item.type==='Laser'?'Laser · SVG':item.type
+      if (item.path==='/generatory/grafika/grawer/') item.format='Laser · PNG'
+      if (['/generatory/grafika/foto-puzzle/','/generatory/grafika/kontur/'].includes(item.path)) item.format='Laser · SVG + PNG'
       item.name=normalize(item.title+' '+item.alias)
-      item.words=normalize([item.name,item.path.slice(12),item.type,item.description].join(' '))
+      item.words=normalize([item.name,item.path.slice(12),item.format,item.description].join(' '))
       index.set(item.path,item)
     }
   }).catch(()=>{failed=true}).finally(refresh)

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl" data-project="ff-generatory" data-model="MODEL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITLE | Fajna Fabryka</title>
+<meta name="description" content="DESC">
+<link rel="canonical" href="CANONICAL">
+<link rel="stylesheet" href="/generatory/katalog.css?v=20">
+<link rel="stylesheet" href="/generatory/grafika/studio.css">
+<script type="application/ld+json">SCHEMA</script>
+<script defer src="/generatory/grafika/studio.js"></script>
+</head>
+<body>
+HEADER
+<main>
+<a href="/generatory/BACK">← Wróć do katalogu</a>
+<h1>TITLE</h1>
+<p>DESC</p>
+<div class="studio">
+<form>
+<label class="upload">Wybierz zdjęcie PNG lub JPG<input type="file" accept="image/png,image/jpeg" id="photo"></label>
+<p>Zdjęcie zostaje w Twojej przeglądarce.</p>
+<div id="controls"></div>
+<button id="save" disabled>Pobierz</button>
+<button type="button" id="extra" hidden></button>
+<button type="reset">Wróć do przykładu</button>
+</form>
+<section id="scene">
+<div class="caption"><strong>Podgląd</strong><span id="source">Przykład · Góry</span></div>
+<canvas aria-label="Podgląd przetworzonego obrazu"></canvas>
+<p id="status" role="status"></p>
+</section>
+</div>
+GUIDE
+<div id="visit-count" hidden></div>
+</main>
+<script defer src="/generatory/visits.js"></script>
+</body></html>

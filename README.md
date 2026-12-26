@@ -238,3 +238,9 @@ Test `python test_technika3d.py` wymaga Playwright, Chromium, trimesh i manifold
 Po zmianie kart lub podstron uruchom `python make_seo.py`, aby odświeżyć również `generatory/indeks.json`. Indeks obejmuje projekty SVG i STL oraz kalkulator i nesting. Filtrowanie odbywa się w przeglądarce.
 
 `warsztat.js` zapisuje w localStorage ulubione oraz maksymalnie 20 ostatnich różnych zestawów parametrów projektów. Po zmianie pola czeka 750 ms. Historia obejmuje liczby, pola wyboru i opcje list, pomija treści tekstowe, dane sieci i pliki. Link przywracania zawiera tylko lokalny identyfikator wpisu. Kalkulator i nesting można dodać do ulubionych, ale nie mają historii. Test przeglądarkowy uruchom poleceniem `python test_warsztat.py`.
+
+## Narzędzia graficzne i stopka
+
+Pliki `seo/grafika.txt`, `seo/grafika.html` i `seo/grafika.py` definiują opisy, szablon i karty narzędzi. Uruchom `python make_seo.py` po zmianach. To polecenie dodaje też wspólną informację edukacyjną do każdej strony w mapie. Pliki zdjęć są przetwarzane lokalnie przez `generatory/grafika/studio.js`. Program przyjmuje PNG i JPEG do 20 MB, o proporcjach od 1:4 do 4:1. Przy imporcie PNG do programu lasera podaj wyświetloną szerokość w mm.
+
+Test `python test_grafika.py` wymaga Playwright, Chromium, Pillow i trimesh. Sprawdza stopkę, eksport po wczytaniu grafiki oraz geometrię plików. Fizyczne pasowanie, kontrast i wytrzymałość wymagają próby na materiale.

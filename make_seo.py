@@ -216,6 +216,9 @@ catalog.write_text(html)
 printing=site/'druk-3d/index.html'
 printing.write_text(printing.read_text().replace('../pudelka/?tryb=druk-3d','pudelko/'))
 
+from seo.grafika import generate
+generate(site, origin, guide, marked, update)
+
 # Install the calculator only on SVG export pages. Keep regeneration idempotent.
 quote_script='<script defer src="/generatory/kalkulator/wycen.js"></script>\n'
 for page in site.rglob('index.html'):
@@ -249,7 +252,7 @@ for listing in (catalog, printing):
             for href in re.findall(r'href="([^"]+)"',block.split('</article>')[0] if 'class="levels"' in block else block.split('</a>')[0]):
                 cards[urljoin(folder,href)]=(urljoin(folder,image[1]),alias)
 
-workshop='<script defer src="/generatory/warsztat.js?v=1"></script>\n'
+workshop='<script defer src="/generatory/warsztat.js?v=2"></script>\n'
 projects=[]
 for path in order:
     page=site/path/'index.html'

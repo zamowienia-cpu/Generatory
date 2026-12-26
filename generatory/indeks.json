@@ -2462,5 +2462,61 @@
   "description": "Zaprojektuj tulejkę prowadzącą do makiety. Ustaw średnice otworu, korpusu i kołnierza oraz długość całkowitą i grubość oporu.",
   "image": "/generatory/druk-3d/tulejka.png",
   "alias": "Tulejka z kołnierzem do druku 3D"
+ },
+ {
+  "path": "/generatory/druk-3d/litofan/",
+  "title": "Litofan ze zdjęcia do druku 3D",
+  "description": "Przekształć zdjęcie w płaskorzeźbę STL do podświetlenia od tyłu. Ustal szerokość oraz minimalną i maksymalną grubość.",
+  "image": "/generatory/grafika/litofan.png",
+  "alias": "Litofan ze zdjęcia do druku 3D"
+ },
+ {
+  "path": "/generatory/grafika/foto-puzzle/",
+  "title": "Puzzle ze zdjęcia",
+  "description": "Utwórz puzzle z własnej fotografii. Pobierz obraz do druku i dopasowaną siatkę cięcia SVG z wypustkami.",
+  "image": "/generatory/grafika/foto-puzzle.png",
+  "alias": "Puzzle ze zdjęcia"
+ },
+ {
+  "path": "/generatory/grafika/grawer/",
+  "title": "Zdjęcie do grawerowania laserowego",
+  "description": "Przekształć fotografię w obraz do grawerowania. Wybierz skalę szarości, próg czerni albo raster Floyda–Steinberga.",
+  "image": "/generatory/grafika/grawer.png",
+  "alias": "Zdjęcie do grawerowania laserowego"
+ },
+ {
+  "path": "/generatory/grafika/kontur/",
+  "title": "Kontur do wycinania wokół grafiki",
+  "description": "Dodaj margines wokół ciemnej sylwetki lub nieprzezroczystej części PNG i pobierz zewnętrzny obrys do cięcia.",
+  "image": "/generatory/grafika/kontur.png",
+  "alias": "Kontur do wycinania wokół grafiki"
+ },
+ {
+  "path": "/generatory/grafika/poltony/",
+  "title": "Półtony z kropek i linii",
+  "description": "Odtwórz jasność zdjęcia za pomocą kół lub odcinków o zmiennej długości. Dobierz gęstość rastra SVG.",
+  "image": "/generatory/grafika/poltony.png",
+  "alias": "Półtony z kropek i linii"
+ },
+ {
+  "path": "/generatory/grafika/portret/",
+  "title": "Portret jedną linią spiralną",
+  "description": "Zamień zdjęcie twarzy w jedną ciągłą spiralę SVG o zmiennej amplitudzie do rysowania lub grawerowania.",
+  "image": "/generatory/grafika/portret.png",
+  "alias": "Portret jedną linią spiralną"
+ },
+ {
+  "path": "/generatory/grafika/warstwy/",
+  "title": "Obraz wielowarstwowy ze sklejki",
+  "description": "Rozdziel zdjęcie na podstawę i kolejne warstwy cieni. Pobierz rozłożone obrysy SVG do cięcia z arkusza.",
+  "image": "/generatory/grafika/warstwy.png",
+  "alias": "Obraz wielowarstwowy ze sklejki"
+ },
+ {
+  "path": "/generatory/grafika/wektor/",
+  "title": "Wektoryzacja PNG i JPG do SVG",
+  "description": "Zamień ciemne pola znaku lub rysunku w zamknięte ścieżki SVG. Ustaw próg odcięcia i dokładność obrysu.",
+  "image": "/generatory/grafika/wektor.png",
+  "alias": "Wektoryzacja PNG i JPG do SVG"
  }
 ]
