@@ -43,6 +43,7 @@
       swieta:["ply","kerf","stroke","clearance"],
       slub:["ply","kerf","stroke","font"],
       dekoracje:["ply","kerf","stroke","font"],
+      zwierzeta:['kerf','stroke'],
       scienne:['ply','kerf','stroke','palette'],
       szablony:['margin','kerf','stroke','ink'],
       warsztat:['ply','kerf','stroke'],

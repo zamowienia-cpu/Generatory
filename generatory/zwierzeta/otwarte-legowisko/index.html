@@ -1,0 +1,105 @@
+<!doctype html>
+<html data-model="legowisko" data-count="" data-family="zwierzeta" lang="pl">
+<head>
+<meta charset="utf-8">
+<base href="/generatory/zwierzeta/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Otwarte legowisko na poduszkę", "description": "Wytnij podstawę, dwa boki i oparcie legowiska bez przedniego progu. Dobierz wymiary wewnętrzne do gotowej poduszki.", "url": "https://fajnafabryka.pl/generatory/zwierzeta/otwarte-legowisko/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "inLanguage": "pl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<title>Otwarte legowisko na poduszkę – generator SVG</title>
+<meta name="description" content="Wytnij podstawę, dwa boki i oparcie legowiska bez przedniego progu. Dobierz wymiary wewnętrzne do gotowej poduszki.">
+<link rel="canonical" href="https://fajnafabryka.pl/generatory/zwierzeta/otwarte-legowisko/">
+<link rel="stylesheet" href="../katalog.css?v=6">
+<link rel="stylesheet" href="../projekt.css">
+<script defer src="../arkusz.js?v=3"></script>
+<script defer src="../panele.js?v=2"></script>
+<script defer src="../napisy/fonty.js"></script>
+<script defer src="../grawer.js"></script>
+<script defer src="akcesoria.js?v=1"></script>
+<script defer src="../rozklad.js?v=2"></script>
+<script defer src="../visits.js"></script>
+<style>
+#scene svg{height:auto;max-height:430px}
+.views{display:flex;gap:6px;padding:4px;background:var(--ff-bg);border-radius:12px}
+.views button{border:0;background:transparent;font-size:14px}
+.views [aria-pressed=true]{background:white;box-shadow:0 1px 5px #61482b22}
+.paper{align-self:start;position:sticky;top:14px;gap:18px}
+output{flex-direction:column;gap:4px;font-size:15px;line-height:1.55}
+#status{background:#fff;text-align:center;padding:8px;border-radius:10px}
+#scene{min-height:180px}
+#scene svg{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){.paper{position:static;gap:4px}#scene svg{max-height:235px}output{font-size:13px}}
+summary{cursor:pointer;color:var(--ff-action);font-weight:bold}details{font-size:14px;width:100%}#scene svg{max-height:340px}
+@media(max-width:740px){#scene svg{max-height:205px}}
+textarea{font:inherit;font-weight:400;border:1px solid var(--ff-border);padding:10px;border-radius:8px;resize:vertical;max-width:100%;box-sizing:border-box}form p{font-size:13px;line-height:1.55}</style>
+</head>
+<body>
+<header><nav aria-label="Fajna Fabryka">
+<a class="brand" href="../"><img src="../logo.svg" width="34" height="48" alt="">Fajna Fabryka</a>
+<a href="../?kategoria=zwierzeta">← Akcesoria dla zwierząt</a>
+</nav></header>
+<aside aria-label="Sponsor Fabryki Generatorów">
+  <p>Sponsorem portalu jest <strong>Fajnafabryka.pl</strong>. Dzięki temu wszystkie generatory są bezpłatne i bez reklam.</p>
+  <a href="https://fajnafabryka.pl/" rel="sponsored">Przejdź do sklepu sponsora <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</aside>
+<main>
+<small>Cięcie laserem · Sklejka</small>
+<h1>Otwarte legowisko na poduszkę</h1>
+<p>Wytnij podstawę, dwa boki i oparcie legowiska bez przedniego progu. Dobierz wymiary wewnętrzne do gotowej poduszki.</p>
+<div class="workspace">
+<form novalidate>
+<div class="form-head"><h2>Parametry</h2><button type="reset">↺ Resetuj</button></div>
+<label class="long">Wariant<select name="shape"></select></label>
+<label><span>width</span><input type="number" name="width" required></label>
+<label><span>depth</span><input type="number" name="depth" required></label>
+<label><span>height</span><input type="number" name="height" required></label>
+<label><span>lip</span><input type="number" name="lip" required></label>
+<label><span>diameter</span><input type="number" name="diameter" required></label>
+<label><span>insert</span><input type="number" name="insert" required></label>
+<label><span>rim</span><input type="number" name="rim" required></label>
+<label><span>gap</span><input type="number" name="gap" required></label>
+<label><span>spacing</span><input type="number" name="spacing" required></label>
+<label><span>qty</span><input type="number" name="qty" required></label>
+<label><span>hole</span><input type="number" name="hole" required></label>
+<label><span>slot</span><input type="number" name="slot" required></label>
+<label class="long">Imię do graweru<input type="text" name="caption" maxlength="24" autocomplete="off"></label>
+<label class="long">Telefon do graweru (zmień przykład)<input type="tel" name="phone" maxlength="24" autocomplete="off"></label>
+<label class="long">Rozsuń części na podglądzie<input style="padding:0;accent-color:#805f00" type="range" min="0" max="60" value="0" name="explode"></label>
+<p>Wymiary modelu podano jako szerokość, głębokość i wysokość. Kolory rozróżniają części. Luz zwiększa całą średnicę otworu.</p>
+<label><span>Grubość sklejki (mm)</span><input type="number" name="ply" min="1" max="12" step="0.1" value="6" required></label>
+<label><span>Kerf (mm)</span><input type="number" name="kerf" min="0" max="0.5" step="0.01" value="0" required></label>
+<label class="long">Grubość linii SVG<select name="stroke"><option value="0.01">0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.10">0,10 mm</option><option value="0.20">0,20 mm</option></select></label>
+<button class="export primary" disabled>Pobierz SVG</button>
+<button type="button" class="export" id="png" disabled>Pobierz podgląd PNG</button>
+</form>
+<div class="paper">
+<div class="views"><button aria-pressed="true" id="model">Podgląd</button><button aria-pressed="false" id="flat">Rozkrój</button></div>
+<div id="scene"><noscript>Włącz JavaScript, aby zobaczyć projekt.</noscript></div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Lista części i wymiary (mm)</summary><ul id="list"></ul></details>
+</div>
+</div>
+<section class="guide project-help">
+<h2>Dopasowanie i użytkowanie</h2>
+<p>Zmierz rozłożoną poduszkę razem ze szwami. Ustaw jej krótszy wymiar jako głębokość i sprawdź, czy po włożeniu wypełnia narożniki. Oprzyj całe dno na płaskiej podłodze.</p>
+<h3>Jak ułatwić wejście do otwartego legowiska?</h3>
+<p>Zaokrąglij odsłoniętą krawędź podstawy. Sprawdź wysokość gotowego posłania razem z poduszką oraz przyczepność spodu.</p>
+</section>
+<section class="guide">
+<h2>Przymiarka i bezpieczeństwo zwierzęcia</h2>
+<p>Wczytaj SVG w skali 1:1, skompensuj kerf tylko raz i wykonaj próbę. Niebieskie pola wygraweruj przed cięciem czerwonych linii. Wytnij otwory, potem obrysy. Płyty przymierz na sucho i sklej na styk. Wkłady, okucia i mocowania dobierz osobno.</p>
+<p>To prototyp bez badań obciążeniowych. Sprawdź stabilność, zaokrąglij krawędzie, usuń sadzę i drzazgi. Użyj materiałów odpowiednich do kontaktu ze zwierzęciem. Wyklucz zakleszczenie głowy i łap. Nie pozwalaj gryźć sklejki. Wycofaj uszkodzony przedmiot.</p>
+</section>
+<section class="guide"><h2>Powiązane projekty</h2><ul><li><a href="/generatory/zwierzeta/legowisko-z-progiem/">Legowisko z niskim progiem dla psa</a></li><li><a href="/generatory/zwierzeta/domek-dla-kota/">Domek dla kota z okrągłym wejściem</a></li><li><a href="/generatory/zwierzeta/tunel-dla-kota/">Tunel dla kota z otwartymi końcami</a></li></ul></section>
+<div id="visit-count" role="contentinfo" hidden style="margin-top:24px;color:#5E5850;font-size:14px"></div>
+</main><!-- notice -->
+<footer id="project-notice" style="box-sizing:border-box;display:block;width:min(1060px,94%);margin:0 auto;padding:20px 0 32px;border-top:1px solid #d5c6ae;color:#5e5850;font:14px/1.65 Arial,sans-serif;text-align:left;background:transparent">
+<strong style="color:#2b2a29">Projekty edukacyjne · Fajna Fabryka</strong><br>
+Projekty i wygenerowane pliki służą celom edukacyjnym i mogą zawierać błędy. Przed cięciem, grawerowaniem lub drukiem sprawdź wymiary, geometrię, materiał i ustawienia urządzenia. Wykonaj próbę i przestrzegaj instrukcji producenta. Korzystasz z projektów na własne ryzyko. W zakresie dozwolonym przez prawo nie ponosimy odpowiedzialności za błędy w projektach ani szkody wynikające z ich wykorzystania.
+</footer>
+<!-- /notice -->
+<script type="application/json" id="project-routes">{"miska":"/generatory/zwierzeta/stojak-na-miske/","duet":"/generatory/zwierzeta/stojak-na-dwie-miski/","taca":"/generatory/zwierzeta/taca-pod-miski/","legowisko":"/generatory/zwierzeta/otwarte-legowisko/","kanapa":"/generatory/zwierzeta/legowisko-z-progiem/","domek":"/generatory/zwierzeta/domek-dla-kota/","tunel":"/generatory/zwierzeta/tunel-dla-kota/","smycze":"/generatory/zwierzeta/wieszak-na-smycze/","spacer":"/generatory/zwierzeta/polka-spacerowa/","szczotki":"/generatory/zwierzeta/przybornik-na-szczotki/","kosz":"/generatory/zwierzeta/kosz-na-zabawki/","medal":"/generatory/zwierzeta/adresowka-okragla/","identyfikator":"/generatory/zwierzeta/adresowka-owalna/","wech":"/generatory/zwierzeta/stacja-wechowa/","teatr":"/generatory/zwierzeta/teatrzyk-dla-kota/"}</script>
+<script defer src="/generatory/projekty.js?v=25"></script>
+<script defer src="/generatory/kalkulator/wycen.js"></script>
+<script defer src="/generatory/warsztat.js?v=2"></script>
+</body></html>

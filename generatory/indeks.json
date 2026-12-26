@@ -3498,5 +3498,110 @@
   "description": "Przygotuj spokojny pejzaż z trzema łagodnymi liniami piasku. Zmieniaj położenie słońca i rozciągnięcie pagórków.",
   "image": "/generatory/scienne/wydmy.svg",
   "alias": "Wydmy ze sklejki o falistych krawędziach dekoracje ścienne obrazy sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/adresowka-okragla/",
+  "title": "Okrągła adresówka z imieniem i telefonem",
+  "description": "Dopasuj średnicę medalika i otwór na kółko. Zamień imię zwierzęcia i numer kontaktowy na ścieżki graweru w SVG.",
+  "image": "/generatory/zwierzeta/medal.svg",
+  "alias": "Okrągła adresówka z imieniem i telefonem akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/adresowka-owalna/",
+  "title": "Podłużna adresówka z zaokrąglonymi końcami",
+  "description": "Zaprojektuj lekką zawieszkę na transporter lub obrożę. Wydłuż środek owalu, aby zyskać przestrzeń na dłuższe imię i telefon.",
+  "image": "/generatory/zwierzeta/identyfikator.svg",
+  "alias": "Podłużna adresówka z zaokrąglonymi końcami akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/domek-dla-kota/",
+  "title": "Domek dla kota z okrągłym wejściem",
+  "description": "Przygotuj kryjówkę z pięciu płyt, otwartym tyłem i okrągłym wejściem. Dopasuj średnicę przejścia i wysokość progu.",
+  "image": "/generatory/zwierzeta/domek.svg",
+  "alias": "Domek dla kota z okrągłym wejściem akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/kosz-na-zabawki/",
+  "title": "Kosz na zabawki z bocznymi uchwytami",
+  "description": "Przygotuj pojemnik na piłki i pluszaki z podłużnymi otworami w bokach. Ustaw wymiary wnętrza i wysokość chwytów.",
+  "image": "/generatory/zwierzeta/kosz.svg",
+  "alias": "Kosz na zabawki z bocznymi uchwytami akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/legowisko-z-progiem/",
+  "title": "Legowisko z niskim progiem dla psa",
+  "description": "Zaprojektuj ramę na miękkie posłanie z osobno ustawianą wysokością przedniej listwy. Dopasuj boki do wymiarów wkładu.",
+  "image": "/generatory/zwierzeta/kanapa.svg",
+  "alias": "Legowisko z niskim progiem dla psa akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/otwarte-legowisko/",
+  "title": "Otwarte legowisko na poduszkę",
+  "description": "Wytnij podstawę, dwa boki i oparcie legowiska bez przedniego progu. Dobierz wymiary wewnętrzne do gotowej poduszki.",
+  "image": "/generatory/zwierzeta/legowisko.svg",
+  "alias": "Otwarte legowisko na poduszkę akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/polka-spacerowa/",
+  "title": "Półka spacerowa z miejscem na smycze",
+  "description": "Połącz półkę na woreczki i klucze z listwą pod haczyki. Ustaw głębokość półki oraz liczbę stanowisk na akcesoria spacerowe.",
+  "image": "/generatory/zwierzeta/spacer.svg",
+  "alias": "Półka spacerowa z miejscem na smycze akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/przybornik-na-szczotki/",
+  "title": "Przybornik na szczotki i grzebienie",
+  "description": "Podziel otwarty organizer na równe kieszenie na akcesoria do pielęgnacji sierści. Zmieniaj ich liczbę, szerokość i wysokość ścian.",
+  "image": "/generatory/zwierzeta/szczotki.svg",
+  "alias": "Przybornik na szczotki i grzebienie akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/stacja-wechowa/",
+  "title": "Stacja węchowa z numerowanymi gniazdami",
+  "description": "Zaprojektuj stojak do ćwiczeń rozpoznawania zapachu. Dobierz liczbę i rozstaw otworów do wyjmowanych pojemników z rantem.",
+  "image": "/generatory/zwierzeta/wech.svg",
+  "alias": "Stacja węchowa z numerowanymi gniazdami akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/stojak-na-dwie-miski/",
+  "title": "Podwójny stojak na miski dla psa lub kota",
+  "description": "Rozmieść dwie jednakowe miski w jednym blacie ze sklejki. Ustaw odstęp między otworami i luz na średnicy korpusu.",
+  "image": "/generatory/zwierzeta/duet.svg",
+  "alias": "Podwójny stojak na miski dla psa lub kota akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/stojak-na-miske/",
+  "title": "Stojak na jedną miskę z rantem",
+  "description": "Zaprojektuj podest na wyjmowaną miskę dla psa lub kota. Ustal średnicę gniazda, oparcie rantu oraz prześwit pod blatem.",
+  "image": "/generatory/zwierzeta/miska.svg",
+  "alias": "Stojak na jedną miskę z rantem akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/taca-pod-miski/",
+  "title": "Taca z niskim brzegiem pod miski",
+  "description": "Dopasuj szerokość i głębokość tacy do zestawu naczyń. Niski brzeg wyznacza miejsce na wymienną matę pod miski.",
+  "image": "/generatory/zwierzeta/taca.svg",
+  "alias": "Taca z niskim brzegiem pod miski akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/teatrzyk-dla-kota/",
+  "title": "Teatrzyk do zabawy z kotem",
+  "description": "Wytnij parawan z dużymi okrągłymi oknami i stabilizującą podstawą. Ustal liczbę okien, ich średnicę oraz odstęp.",
+  "image": "/generatory/zwierzeta/teatr.svg",
+  "alias": "Teatrzyk do zabawy z kotem akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/tunel-dla-kota/",
+  "title": "Tunel dla kota z otwartymi końcami",
+  "description": "Wytnij prosty tunel z czterech płyt. Ustaw długość przejścia, szerokość i wysokość wolnej przestrzeni między ścianami.",
+  "image": "/generatory/zwierzeta/tunel.svg",
+  "alias": "Tunel dla kota z otwartymi końcami akcesoria dla zwierząt pies kot sklejka"
+ },
+ {
+  "path": "/generatory/zwierzeta/wieszak-na-smycze/",
+  "title": "Wieszak na smycze z grawerem łapek",
+  "description": "Rozplanuj listwę z otworami pod pojedyncze haczyki na smycze i obroże. Nad każdym miejscem pojawi się grawer łapki.",
+  "image": "/generatory/zwierzeta/smycze.svg",
+  "alias": "Wieszak na smycze z grawerem łapek akcesoria dla zwierząt pies kot sklejka"
  }
 ]

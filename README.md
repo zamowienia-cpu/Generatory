@@ -286,3 +286,9 @@ Miniatury odtworzysz przez `node seo/szablony.cjs`. Po zmianie sekcji `[szablony
 Kategoria `?kategoria=scienne` obejmuje cztery mandale, pięć portretów zwierząt, trzy drzewa życia i osiem pejzaży. `generatory/scienne/obrazy.js` wyprowadza podgląd i rozkrój z tych samych warstw. Wewnętrzne otwory o powierzchni poniżej 2 mm² lub niemieszczące koła o średnicy 0,9 mm są pomijane przed kompensacją rzazu. Kolejność części biegnie od tyłu do przodu. Paleta i rozsunięcie dotyczą podglądu. Grubość obrazu pomija klej, a pliki nie zawierają mocowań ściennych.
 
 Po zmianach odtwórz miniatury przez `node seo/scienne.cjs` i strony przez `python make_seo.py`. Opisy są w sekcji `[scienne]` pliku `seo/projekty.txt`. Test `python test_scienne.py` z Node.js i Shapely sprawdza 80 złożeń, porównując warstwy podglądu z wyeksportowanymi ścieżkami po symulacji rzazu. Nie ocenia odporności sklejki na pękanie ani nośności mocowania.
+
+## Akcesoria dla zwierząt
+
+Kategoria `?kategoria=zwierzeta` zawiera 15 modeli w `generatory/zwierzeta/akcesoria.js`. Stojaki liczą otwór z łącznym luzem na średnicy. Przyjęto minimalne oparcie rantu 4 mm na stronę, odstęp między rantami 4 mm oraz zapas pod dnem 5 mm. To ograniczenia projektu do sprawdzenia na próbce. Imię i telefon są widoczne na grawerze w SVG i na PNG. Generator pomija je w metadanych i historii ustawień.
+
+Po zmianie modeli uruchom `node seo/zwierzeta.cjs`. Sekcję `[zwierzeta]` w `seo/projekty.txt` przetwarza `python make_seo.py`. Test `python test_zwierzeta.py` z Node.js i Shapely weryfikuje 60 rozkrojów, wymiary, kolizje i styki płyt, położenie graweru oraz odrzucanie niepasujących misek. Projekty wymagają fizycznej próby montażu, wytrzymałości i dopasowania do zwierzęcia. Zabawy prowadź wyłącznie pod nadzorem.
